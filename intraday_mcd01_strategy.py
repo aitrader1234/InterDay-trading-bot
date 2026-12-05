@@ -79,7 +79,10 @@ class MCD01PreviewStrategy:
     """MCD-01 with a 14:00 exit, returning signal descriptions only."""
     strategy_id = "MCD-01-14:00-preview"
 
-    def __init__(self) -> None:
+    def __init__(self, signal_times: tuple[time, ...] = (SIGNAL_TIME,),
+                 entry_delays: dict[time, int] | None = None) -> None:
+        self.signal_times = signal_times
+        self.entry_delays = entry_delays or {signal_time: 1 for signal_time in signal_times}
         self._day = None
         self._bars: list[Bar] = []
         self._last: datetime | None = None
@@ -109,9 +112,8 @@ class MCD01PreviewStrategy:
             self._session_usable = False
         self._last = stamp
         self._bars.append(bar)
-        if stamp.time() != SIGNAL_TIME or self._signal_emitted:
+        if stamp.time() not in self.signal_times or self._signal_emitted:
             return None
-        self._signal_emitted = True
         if not self._session_usable or len(self._bars) != 31:
             return None
         if self._bars[0].timestamp.time() != time(9, 30):
@@ -171,10 +173,22 @@ class MCD01PreviewStrategy:
             direction = "short"
         if direction is None:
             return None
+        self._signal_emitted = True
         signal_time = stamp
-        entry_stamp = signal_time + timedelta(minutes=1)
+        entry_stamp = signal_time + timedelta(minutes=self.entry_delays[signal_time.time()])
         exit_stamp = signal_time.replace(hour=EXIT_TIME.hour, minute=EXIT_TIME.minute)
         return Signal(self.strategy_id, day.isoformat(), direction, signal_time.isoformat(),
                       entry_stamp.isoformat(), exit_stamp.isoformat(), close, vwap[idx],
                       ema[idx], ema[idx - 5], macd_hist[idx], adx14)
 
+
+
+class M2M01PreviewStrategy(MCD01PreviewStrategy):
+    """MCD-01 with a second 10:15 check after a 10:00 abstention."""
+    strategy_id = "M2M-01-preview"
+
+    def __init__(self) -> None:
+        super().__init__(
+            signal_times=(SIGNAL_TIME, time(10, 15)),
+            entry_delays={SIGNAL_TIME: 1, time(10, 15): 2},
+        )

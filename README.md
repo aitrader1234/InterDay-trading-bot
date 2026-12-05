@@ -5,10 +5,10 @@ This repository records exploratory SPY one-minute IEX strategy research and a s
 ## Current state
 
 - The continuous JSON-lines runner defaults to `NullStrategy`.
-- The autonomous Alpaca monitor streams SPY minute bars from IEX and emits MCD-01 signal previews only.
+- The autonomous Alpaca monitor streams SPY minute bars from IEX and emits M2M-01 signal previews only.
 - Credentials are entered at a hidden prompt and passed as environment variables for market-data authentication only.
 - There is no trading client, order endpoint, order-submission code, or paper-account connection.
-- MCD-01 has not passed the project's required checks or holdout gate.
+- M2M-01 has not passed the project's required checks or holdout gate.
 
 See [Alpaca market-data setup](ALPACA_MARKET_DATA_SETUP.md), [strategy and bot status](docs/STRATEGY_AND_BOT_STATUS.md), [research archive](research/README.md), and [MCD-01 preview rules](INTRADAY_MCD01_PREVIEW.md).
 
