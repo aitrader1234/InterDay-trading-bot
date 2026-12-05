@@ -1,33 +1,30 @@
 # SPY Intraday Research and Paper-Bot Scaffold
 
-This repository records exploratory SPY one-minute IEX strategy research and a safe local signal-preview runner.
+This repository records exploratory SPY one-minute IEX strategy research and a safe signal-preview runner.
 
 ## Current state
 
-- The continuous runner reads normalized completed bars from standard input and defaults to `NullStrategy`.
-- `MCD-01` is available only as a local signal and hypothetical-fill preview.
-- There is no direct IEX adapter, broker client, credential handling, or order-submission code.
-- No candidate has passed the project's full success criteria. MCD-01 with a 14:00 ET exit remains below the buy-and-hold and matched-random thresholds, and above the five-best-day concentration limit.
-- The strategy is not connected to a paper account. No validation or holdout pass exists.
+- The continuous JSON-lines runner defaults to `NullStrategy`.
+- The autonomous Alpaca monitor streams SPY minute bars from IEX and emits MCD-01 signal previews only.
+- Credentials are entered at a hidden prompt and passed as environment variables for market-data authentication only.
+- There is no trading client, order endpoint, order-submission code, or paper-account connection.
+- MCD-01 has not passed the project's required checks or holdout gate.
 
-See [strategy and bot status](docs/STRATEGY_AND_BOT_STATUS.md), [the full research archive](research/README.md), and [the preview notes](INTRADAY_MCD01_PREVIEW.md).
+See [Alpaca market-data setup](ALPACA_MARKET_DATA_SETUP.md), [strategy and bot status](docs/STRATEGY_AND_BOT_STATUS.md), [research archive](research/README.md), and [MCD-01 preview rules](INTRADAY_MCD01_PREVIEW.md).
 
-## Run the local stream processor
+## Start the live, read-only monitor
 
-```sh
-python continuous_intraday_runner.py --strategy null
+Install the pinned SDK dependency and run:
+
+```powershell
+python -m pip install -r requirements-market-data.txt
+.\run_alpaca_iex.ps1
 ```
 
-To opt into local MCD-01 previews:
+The launcher securely prompts for the Alpaca API key ID and secret. Do not store credentials in this repository or commit them. Press Ctrl+C to stop.
 
-```sh
-python continuous_intraday_runner.py --strategy mcd01-preview
-```
-
-It reads newline-delimited JSON bars from standard input and does not fetch market data or send orders. See the preview notes for the input format and gap behavior.
+Alpaca emits each minute bar after that minute ends and can send updated bars for late trades. The monitor suppresses incomplete/gapped sessions and invalidates a session if a late update arrives. It reports a signal preview only; it does not assert the historical next-bar-open fill. See [setup and limitations](ALPACA_MARKET_DATA_SETUP.md).
 
 ## Research record
 
-The downloadable archive contains all 48 frozen strategy specifications, their freeze hashes, all 48 result JSON files (144 result IDs, 143 distinct exact rules), and the full audit trail and scorecards. Every experiment reuses the same 44 complete IEX sessions from 2020-07-27 through 2021-12-31, so the findings are heavily searched exploratory results, not independent evidence. The archive contains no raw minute bars, credentials, or older A–V/W–Z strategy code.
-
-These records do not establish a profitable strategy. Keep the runner on `NullStrategy` unless all required evidence and authorization gates are met.
+The archive contains all 48 frozen strategy specifications, their freeze hashes, all 48 result JSON files (144 result IDs, 143 distinct exact rules), and the full audit trail and scorecards. Every experiment reuses the same 44 complete IEX sessions from 2020-07-27 through 2021-12-31, so the findings are exploratory rather than independent evidence. No candidate passed all six fixed criteria.
