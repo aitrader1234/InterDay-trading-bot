@@ -5,11 +5,9 @@ order request, position management, or order-transmission path.
 """
 from __future__ import annotations
 
-import asyncio
 from datetime import datetime, time, timedelta, timezone
 import json
 import os
-import sys
 import time as time_module
 from zoneinfo import ZoneInfo
 
@@ -190,7 +188,7 @@ def run_forever() -> int:
             api_key=key,
             secret_key=secret,
             feed=DataFeed.IEX,
-            data_timeout=60,
+            data_timeout=180,
         )
         stream.subscribe_bars(monitor.on_bar, SYMBOL)
         stream.subscribe_updated_bars(monitor.on_updated_bar, SYMBOL)
