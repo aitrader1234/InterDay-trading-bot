@@ -20,13 +20,13 @@ except ImportError as exc:  # helpful message without importing or installing an
         "python -m pip install -r requirements-market-data.txt"
     ) from exc
 
-from intraday_mcd01_strategy import Bar, MCD01PreviewStrategy
+from intraday_mcd01_strategy import Bar, M2M01PreviewStrategy
 
 ET = ZoneInfo("America/New_York")
 SYMBOL = "SPY"
 REGULAR_OPEN = time(9, 30)
 REGULAR_CLOSE_LAST_BAR = time(15, 59)
-SIGNAL_ID = "MCD-01-14:00-preview"
+SIGNAL_ID = "M2M-01-preview"
 
 
 def emit(event: dict) -> None:
@@ -38,7 +38,7 @@ class LiveSignalMonitor:
     """Consumes completed Alpaca bars and emits signal previews only."""
 
     def __init__(self) -> None:
-        self.strategy = MCD01PreviewStrategy()
+        self.strategy = M2M01PreviewStrategy()
         self.active_day = None
         self.last_bar_timestamp: datetime | None = None
         self.invalid_days: set[str] = set()

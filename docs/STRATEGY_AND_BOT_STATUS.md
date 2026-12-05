@@ -1,24 +1,26 @@
 # Strategy and bot status
 
+## Current strategy
+
+The selected research candidate is M2M-01. It retains MCD-01's 10:00 ET signal and adds one 10:15 ET recheck only if the morning check produced no signal. Both use session VWAP, EMA20 slope over five bars, MACD(12,26,9) histogram direction, and ADX14 at least 20. Development results on the repeated 44-session sample were +7.185% at 5 bps and +4.188% at 10 bps across 30 trades.
+
+M2M-01 remains exploratory. It trails the buy-and-hold benchmark, is below the 95th percentile of matched random timing at both costs, and exceeds the five-best-day concentration cap. It has not passed validation or holdout.
+
 ## Current runtime
 
-- `continuous_intraday_runner.py` accepts normalized JSON-lines bars, defaults to `NullStrategy`, and can show local previews.
-- `alpaca_iex_signal_bot.py` connects to Alpaca's IEX **market-data stream only**, subscribes to SPY minute bars and late-bar updates, and emits MCD-01 signal previews.
-- `run_alpaca_iex.ps1` requests market-data credentials with hidden prompts and passes them to the process through environment variables.
-- Alpaca's Python SDK is listed in `requirements-market-data.txt`; it has not been installed in this change.
+- `alpaca_iex_signal_bot.py` receives SPY minute bars from Alpaca IEX and emits M2M-01 signal previews.
+- The 10:15 signal is considered only when the 10:00 check produced no signal.
+- `run_alpaca_iex.ps1` requests market-data credentials through hidden prompts and passes them through environment variables.
+- The monitor suppresses sessions with missing/duplicate bars and invalidates sessions after late-bar updates.
 
 ## Execution status
 
-No trading client, trading endpoint, order request, position manager, or paper-account connection is present. The live monitor cannot create or transmit an order. Credentials are used only to authenticate to Alpaca's market-data stream.
-
-MCD-01 has not passed the required validation or holdout gates, so it remains preview-only. No strategy is enabled to make orders.
+The monitor has no trading client or order endpoint. It cannot place paper or live orders. Order integration remains gated on passing the project's validation and holdout requirements. No keys or order code are included.
 
 ## Live-data limits
 
-Alpaca emits minute bars after the represented minute has ended and may send updated bars for late trades. The monitor reports the signal only after the completed 10:00 ET bar arrives; it does not claim the historical next-minute opening price as an available fill. A late updated bar invalidates that session. Missing, duplicate, or out-of-order regular-session minutes suppress the session.
-
-The historic backtest filtered on full-session completeness, which cannot be known when a live 10:00 signal is first produced. A live signal preview therefore is not a backtest replication, validation result, or evidence of profitability. Do not use it to activate order execution.
+Alpaca emits bars after the represented minute has ended and may later update bars. The monitor reports signals without claiming historical fills. Full-session completeness is unknown at the time of either signal, so live previews are not validation results or evidence of profitability.
 
 ## Setup
 
-See `ALPACA_MARKET_DATA_SETUP.md` for the data-only launcher, secure credential prompts, and run instructions. No real keys should be placed in GitHub, source files, or chat.
+See `ALPACA_MARKET_DATA_SETUP.md` for installation and secure credential entry.
