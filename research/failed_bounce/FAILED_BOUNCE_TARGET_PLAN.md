@@ -1,0 +1,8 @@
+# Failed-bounce return target experiment
+
+This is a post hoc historical simulation on the same 44 pinned, complete IEX SPY development sessions. The +7.5% target is cumulative net P&L divided by fixed $10,000 trade notional at 10 bps per fill. Report 5 bps too. Reusing the same data cannot establish fresh performance.
+
+Test 12 variants: drawdown from the session open at signal close of at least 50, 65 or 75 bps; hold 120 or 180 minutes; and either no added filter or a failed-bounce confirmation. Confirmation requires signal close below the previous bar's close and below the highest close of the preceding four bars. All variants require a bounce of at least 15 bps off the lowest of the last 30 closes including the signal. Use the first viable signal at five-minute boundaries from 10:30 to 13:30 ET. Enter short at the second subsequent bar's open and exit at the open after the stated hold. Skip signals without a regular-session exit. One trade per session, no overnight holding, zero commission, no modeled borrow fee or availability. Longer holds test whether downside continuation outlasts the original exit, and confirmation tests whether waiting for renewed selling improves timing.
+
+Report every variant with trade counts, total returns, chronological halves at 10 bps, the result without the best day at 10 bps, and the share of 1,000 matched random outcomes strictly beaten at both costs. Match each trade's date, duration and direction, sampling uniformly among all regular-session start indices permitting the full hold. Use seed 615507, reset for each variant. Compare the 75/120/unfiltered baseline with its saved result. This batch stops after the 12 specified replays.
+
