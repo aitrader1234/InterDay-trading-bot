@@ -1,0 +1,7 @@
+# Prior-hour boundary wick exploratory replay
+
+Use only the same pinned 44 complete SPY IEX development sessions. At each completed five-minute boundary from 10:35 through 13:15 New York, aggregate the current five-minute open, high, low and close. Let prior high and low be the extrema across the preceding 60 one-minute bars excluding this block.
+
+An upper event requires the current high to reach the prior high times (1 + threshold / 10,000), the current close below the prior high, and the upper wick at least 60% of the current high-low range. A lower event requires the current low to reach the prior low times (1 - threshold / 10,000), the current close above the prior low, and the lower wick at least 60% of the range. Skip zero ranges and dual events. An upper event assigns +1 and a lower event −1. Follow or fade that sign, test thresholds of 0 or 10 bps and holds of 60 or 120 minutes, giving eight variants.
+
+Use the first viable signal per day. Enter at the open of the second one-minute bar following the last bar label in the signal block and exit at the open after the stated hold. Keep $10,000 fixed simulated notional, zero commission, borrow excluded, and no stops or overnight holdings. Apply the same cost, matched-timing, halves, concentration, trade-record, buy-and-hold, and best-day exclusion methods as COMPRESSION_EXPANSION_PLAN.md. That includes 1,000 draws at both costs with seed 91075 and a +7.5% net target at 10 bps per fill.

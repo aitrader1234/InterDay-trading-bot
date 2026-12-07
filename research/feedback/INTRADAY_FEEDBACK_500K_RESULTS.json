@@ -1,0 +1,2461 @@
+{
+  "sessions": 44,
+  "data_sha256": "2f9db21ebf0114b0183e9541edb8d0ea86f13b3bb03e6912243a000d18d0dbf3",
+  "cycles": 500000,
+  "positive_5bps": 102514,
+  "positive_10bps": 58912,
+  "target_hits": [],
+  "leaders": [
+    {
+      "round": 59434,
+      "configuration": [
+        "exponential_center",
+        24,
+        true,
+        178,
+        "1035-1315"
+      ],
+      "trades": 8,
+      "trade_records": [
+        {
+          "date": "2020-09-03",
+          "direction": -1,
+          "signal_bar": "2020-09-03T10:49:00-04:00",
+          "entry_bar": "2020-09-03T10:51:00-04:00",
+          "exit_bar": "2020-09-03T13:49:00-04:00",
+          "entry_price": 351.09,
+          "exit_price": 344.95
+        },
+        {
+          "date": "2021-03-04",
+          "direction": -1,
+          "signal_bar": "2021-03-04T12:24:00-05:00",
+          "entry_bar": "2021-03-04T12:26:00-05:00",
+          "exit_bar": "2021-03-04T15:24:00-05:00",
+          "entry_price": 380.31,
+          "exit_price": 374.4
+        },
+        {
+          "date": "2021-10-01",
+          "direction": 1,
+          "signal_bar": "2021-10-01T11:14:00-04:00",
+          "entry_bar": "2021-10-01T11:16:00-04:00",
+          "exit_bar": "2021-10-01T14:14:00-04:00",
+          "entry_price": 430.41,
+          "exit_price": 433.62
+        },
+        {
+          "date": "2021-11-30",
+          "direction": -1,
+          "signal_bar": "2021-11-30T10:49:00-05:00",
+          "entry_bar": "2021-11-30T10:51:00-05:00",
+          "exit_bar": "2021-11-30T13:49:00-05:00",
+          "entry_price": 460.54,
+          "exit_price": 458.07
+        },
+        {
+          "date": "2021-12-01",
+          "direction": -1,
+          "signal_bar": "2021-12-01T12:59:00-05:00",
+          "entry_bar": "2021-12-01T13:01:00-05:00",
+          "exit_bar": "2021-12-01T15:59:00-05:00",
+          "entry_price": 460.87,
+          "exit_price": 451.2
+        },
+        {
+          "date": "2021-12-02",
+          "direction": 1,
+          "signal_bar": "2021-12-02T10:59:00-05:00",
+          "entry_bar": "2021-12-02T11:01:00-05:00",
+          "exit_bar": "2021-12-02T13:59:00-05:00",
+          "entry_price": 454.37,
+          "exit_price": 458.335
+        },
+        {
+          "date": "2021-12-03",
+          "direction": -1,
+          "signal_bar": "2021-12-03T10:44:00-05:00",
+          "entry_bar": "2021-12-03T10:46:00-05:00",
+          "exit_bar": "2021-12-03T13:44:00-05:00",
+          "entry_price": 452.48,
+          "exit_price": 451.21
+        },
+        {
+          "date": "2021-12-17",
+          "direction": 1,
+          "signal_bar": "2021-12-17T10:34:00-05:00",
+          "entry_bar": "2021-12-17T10:36:00-05:00",
+          "exit_bar": "2021-12-17T13:34:00-05:00",
+          "entry_price": 460.7,
+          "exit_price": 462.92
+        }
+      ],
+      "top5_gross_positive_share": 0.8438540245779428,
+      "costs": {
+        "5": {
+          "net_pct": 7.5204142565328675,
+          "net_pct_by_half": [
+            3.7499137866382912,
+            3.7705004698945768
+          ],
+          "random_pct_beaten": 91.7
+        },
+        "10": {
+          "net_pct": 6.72247312146807,
+          "net_pct_by_half": [
+            3.451192303757263,
+            3.2712808177108075
+          ],
+          "random_pct_beaten": 91.7
+        }
+      },
+      "net_pct_10bps_without_best_day": 4.8221693481697345
+    },
+    {
+      "round": 59126,
+      "configuration": [
+        "exponential_center",
+        24,
+        true,
+        177,
+        "1035-1315"
+      ],
+      "trades": 8,
+      "trade_records": [
+        {
+          "date": "2020-09-03",
+          "direction": -1,
+          "signal_bar": "2020-09-03T10:49:00-04:00",
+          "entry_bar": "2020-09-03T10:51:00-04:00",
+          "exit_bar": "2020-09-03T13:48:00-04:00",
+          "entry_price": 351.09,
+          "exit_price": 345.34
+        },
+        {
+          "date": "2021-03-04",
+          "direction": -1,
+          "signal_bar": "2021-03-04T12:24:00-05:00",
+          "entry_bar": "2021-03-04T12:26:00-05:00",
+          "exit_bar": "2021-03-04T15:23:00-05:00",
+          "entry_price": 380.31,
+          "exit_price": 374.83
+        },
+        {
+          "date": "2021-10-01",
+          "direction": 1,
+          "signal_bar": "2021-10-01T11:14:00-04:00",
+          "entry_bar": "2021-10-01T11:16:00-04:00",
+          "exit_bar": "2021-10-01T14:13:00-04:00",
+          "entry_price": 430.41,
+          "exit_price": 433.735
+        },
+        {
+          "date": "2021-11-30",
+          "direction": -1,
+          "signal_bar": "2021-11-30T10:49:00-05:00",
+          "entry_bar": "2021-11-30T10:51:00-05:00",
+          "exit_bar": "2021-11-30T13:48:00-05:00",
+          "entry_price": 460.54,
+          "exit_price": 457.93
+        },
+        {
+          "date": "2021-12-01",
+          "direction": -1,
+          "signal_bar": "2021-12-01T12:59:00-05:00",
+          "entry_bar": "2021-12-01T13:01:00-05:00",
+          "exit_bar": "2021-12-01T15:58:00-05:00",
+          "entry_price": 460.87,
+          "exit_price": 451.64
+        },
+        {
+          "date": "2021-12-02",
+          "direction": 1,
+          "signal_bar": "2021-12-02T10:59:00-05:00",
+          "entry_bar": "2021-12-02T11:01:00-05:00",
+          "exit_bar": "2021-12-02T13:58:00-05:00",
+          "entry_price": 454.37,
+          "exit_price": 458.19
+        },
+        {
+          "date": "2021-12-03",
+          "direction": -1,
+          "signal_bar": "2021-12-03T10:44:00-05:00",
+          "entry_bar": "2021-12-03T10:46:00-05:00",
+          "exit_bar": "2021-12-03T13:43:00-05:00",
+          "entry_price": 452.48,
+          "exit_price": 451.18
+        },
+        {
+          "date": "2021-12-17",
+          "direction": 1,
+          "signal_bar": "2021-12-17T10:34:00-05:00",
+          "entry_bar": "2021-12-17T10:36:00-05:00",
+          "exit_bar": "2021-12-17T13:33:00-05:00",
+          "entry_price": 460.7,
+          "exit_price": 462.93
+        }
+      ],
+      "top5_gross_positive_share": 0.8334220622988856,
+      "costs": {
+        "5": {
+          "net_pct": 7.2346608051663885,
+          "net_pct_by_half": [
+            3.55235877785779,
+            3.682302027308599
+          ],
+          "random_pct_beaten": 88.4
+        },
+        "10": {
+          "net_pct": 6.436579886265973,
+          "net_pct_by_half": [
+            3.2535118614790535,
+            3.183068024786919
+          ],
+          "random_pct_beaten": 88.4
+        }
+      },
+      "net_pct_10bps_without_best_day": 4.631843192621344
+    },
+    {
+      "round": 58741,
+      "configuration": [
+        "exponential_center",
+        24,
+        true,
+        176,
+        "1035-1315"
+      ],
+      "trades": 8,
+      "trade_records": [
+        {
+          "date": "2020-09-03",
+          "direction": -1,
+          "signal_bar": "2020-09-03T10:49:00-04:00",
+          "entry_bar": "2020-09-03T10:51:00-04:00",
+          "exit_bar": "2020-09-03T13:47:00-04:00",
+          "entry_price": 351.09,
+          "exit_price": 345.27
+        },
+        {
+          "date": "2021-03-04",
+          "direction": -1,
+          "signal_bar": "2021-03-04T12:24:00-05:00",
+          "entry_bar": "2021-03-04T12:26:00-05:00",
+          "exit_bar": "2021-03-04T15:22:00-05:00",
+          "entry_price": 380.31,
+          "exit_price": 375.08
+        },
+        {
+          "date": "2021-10-01",
+          "direction": 1,
+          "signal_bar": "2021-10-01T11:14:00-04:00",
+          "entry_bar": "2021-10-01T11:16:00-04:00",
+          "exit_bar": "2021-10-01T14:12:00-04:00",
+          "entry_price": 430.41,
+          "exit_price": 433.855
+        },
+        {
+          "date": "2021-11-30",
+          "direction": -1,
+          "signal_bar": "2021-11-30T10:49:00-05:00",
+          "entry_bar": "2021-11-30T10:51:00-05:00",
+          "exit_bar": "2021-11-30T13:47:00-05:00",
+          "entry_price": 460.54,
+          "exit_price": 457.99
+        },
+        {
+          "date": "2021-12-01",
+          "direction": -1,
+          "signal_bar": "2021-12-01T12:59:00-05:00",
+          "entry_bar": "2021-12-01T13:01:00-05:00",
+          "exit_bar": "2021-12-01T15:57:00-05:00",
+          "entry_price": 460.87,
+          "exit_price": 451.85
+        },
+        {
+          "date": "2021-12-02",
+          "direction": 1,
+          "signal_bar": "2021-12-02T10:59:00-05:00",
+          "entry_bar": "2021-12-02T11:01:00-05:00",
+          "exit_bar": "2021-12-02T13:57:00-05:00",
+          "entry_price": 454.37,
+          "exit_price": 458.06
+        },
+        {
+          "date": "2021-12-03",
+          "direction": -1,
+          "signal_bar": "2021-12-03T10:44:00-05:00",
+          "entry_bar": "2021-12-03T10:46:00-05:00",
+          "exit_bar": "2021-12-03T13:42:00-05:00",
+          "entry_price": 452.48,
+          "exit_price": 450.8
+        },
+        {
+          "date": "2021-12-17",
+          "direction": 1,
+          "signal_bar": "2021-12-17T10:34:00-05:00",
+          "entry_bar": "2021-12-17T10:36:00-05:00",
+          "exit_bar": "2021-12-17T13:32:00-05:00",
+          "entry_price": 460.7,
+          "exit_price": 462.95
+        }
+      ],
+      "top5_gross_positive_share": 0.8236798325100613,
+      "costs": {
+        "5": {
+          "net_pct": 7.217848857741588,
+          "net_pct_by_half": [
+            3.5344043923919424,
+            3.683444465349646
+          ],
+          "random_pct_beaten": 90.2
+        },
+        "10": {
+          "net_pct": 6.419755928303594,
+          "net_pct_by_half": [
+            3.2355206368469434,
+            3.184235291456652
+          ],
+          "random_pct_beaten": 90.2
+        }
+      },
+      "net_pct_10bps_without_best_day": 4.660630795402779
+    },
+    {
+      "round": 59853,
+      "configuration": [
+        "exponential_center",
+        24,
+        true,
+        175,
+        "1035-1315"
+      ],
+      "trades": 8,
+      "trade_records": [
+        {
+          "date": "2020-09-03",
+          "direction": -1,
+          "signal_bar": "2020-09-03T10:49:00-04:00",
+          "entry_bar": "2020-09-03T10:51:00-04:00",
+          "exit_bar": "2020-09-03T13:46:00-04:00",
+          "entry_price": 351.09,
+          "exit_price": 345.3
+        },
+        {
+          "date": "2021-03-04",
+          "direction": -1,
+          "signal_bar": "2021-03-04T12:24:00-05:00",
+          "entry_bar": "2021-03-04T12:26:00-05:00",
+          "exit_bar": "2021-03-04T15:21:00-05:00",
+          "entry_price": 380.31,
+          "exit_price": 374.6
+        },
+        {
+          "date": "2021-10-01",
+          "direction": 1,
+          "signal_bar": "2021-10-01T11:14:00-04:00",
+          "entry_bar": "2021-10-01T11:16:00-04:00",
+          "exit_bar": "2021-10-01T14:11:00-04:00",
+          "entry_price": 430.41,
+          "exit_price": 433.96
+        },
+        {
+          "date": "2021-11-30",
+          "direction": -1,
+          "signal_bar": "2021-11-30T10:49:00-05:00",
+          "entry_bar": "2021-11-30T10:51:00-05:00",
+          "exit_bar": "2021-11-30T13:46:00-05:00",
+          "entry_price": 460.54,
+          "exit_price": 457.94
+        },
+        {
+          "date": "2021-12-01",
+          "direction": -1,
+          "signal_bar": "2021-12-01T12:59:00-05:00",
+          "entry_bar": "2021-12-01T13:01:00-05:00",
+          "exit_bar": "2021-12-01T15:56:00-05:00",
+          "entry_price": 460.87,
+          "exit_price": 452.12
+        },
+        {
+          "date": "2021-12-02",
+          "direction": 1,
+          "signal_bar": "2021-12-02T10:59:00-05:00",
+          "entry_bar": "2021-12-02T11:01:00-05:00",
+          "exit_bar": "2021-12-02T13:56:00-05:00",
+          "entry_price": 454.37,
+          "exit_price": 458.0
+        },
+        {
+          "date": "2021-12-03",
+          "direction": -1,
+          "signal_bar": "2021-12-03T10:44:00-05:00",
+          "entry_bar": "2021-12-03T10:46:00-05:00",
+          "exit_bar": "2021-12-03T13:41:00-05:00",
+          "entry_price": 452.48,
+          "exit_price": 451.06
+        },
+        {
+          "date": "2021-12-17",
+          "direction": 1,
+          "signal_bar": "2021-12-17T10:34:00-05:00",
+          "entry_bar": "2021-12-17T10:36:00-05:00",
+          "exit_bar": "2021-12-17T13:31:00-05:00",
+          "entry_price": 460.7,
+          "exit_price": 462.77
+        }
+      ],
+      "top5_gross_positive_share": 0.8340490831742194,
+      "costs": {
+        "5": {
+          "net_pct": 7.202467180827078,
+          "net_pct_by_half": [
+            3.676514381509021,
+            3.5259527993180573
+          ],
+          "random_pct_beaten": 90.4
+        },
+        "10": {
+          "net_pct": 6.4043944311928644,
+          "net_pct_by_half": [
+            3.377677262296439,
+            3.026717168896424
+          ],
+          "random_pct_beaten": 90.5
+        }
+      },
+      "net_pct_10bps_without_best_day": 4.703912733534092
+    },
+    {
+      "round": 59598,
+      "configuration": [
+        "exponential_center",
+        23,
+        true,
+        178,
+        "1035-1315"
+      ],
+      "trades": 10,
+      "trade_records": [
+        {
+          "date": "2020-09-03",
+          "direction": -1,
+          "signal_bar": "2020-09-03T10:49:00-04:00",
+          "entry_bar": "2020-09-03T10:51:00-04:00",
+          "exit_bar": "2020-09-03T13:49:00-04:00",
+          "entry_price": 351.09,
+          "exit_price": 344.95
+        },
+        {
+          "date": "2021-03-04",
+          "direction": -1,
+          "signal_bar": "2021-03-04T12:24:00-05:00",
+          "entry_bar": "2021-03-04T12:26:00-05:00",
+          "exit_bar": "2021-03-04T15:24:00-05:00",
+          "entry_price": 380.31,
+          "exit_price": 374.4
+        },
+        {
+          "date": "2021-05-11",
+          "direction": 1,
+          "signal_bar": "2021-05-11T11:19:00-04:00",
+          "entry_bar": "2021-05-11T11:21:00-04:00",
+          "exit_bar": "2021-05-11T14:19:00-04:00",
+          "entry_price": 413.03,
+          "exit_price": 413.51
+        },
+        {
+          "date": "2021-10-01",
+          "direction": 1,
+          "signal_bar": "2021-10-01T11:14:00-04:00",
+          "entry_bar": "2021-10-01T11:16:00-04:00",
+          "exit_bar": "2021-10-01T14:14:00-04:00",
+          "entry_price": 430.41,
+          "exit_price": 433.62
+        },
+        {
+          "date": "2021-10-04",
+          "direction": -1,
+          "signal_bar": "2021-10-04T10:54:00-04:00",
+          "entry_bar": "2021-10-04T10:56:00-04:00",
+          "exit_bar": "2021-10-04T13:54:00-04:00",
+          "entry_price": 427.205,
+          "exit_price": 427.58
+        },
+        {
+          "date": "2021-11-30",
+          "direction": -1,
+          "signal_bar": "2021-11-30T10:49:00-05:00",
+          "entry_bar": "2021-11-30T10:51:00-05:00",
+          "exit_bar": "2021-11-30T13:49:00-05:00",
+          "entry_price": 460.54,
+          "exit_price": 458.07
+        },
+        {
+          "date": "2021-12-01",
+          "direction": -1,
+          "signal_bar": "2021-12-01T12:59:00-05:00",
+          "entry_bar": "2021-12-01T13:01:00-05:00",
+          "exit_bar": "2021-12-01T15:59:00-05:00",
+          "entry_price": 460.87,
+          "exit_price": 451.2
+        },
+        {
+          "date": "2021-12-02",
+          "direction": 1,
+          "signal_bar": "2021-12-02T10:59:00-05:00",
+          "entry_bar": "2021-12-02T11:01:00-05:00",
+          "exit_bar": "2021-12-02T13:59:00-05:00",
+          "entry_price": 454.37,
+          "exit_price": 458.335
+        },
+        {
+          "date": "2021-12-03",
+          "direction": -1,
+          "signal_bar": "2021-12-03T10:44:00-05:00",
+          "entry_bar": "2021-12-03T10:46:00-05:00",
+          "exit_bar": "2021-12-03T13:44:00-05:00",
+          "entry_price": 452.48,
+          "exit_price": 451.21
+        },
+        {
+          "date": "2021-12-17",
+          "direction": 1,
+          "signal_bar": "2021-12-17T10:34:00-05:00",
+          "entry_bar": "2021-12-17T10:36:00-05:00",
+          "exit_bar": "2021-12-17T13:34:00-05:00",
+          "entry_price": 460.7,
+          "exit_price": 462.92
+        }
+      ],
+      "top5_gross_positive_share": 0.8322271219841147,
+      "costs": {
+        "5": {
+          "net_pct": 7.348746706520084,
+          "net_pct_by_half": [
+            3.5782462366255077,
+            3.7705004698945768
+          ],
+          "random_pct_beaten": 84.6
+        },
+        "10": {
+          "net_pct": 6.350703574360256,
+          "net_pct_by_half": [
+            3.0794227566494485,
+            3.2712808177108075
+          ],
+          "random_pct_beaten": 84.6
+        }
+      },
+      "net_pct_10bps_without_best_day": 4.45039980106192
+    },
+    {
+      "round": 59626,
+      "configuration": [
+        "exponential_center",
+        22,
+        true,
+        178,
+        "1035-1315"
+      ],
+      "trades": 10,
+      "trade_records": [
+        {
+          "date": "2020-09-03",
+          "direction": -1,
+          "signal_bar": "2020-09-03T10:49:00-04:00",
+          "entry_bar": "2020-09-03T10:51:00-04:00",
+          "exit_bar": "2020-09-03T13:49:00-04:00",
+          "entry_price": 351.09,
+          "exit_price": 344.95
+        },
+        {
+          "date": "2021-03-04",
+          "direction": -1,
+          "signal_bar": "2021-03-04T12:24:00-05:00",
+          "entry_bar": "2021-03-04T12:26:00-05:00",
+          "exit_bar": "2021-03-04T15:24:00-05:00",
+          "entry_price": 380.31,
+          "exit_price": 374.4
+        },
+        {
+          "date": "2021-05-11",
+          "direction": 1,
+          "signal_bar": "2021-05-11T11:19:00-04:00",
+          "entry_bar": "2021-05-11T11:21:00-04:00",
+          "exit_bar": "2021-05-11T14:19:00-04:00",
+          "entry_price": 413.03,
+          "exit_price": 413.51
+        },
+        {
+          "date": "2021-10-01",
+          "direction": 1,
+          "signal_bar": "2021-10-01T11:14:00-04:00",
+          "entry_bar": "2021-10-01T11:16:00-04:00",
+          "exit_bar": "2021-10-01T14:14:00-04:00",
+          "entry_price": 430.41,
+          "exit_price": 433.62
+        },
+        {
+          "date": "2021-10-04",
+          "direction": -1,
+          "signal_bar": "2021-10-04T10:54:00-04:00",
+          "entry_bar": "2021-10-04T10:56:00-04:00",
+          "exit_bar": "2021-10-04T13:54:00-04:00",
+          "entry_price": 427.205,
+          "exit_price": 427.58
+        },
+        {
+          "date": "2021-11-30",
+          "direction": -1,
+          "signal_bar": "2021-11-30T10:49:00-05:00",
+          "entry_bar": "2021-11-30T10:51:00-05:00",
+          "exit_bar": "2021-11-30T13:49:00-05:00",
+          "entry_price": 460.54,
+          "exit_price": 458.07
+        },
+        {
+          "date": "2021-12-01",
+          "direction": -1,
+          "signal_bar": "2021-12-01T12:59:00-05:00",
+          "entry_bar": "2021-12-01T13:01:00-05:00",
+          "exit_bar": "2021-12-01T15:59:00-05:00",
+          "entry_price": 460.87,
+          "exit_price": 451.2
+        },
+        {
+          "date": "2021-12-02",
+          "direction": 1,
+          "signal_bar": "2021-12-02T10:59:00-05:00",
+          "entry_bar": "2021-12-02T11:01:00-05:00",
+          "exit_bar": "2021-12-02T13:59:00-05:00",
+          "entry_price": 454.37,
+          "exit_price": 458.335
+        },
+        {
+          "date": "2021-12-03",
+          "direction": -1,
+          "signal_bar": "2021-12-03T10:44:00-05:00",
+          "entry_bar": "2021-12-03T10:46:00-05:00",
+          "exit_bar": "2021-12-03T13:44:00-05:00",
+          "entry_price": 452.48,
+          "exit_price": 451.21
+        },
+        {
+          "date": "2021-12-17",
+          "direction": 1,
+          "signal_bar": "2021-12-17T10:34:00-05:00",
+          "entry_bar": "2021-12-17T10:36:00-05:00",
+          "exit_bar": "2021-12-17T13:34:00-05:00",
+          "entry_price": 460.7,
+          "exit_price": 462.92
+        }
+      ],
+      "top5_gross_positive_share": 0.8322271219841147,
+      "costs": {
+        "5": {
+          "net_pct": 7.348746706520084,
+          "net_pct_by_half": [
+            3.5782462366255077,
+            3.7705004698945768
+          ],
+          "random_pct_beaten": 84.6
+        },
+        "10": {
+          "net_pct": 6.350703574360256,
+          "net_pct_by_half": [
+            3.0794227566494485,
+            3.2712808177108075
+          ],
+          "random_pct_beaten": 84.6
+        }
+      },
+      "net_pct_10bps_without_best_day": 4.45039980106192
+    },
+    {
+      "round": 58666,
+      "configuration": [
+        "exponential_center",
+        24,
+        true,
+        174,
+        "1035-1315"
+      ],
+      "trades": 8,
+      "trade_records": [
+        {
+          "date": "2020-09-03",
+          "direction": -1,
+          "signal_bar": "2020-09-03T10:49:00-04:00",
+          "entry_bar": "2020-09-03T10:51:00-04:00",
+          "exit_bar": "2020-09-03T13:45:00-04:00",
+          "entry_price": 351.09,
+          "exit_price": 344.97
+        },
+        {
+          "date": "2021-03-04",
+          "direction": -1,
+          "signal_bar": "2021-03-04T12:24:00-05:00",
+          "entry_bar": "2021-03-04T12:26:00-05:00",
+          "exit_bar": "2021-03-04T15:20:00-05:00",
+          "entry_price": 380.31,
+          "exit_price": 374.92
+        },
+        {
+          "date": "2021-10-01",
+          "direction": 1,
+          "signal_bar": "2021-10-01T11:14:00-04:00",
+          "entry_bar": "2021-10-01T11:16:00-04:00",
+          "exit_bar": "2021-10-01T14:10:00-04:00",
+          "entry_price": 430.41,
+          "exit_price": 433.79
+        },
+        {
+          "date": "2021-11-30",
+          "direction": -1,
+          "signal_bar": "2021-11-30T10:49:00-05:00",
+          "entry_bar": "2021-11-30T10:51:00-05:00",
+          "exit_bar": "2021-11-30T13:45:00-05:00",
+          "entry_price": 460.54,
+          "exit_price": 457.94
+        },
+        {
+          "date": "2021-12-01",
+          "direction": -1,
+          "signal_bar": "2021-12-01T12:59:00-05:00",
+          "entry_bar": "2021-12-01T13:01:00-05:00",
+          "exit_bar": "2021-12-01T15:55:00-05:00",
+          "entry_price": 460.87,
+          "exit_price": 452.75
+        },
+        {
+          "date": "2021-12-02",
+          "direction": 1,
+          "signal_bar": "2021-12-02T10:59:00-05:00",
+          "entry_bar": "2021-12-02T11:01:00-05:00",
+          "exit_bar": "2021-12-02T13:55:00-05:00",
+          "entry_price": 454.37,
+          "exit_price": 457.94
+        },
+        {
+          "date": "2021-12-03",
+          "direction": -1,
+          "signal_bar": "2021-12-03T10:44:00-05:00",
+          "entry_bar": "2021-12-03T10:46:00-05:00",
+          "exit_bar": "2021-12-03T13:40:00-05:00",
+          "entry_price": 452.48,
+          "exit_price": 451.23
+        },
+        {
+          "date": "2021-12-17",
+          "direction": 1,
+          "signal_bar": "2021-12-17T10:34:00-05:00",
+          "entry_bar": "2021-12-17T10:36:00-05:00",
+          "exit_bar": "2021-12-17T13:30:00-05:00",
+          "entry_price": 460.7,
+          "exit_price": 462.91
+        }
+      ],
+      "top5_gross_positive_share": 0.8310024176371331,
+      "costs": {
+        "5": {
+          "net_pct": 7.015664750746313,
+          "net_pct_by_half": [
+            3.64689294109508,
+            3.368771809651233
+          ],
+          "random_pct_beaten": 86.8
+        },
+        "10": {
+          "net_pct": 6.2175209492045775,
+          "net_pct_by_half": [
+            3.348080496048786,
+            2.8694404531557924
+          ],
+          "random_pct_beaten": 86.8
+        }
+      },
+      "net_pct_10bps_without_best_day": 4.653873933777233
+    },
+    {
+      "round": 59271,
+      "configuration": [
+        "exponential_center",
+        24,
+        true,
+        173,
+        "1035-1315"
+      ],
+      "trades": 8,
+      "trade_records": [
+        {
+          "date": "2020-09-03",
+          "direction": -1,
+          "signal_bar": "2020-09-03T10:49:00-04:00",
+          "entry_bar": "2020-09-03T10:51:00-04:00",
+          "exit_bar": "2020-09-03T13:44:00-04:00",
+          "entry_price": 351.09,
+          "exit_price": 345.06
+        },
+        {
+          "date": "2021-03-04",
+          "direction": -1,
+          "signal_bar": "2021-03-04T12:24:00-05:00",
+          "entry_bar": "2021-03-04T12:26:00-05:00",
+          "exit_bar": "2021-03-04T15:19:00-05:00",
+          "entry_price": 380.31,
+          "exit_price": 374.9
+        },
+        {
+          "date": "2021-10-01",
+          "direction": 1,
+          "signal_bar": "2021-10-01T11:14:00-04:00",
+          "entry_bar": "2021-10-01T11:16:00-04:00",
+          "exit_bar": "2021-10-01T14:09:00-04:00",
+          "entry_price": 430.41,
+          "exit_price": 433.8
+        },
+        {
+          "date": "2021-11-30",
+          "direction": -1,
+          "signal_bar": "2021-11-30T10:49:00-05:00",
+          "entry_bar": "2021-11-30T10:51:00-05:00",
+          "exit_bar": "2021-11-30T13:44:00-05:00",
+          "entry_price": 460.54,
+          "exit_price": 457.86
+        },
+        {
+          "date": "2021-12-01",
+          "direction": -1,
+          "signal_bar": "2021-12-01T12:59:00-05:00",
+          "entry_bar": "2021-12-01T13:01:00-05:00",
+          "exit_bar": "2021-12-01T15:54:00-05:00",
+          "entry_price": 460.87,
+          "exit_price": 453.13
+        },
+        {
+          "date": "2021-12-02",
+          "direction": 1,
+          "signal_bar": "2021-12-02T10:59:00-05:00",
+          "entry_bar": "2021-12-02T11:01:00-05:00",
+          "exit_bar": "2021-12-02T13:54:00-05:00",
+          "entry_price": 454.37,
+          "exit_price": 457.89
+        },
+        {
+          "date": "2021-12-03",
+          "direction": -1,
+          "signal_bar": "2021-12-03T10:44:00-05:00",
+          "entry_bar": "2021-12-03T10:46:00-05:00",
+          "exit_bar": "2021-12-03T13:39:00-05:00",
+          "entry_price": 452.48,
+          "exit_price": 450.965
+        },
+        {
+          "date": "2021-12-17",
+          "direction": 1,
+          "signal_bar": "2021-12-17T10:34:00-05:00",
+          "entry_bar": "2021-12-17T10:36:00-05:00",
+          "exit_bar": "2021-12-17T13:29:00-05:00",
+          "entry_price": 460.7,
+          "exit_price": 462.73
+        }
+      ],
+      "top5_gross_positive_share": 0.8246088895018194,
+      "costs": {
+        "5": {
+          "net_pct": 6.941032020069493,
+          "net_pct_by_half": [
+            3.6288293727736987,
+            3.312202647295795
+          ],
+          "random_pct_beaten": 87.5
+        },
+        "10": {
+          "net_pct": 6.142898648807772,
+          "net_pct_by_half": [
+            3.3300055782518885,
+            2.812893070555883
+          ],
+          "random_pct_beaten": 87.5
+        }
+      },
+      "net_pct_10bps_without_best_day": 4.623672809279449
+    },
+    {
+      "round": 440492,
+      "configuration": [
+        "body_acceleration",
+        8,
+        false,
+        233,
+        "1205-1245"
+      ],
+      "trades": 15,
+      "trade_records": [
+        {
+          "date": "2020-10-28",
+          "direction": -1,
+          "signal_bar": "2020-10-28T12:04:00-04:00",
+          "entry_bar": "2020-10-28T12:06:00-04:00",
+          "exit_bar": "2020-10-28T15:59:00-04:00",
+          "entry_price": 329.72,
+          "exit_price": 326.61
+        },
+        {
+          "date": "2021-02-01",
+          "direction": -1,
+          "signal_bar": "2021-02-01T12:04:00-05:00",
+          "entry_bar": "2021-02-01T12:06:00-05:00",
+          "exit_bar": "2021-02-01T15:59:00-05:00",
+          "entry_price": 375.57,
+          "exit_price": 376.69
+        },
+        {
+          "date": "2021-02-23",
+          "direction": 1,
+          "signal_bar": "2021-02-23T12:04:00-05:00",
+          "entry_bar": "2021-02-23T12:06:00-05:00",
+          "exit_bar": "2021-02-23T15:59:00-05:00",
+          "entry_price": 383.31,
+          "exit_price": 387.87
+        },
+        {
+          "date": "2021-02-24",
+          "direction": -1,
+          "signal_bar": "2021-02-24T12:04:00-05:00",
+          "entry_bar": "2021-02-24T12:06:00-05:00",
+          "exit_bar": "2021-02-24T15:59:00-05:00",
+          "entry_price": 390.26,
+          "exit_price": 391.86
+        },
+        {
+          "date": "2021-03-04",
+          "direction": -1,
+          "signal_bar": "2021-03-04T12:04:00-05:00",
+          "entry_bar": "2021-03-04T12:06:00-05:00",
+          "exit_bar": "2021-03-04T15:59:00-05:00",
+          "entry_price": 383.7,
+          "exit_price": 376.19
+        },
+        {
+          "date": "2021-05-12",
+          "direction": -1,
+          "signal_bar": "2021-05-12T12:04:00-04:00",
+          "entry_bar": "2021-05-12T12:06:00-04:00",
+          "exit_bar": "2021-05-12T15:59:00-04:00",
+          "entry_price": 407.89,
+          "exit_price": 405.84
+        },
+        {
+          "date": "2021-07-19",
+          "direction": 1,
+          "signal_bar": "2021-07-19T12:04:00-04:00",
+          "entry_bar": "2021-07-19T12:06:00-04:00",
+          "exit_bar": "2021-07-19T15:59:00-04:00",
+          "entry_price": 423.9,
+          "exit_price": 424.47
+        },
+        {
+          "date": "2021-09-17",
+          "direction": -1,
+          "signal_bar": "2021-09-17T12:04:00-04:00",
+          "entry_bar": "2021-09-17T12:06:00-04:00",
+          "exit_bar": "2021-09-17T15:59:00-04:00",
+          "entry_price": 442.665,
+          "exit_price": 441.94
+        },
+        {
+          "date": "2021-09-21",
+          "direction": -1,
+          "signal_bar": "2021-09-21T12:04:00-04:00",
+          "entry_bar": "2021-09-21T12:06:00-04:00",
+          "exit_bar": "2021-09-21T15:59:00-04:00",
+          "entry_price": 436.26,
+          "exit_price": 434.345
+        },
+        {
+          "date": "2021-10-04",
+          "direction": 1,
+          "signal_bar": "2021-10-04T12:04:00-04:00",
+          "entry_bar": "2021-10-04T12:06:00-04:00",
+          "exit_bar": "2021-10-04T15:59:00-04:00",
+          "entry_price": 427.97,
+          "exit_price": 428.7
+        },
+        {
+          "date": "2021-10-06",
+          "direction": 1,
+          "signal_bar": "2021-10-06T12:04:00-04:00",
+          "entry_bar": "2021-10-06T12:06:00-04:00",
+          "exit_bar": "2021-10-06T15:59:00-04:00",
+          "entry_price": 429.91,
+          "exit_price": 434.985
+        },
+        {
+          "date": "2021-10-12",
+          "direction": -1,
+          "signal_bar": "2021-10-12T12:04:00-04:00",
+          "entry_bar": "2021-10-12T12:06:00-04:00",
+          "exit_bar": "2021-10-12T15:59:00-04:00",
+          "entry_price": 435.91,
+          "exit_price": 434.01
+        },
+        {
+          "date": "2021-11-30",
+          "direction": 1,
+          "signal_bar": "2021-11-30T12:04:00-05:00",
+          "entry_bar": "2021-11-30T12:06:00-05:00",
+          "exit_bar": "2021-11-30T15:59:00-05:00",
+          "entry_price": 456.66,
+          "exit_price": 456.695
+        },
+        {
+          "date": "2021-12-01",
+          "direction": -1,
+          "signal_bar": "2021-12-01T12:04:00-05:00",
+          "entry_bar": "2021-12-01T12:06:00-05:00",
+          "exit_bar": "2021-12-01T15:59:00-05:00",
+          "entry_price": 463.26,
+          "exit_price": 451.2
+        },
+        {
+          "date": "2021-12-17",
+          "direction": 1,
+          "signal_bar": "2021-12-17T12:04:00-05:00",
+          "entry_bar": "2021-12-17T12:06:00-05:00",
+          "exit_bar": "2021-12-17T15:59:00-05:00",
+          "entry_price": 460.62,
+          "exit_price": 460.55
+        }
+      ],
+      "top5_gross_positive_share": 0.8094224342422528,
+      "costs": {
+        "5": {
+          "net_pct": 7.506229171467189,
+          "net_pct_by_half": [
+            4.873078869530764,
+            2.6331503019364253
+          ],
+          "random_pct_beaten": 100.0
+        },
+        "10": {
+          "net_pct": 6.0080637456839145,
+          "net_pct_by_half": [
+            3.773390097706492,
+            2.234673647977423
+          ],
+          "random_pct_beaten": 100.0
+        }
+      },
+      "net_pct_10bps_without_best_day": 3.602170726644928
+    },
+    {
+      "round": 59704,
+      "configuration": [
+        "exponential_center",
+        23,
+        true,
+        177,
+        "1035-1315"
+      ],
+      "trades": 10,
+      "trade_records": [
+        {
+          "date": "2020-09-03",
+          "direction": -1,
+          "signal_bar": "2020-09-03T10:49:00-04:00",
+          "entry_bar": "2020-09-03T10:51:00-04:00",
+          "exit_bar": "2020-09-03T13:48:00-04:00",
+          "entry_price": 351.09,
+          "exit_price": 345.34
+        },
+        {
+          "date": "2021-03-04",
+          "direction": -1,
+          "signal_bar": "2021-03-04T12:24:00-05:00",
+          "entry_bar": "2021-03-04T12:26:00-05:00",
+          "exit_bar": "2021-03-04T15:23:00-05:00",
+          "entry_price": 380.31,
+          "exit_price": 374.83
+        },
+        {
+          "date": "2021-05-11",
+          "direction": 1,
+          "signal_bar": "2021-05-11T11:19:00-04:00",
+          "entry_bar": "2021-05-11T11:21:00-04:00",
+          "exit_bar": "2021-05-11T14:18:00-04:00",
+          "entry_price": 413.03,
+          "exit_price": 413.275
+        },
+        {
+          "date": "2021-10-01",
+          "direction": 1,
+          "signal_bar": "2021-10-01T11:14:00-04:00",
+          "entry_bar": "2021-10-01T11:16:00-04:00",
+          "exit_bar": "2021-10-01T14:13:00-04:00",
+          "entry_price": 430.41,
+          "exit_price": 433.735
+        },
+        {
+          "date": "2021-10-04",
+          "direction": -1,
+          "signal_bar": "2021-10-04T10:54:00-04:00",
+          "entry_bar": "2021-10-04T10:56:00-04:00",
+          "exit_bar": "2021-10-04T13:53:00-04:00",
+          "entry_price": 427.205,
+          "exit_price": 427.64
+        },
+        {
+          "date": "2021-11-30",
+          "direction": -1,
+          "signal_bar": "2021-11-30T10:49:00-05:00",
+          "entry_bar": "2021-11-30T10:51:00-05:00",
+          "exit_bar": "2021-11-30T13:48:00-05:00",
+          "entry_price": 460.54,
+          "exit_price": 457.93
+        },
+        {
+          "date": "2021-12-01",
+          "direction": -1,
+          "signal_bar": "2021-12-01T12:59:00-05:00",
+          "entry_bar": "2021-12-01T13:01:00-05:00",
+          "exit_bar": "2021-12-01T15:58:00-05:00",
+          "entry_price": 460.87,
+          "exit_price": 451.64
+        },
+        {
+          "date": "2021-12-02",
+          "direction": 1,
+          "signal_bar": "2021-12-02T10:59:00-05:00",
+          "entry_bar": "2021-12-02T11:01:00-05:00",
+          "exit_bar": "2021-12-02T13:58:00-05:00",
+          "entry_price": 454.37,
+          "exit_price": 458.19
+        },
+        {
+          "date": "2021-12-03",
+          "direction": -1,
+          "signal_bar": "2021-12-03T10:44:00-05:00",
+          "entry_bar": "2021-12-03T10:46:00-05:00",
+          "exit_bar": "2021-12-03T13:43:00-05:00",
+          "entry_price": 452.48,
+          "exit_price": 451.18
+        },
+        {
+          "date": "2021-12-17",
+          "direction": 1,
+          "signal_bar": "2021-12-17T10:34:00-05:00",
+          "entry_bar": "2021-12-17T10:36:00-05:00",
+          "exit_bar": "2021-12-17T13:33:00-05:00",
+          "entry_price": 460.7,
+          "exit_price": 462.93
+        }
+      ],
+      "top5_gross_positive_share": 0.8273127768817203,
+      "costs": {
+        "5": {
+          "net_pct": 6.99207330815438,
+          "net_pct_by_half": [
+            3.30977128084578,
+            3.682302027308599
+          ],
+          "random_pct_beaten": 80.6
+        },
+        "10": {
+          "net_pct": 5.993911818065946,
+          "net_pct_by_half": [
+            2.810843793279027,
+            3.183068024786919
+          ],
+          "random_pct_beaten": 80.6
+        }
+      },
+      "net_pct_10bps_without_best_day": 4.189175124421317
+    },
+    {
+      "round": 59714,
+      "configuration": [
+        "exponential_center",
+        22,
+        true,
+        177,
+        "1035-1315"
+      ],
+      "trades": 10,
+      "trade_records": [
+        {
+          "date": "2020-09-03",
+          "direction": -1,
+          "signal_bar": "2020-09-03T10:49:00-04:00",
+          "entry_bar": "2020-09-03T10:51:00-04:00",
+          "exit_bar": "2020-09-03T13:48:00-04:00",
+          "entry_price": 351.09,
+          "exit_price": 345.34
+        },
+        {
+          "date": "2021-03-04",
+          "direction": -1,
+          "signal_bar": "2021-03-04T12:24:00-05:00",
+          "entry_bar": "2021-03-04T12:26:00-05:00",
+          "exit_bar": "2021-03-04T15:23:00-05:00",
+          "entry_price": 380.31,
+          "exit_price": 374.83
+        },
+        {
+          "date": "2021-05-11",
+          "direction": 1,
+          "signal_bar": "2021-05-11T11:19:00-04:00",
+          "entry_bar": "2021-05-11T11:21:00-04:00",
+          "exit_bar": "2021-05-11T14:18:00-04:00",
+          "entry_price": 413.03,
+          "exit_price": 413.275
+        },
+        {
+          "date": "2021-10-01",
+          "direction": 1,
+          "signal_bar": "2021-10-01T11:14:00-04:00",
+          "entry_bar": "2021-10-01T11:16:00-04:00",
+          "exit_bar": "2021-10-01T14:13:00-04:00",
+          "entry_price": 430.41,
+          "exit_price": 433.735
+        },
+        {
+          "date": "2021-10-04",
+          "direction": -1,
+          "signal_bar": "2021-10-04T10:54:00-04:00",
+          "entry_bar": "2021-10-04T10:56:00-04:00",
+          "exit_bar": "2021-10-04T13:53:00-04:00",
+          "entry_price": 427.205,
+          "exit_price": 427.64
+        },
+        {
+          "date": "2021-11-30",
+          "direction": -1,
+          "signal_bar": "2021-11-30T10:49:00-05:00",
+          "entry_bar": "2021-11-30T10:51:00-05:00",
+          "exit_bar": "2021-11-30T13:48:00-05:00",
+          "entry_price": 460.54,
+          "exit_price": 457.93
+        },
+        {
+          "date": "2021-12-01",
+          "direction": -1,
+          "signal_bar": "2021-12-01T12:59:00-05:00",
+          "entry_bar": "2021-12-01T13:01:00-05:00",
+          "exit_bar": "2021-12-01T15:58:00-05:00",
+          "entry_price": 460.87,
+          "exit_price": 451.64
+        },
+        {
+          "date": "2021-12-02",
+          "direction": 1,
+          "signal_bar": "2021-12-02T10:59:00-05:00",
+          "entry_bar": "2021-12-02T11:01:00-05:00",
+          "exit_bar": "2021-12-02T13:58:00-05:00",
+          "entry_price": 454.37,
+          "exit_price": 458.19
+        },
+        {
+          "date": "2021-12-03",
+          "direction": -1,
+          "signal_bar": "2021-12-03T10:44:00-05:00",
+          "entry_bar": "2021-12-03T10:46:00-05:00",
+          "exit_bar": "2021-12-03T13:43:00-05:00",
+          "entry_price": 452.48,
+          "exit_price": 451.18
+        },
+        {
+          "date": "2021-12-17",
+          "direction": 1,
+          "signal_bar": "2021-12-17T10:34:00-05:00",
+          "entry_bar": "2021-12-17T10:36:00-05:00",
+          "exit_bar": "2021-12-17T13:33:00-05:00",
+          "entry_price": 460.7,
+          "exit_price": 462.93
+        }
+      ],
+      "top5_gross_positive_share": 0.8273127768817203,
+      "costs": {
+        "5": {
+          "net_pct": 6.99207330815438,
+          "net_pct_by_half": [
+            3.30977128084578,
+            3.682302027308599
+          ],
+          "random_pct_beaten": 80.6
+        },
+        "10": {
+          "net_pct": 5.993911818065946,
+          "net_pct_by_half": [
+            2.810843793279027,
+            3.183068024786919
+          ],
+          "random_pct_beaten": 80.6
+        }
+      },
+      "net_pct_10bps_without_best_day": 4.189175124421317
+    },
+    {
+      "round": 59117,
+      "configuration": [
+        "exponential_center",
+        22,
+        true,
+        176,
+        "1035-1315"
+      ],
+      "trades": 10,
+      "trade_records": [
+        {
+          "date": "2020-09-03",
+          "direction": -1,
+          "signal_bar": "2020-09-03T10:49:00-04:00",
+          "entry_bar": "2020-09-03T10:51:00-04:00",
+          "exit_bar": "2020-09-03T13:47:00-04:00",
+          "entry_price": 351.09,
+          "exit_price": 345.27
+        },
+        {
+          "date": "2021-03-04",
+          "direction": -1,
+          "signal_bar": "2021-03-04T12:24:00-05:00",
+          "entry_bar": "2021-03-04T12:26:00-05:00",
+          "exit_bar": "2021-03-04T15:22:00-05:00",
+          "entry_price": 380.31,
+          "exit_price": 375.08
+        },
+        {
+          "date": "2021-05-11",
+          "direction": 1,
+          "signal_bar": "2021-05-11T11:19:00-04:00",
+          "entry_bar": "2021-05-11T11:21:00-04:00",
+          "exit_bar": "2021-05-11T14:17:00-04:00",
+          "entry_price": 413.03,
+          "exit_price": 413.47
+        },
+        {
+          "date": "2021-10-01",
+          "direction": 1,
+          "signal_bar": "2021-10-01T11:14:00-04:00",
+          "entry_bar": "2021-10-01T11:16:00-04:00",
+          "exit_bar": "2021-10-01T14:12:00-04:00",
+          "entry_price": 430.41,
+          "exit_price": 433.855
+        },
+        {
+          "date": "2021-10-04",
+          "direction": -1,
+          "signal_bar": "2021-10-04T10:54:00-04:00",
+          "entry_bar": "2021-10-04T10:56:00-04:00",
+          "exit_bar": "2021-10-04T13:52:00-04:00",
+          "entry_price": 427.205,
+          "exit_price": 427.835
+        },
+        {
+          "date": "2021-11-30",
+          "direction": -1,
+          "signal_bar": "2021-11-30T10:49:00-05:00",
+          "entry_bar": "2021-11-30T10:51:00-05:00",
+          "exit_bar": "2021-11-30T13:47:00-05:00",
+          "entry_price": 460.54,
+          "exit_price": 457.99
+        },
+        {
+          "date": "2021-12-01",
+          "direction": -1,
+          "signal_bar": "2021-12-01T12:59:00-05:00",
+          "entry_bar": "2021-12-01T13:01:00-05:00",
+          "exit_bar": "2021-12-01T15:57:00-05:00",
+          "entry_price": 460.87,
+          "exit_price": 451.85
+        },
+        {
+          "date": "2021-12-02",
+          "direction": 1,
+          "signal_bar": "2021-12-02T10:59:00-05:00",
+          "entry_bar": "2021-12-02T11:01:00-05:00",
+          "exit_bar": "2021-12-02T13:57:00-05:00",
+          "entry_price": 454.37,
+          "exit_price": 458.06
+        },
+        {
+          "date": "2021-12-03",
+          "direction": -1,
+          "signal_bar": "2021-12-03T10:44:00-05:00",
+          "entry_bar": "2021-12-03T10:46:00-05:00",
+          "exit_bar": "2021-12-03T13:42:00-05:00",
+          "entry_price": 452.48,
+          "exit_price": 450.8
+        },
+        {
+          "date": "2021-12-17",
+          "direction": 1,
+          "signal_bar": "2021-12-17T10:34:00-05:00",
+          "entry_bar": "2021-12-17T10:36:00-05:00",
+          "exit_bar": "2021-12-17T13:32:00-05:00",
+          "entry_price": 460.7,
+          "exit_price": 462.95
+        }
+      ],
+      "top5_gross_positive_share": 0.8128769087452083,
+      "costs": {
+        "5": {
+          "net_pct": 6.9767814656746765,
+          "net_pct_by_half": [
+            3.293337000325031,
+            3.683444465349646
+          ],
+          "random_pct_beaten": 81.4
+        },
+        "10": {
+          "net_pct": 5.978561536248619,
+          "net_pct_by_half": [
+            2.794326244791967,
+            3.184235291456652
+          ],
+          "random_pct_beaten": 81.4
+        }
+      },
+      "net_pct_10bps_without_best_day": 4.219436403347803
+    },
+    {
+      "round": 59281,
+      "configuration": [
+        "exponential_center",
+        23,
+        true,
+        176,
+        "1035-1315"
+      ],
+      "trades": 10,
+      "trade_records": [
+        {
+          "date": "2020-09-03",
+          "direction": -1,
+          "signal_bar": "2020-09-03T10:49:00-04:00",
+          "entry_bar": "2020-09-03T10:51:00-04:00",
+          "exit_bar": "2020-09-03T13:47:00-04:00",
+          "entry_price": 351.09,
+          "exit_price": 345.27
+        },
+        {
+          "date": "2021-03-04",
+          "direction": -1,
+          "signal_bar": "2021-03-04T12:24:00-05:00",
+          "entry_bar": "2021-03-04T12:26:00-05:00",
+          "exit_bar": "2021-03-04T15:22:00-05:00",
+          "entry_price": 380.31,
+          "exit_price": 375.08
+        },
+        {
+          "date": "2021-05-11",
+          "direction": 1,
+          "signal_bar": "2021-05-11T11:19:00-04:00",
+          "entry_bar": "2021-05-11T11:21:00-04:00",
+          "exit_bar": "2021-05-11T14:17:00-04:00",
+          "entry_price": 413.03,
+          "exit_price": 413.47
+        },
+        {
+          "date": "2021-10-01",
+          "direction": 1,
+          "signal_bar": "2021-10-01T11:14:00-04:00",
+          "entry_bar": "2021-10-01T11:16:00-04:00",
+          "exit_bar": "2021-10-01T14:12:00-04:00",
+          "entry_price": 430.41,
+          "exit_price": 433.855
+        },
+        {
+          "date": "2021-10-04",
+          "direction": -1,
+          "signal_bar": "2021-10-04T10:54:00-04:00",
+          "entry_bar": "2021-10-04T10:56:00-04:00",
+          "exit_bar": "2021-10-04T13:52:00-04:00",
+          "entry_price": 427.205,
+          "exit_price": 427.835
+        },
+        {
+          "date": "2021-11-30",
+          "direction": -1,
+          "signal_bar": "2021-11-30T10:49:00-05:00",
+          "entry_bar": "2021-11-30T10:51:00-05:00",
+          "exit_bar": "2021-11-30T13:47:00-05:00",
+          "entry_price": 460.54,
+          "exit_price": 457.99
+        },
+        {
+          "date": "2021-12-01",
+          "direction": -1,
+          "signal_bar": "2021-12-01T12:59:00-05:00",
+          "entry_bar": "2021-12-01T13:01:00-05:00",
+          "exit_bar": "2021-12-01T15:57:00-05:00",
+          "entry_price": 460.87,
+          "exit_price": 451.85
+        },
+        {
+          "date": "2021-12-02",
+          "direction": 1,
+          "signal_bar": "2021-12-02T10:59:00-05:00",
+          "entry_bar": "2021-12-02T11:01:00-05:00",
+          "exit_bar": "2021-12-02T13:57:00-05:00",
+          "entry_price": 454.37,
+          "exit_price": 458.06
+        },
+        {
+          "date": "2021-12-03",
+          "direction": -1,
+          "signal_bar": "2021-12-03T10:44:00-05:00",
+          "entry_bar": "2021-12-03T10:46:00-05:00",
+          "exit_bar": "2021-12-03T13:42:00-05:00",
+          "entry_price": 452.48,
+          "exit_price": 450.8
+        },
+        {
+          "date": "2021-12-17",
+          "direction": 1,
+          "signal_bar": "2021-12-17T10:34:00-05:00",
+          "entry_bar": "2021-12-17T10:36:00-05:00",
+          "exit_bar": "2021-12-17T13:32:00-05:00",
+          "entry_price": 460.7,
+          "exit_price": 462.95
+        }
+      ],
+      "top5_gross_positive_share": 0.8128769087452083,
+      "costs": {
+        "5": {
+          "net_pct": 6.9767814656746765,
+          "net_pct_by_half": [
+            3.293337000325031,
+            3.683444465349646
+          ],
+          "random_pct_beaten": 81.4
+        },
+        "10": {
+          "net_pct": 5.978561536248619,
+          "net_pct_by_half": [
+            2.794326244791967,
+            3.184235291456652
+          ],
+          "random_pct_beaten": 81.4
+        }
+      },
+      "net_pct_10bps_without_best_day": 4.219436403347803
+    },
+    {
+      "round": 59661,
+      "configuration": [
+        "exponential_center",
+        22,
+        true,
+        175,
+        "1035-1315"
+      ],
+      "trades": 10,
+      "trade_records": [
+        {
+          "date": "2020-09-03",
+          "direction": -1,
+          "signal_bar": "2020-09-03T10:49:00-04:00",
+          "entry_bar": "2020-09-03T10:51:00-04:00",
+          "exit_bar": "2020-09-03T13:46:00-04:00",
+          "entry_price": 351.09,
+          "exit_price": 345.3
+        },
+        {
+          "date": "2021-03-04",
+          "direction": -1,
+          "signal_bar": "2021-03-04T12:24:00-05:00",
+          "entry_bar": "2021-03-04T12:26:00-05:00",
+          "exit_bar": "2021-03-04T15:21:00-05:00",
+          "entry_price": 380.31,
+          "exit_price": 374.6
+        },
+        {
+          "date": "2021-05-11",
+          "direction": 1,
+          "signal_bar": "2021-05-11T11:19:00-04:00",
+          "entry_bar": "2021-05-11T11:21:00-04:00",
+          "exit_bar": "2021-05-11T14:16:00-04:00",
+          "entry_price": 413.03,
+          "exit_price": 413.41
+        },
+        {
+          "date": "2021-10-01",
+          "direction": 1,
+          "signal_bar": "2021-10-01T11:14:00-04:00",
+          "entry_bar": "2021-10-01T11:16:00-04:00",
+          "exit_bar": "2021-10-01T14:11:00-04:00",
+          "entry_price": 430.41,
+          "exit_price": 433.96
+        },
+        {
+          "date": "2021-10-04",
+          "direction": -1,
+          "signal_bar": "2021-10-04T10:54:00-04:00",
+          "entry_bar": "2021-10-04T10:56:00-04:00",
+          "exit_bar": "2021-10-04T13:51:00-04:00",
+          "entry_price": 427.205,
+          "exit_price": 427.985
+        },
+        {
+          "date": "2021-11-30",
+          "direction": -1,
+          "signal_bar": "2021-11-30T10:49:00-05:00",
+          "entry_bar": "2021-11-30T10:51:00-05:00",
+          "exit_bar": "2021-11-30T13:46:00-05:00",
+          "entry_price": 460.54,
+          "exit_price": 457.94
+        },
+        {
+          "date": "2021-12-01",
+          "direction": -1,
+          "signal_bar": "2021-12-01T12:59:00-05:00",
+          "entry_bar": "2021-12-01T13:01:00-05:00",
+          "exit_bar": "2021-12-01T15:56:00-05:00",
+          "entry_price": 460.87,
+          "exit_price": 452.12
+        },
+        {
+          "date": "2021-12-02",
+          "direction": 1,
+          "signal_bar": "2021-12-02T10:59:00-05:00",
+          "entry_bar": "2021-12-02T11:01:00-05:00",
+          "exit_bar": "2021-12-02T13:56:00-05:00",
+          "entry_price": 454.37,
+          "exit_price": 458.0
+        },
+        {
+          "date": "2021-12-03",
+          "direction": -1,
+          "signal_bar": "2021-12-03T10:44:00-05:00",
+          "entry_bar": "2021-12-03T10:46:00-05:00",
+          "exit_bar": "2021-12-03T13:41:00-05:00",
+          "entry_price": 452.48,
+          "exit_price": 451.06
+        },
+        {
+          "date": "2021-12-17",
+          "direction": 1,
+          "signal_bar": "2021-12-17T10:34:00-05:00",
+          "entry_bar": "2021-12-17T10:36:00-05:00",
+          "exit_bar": "2021-12-17T13:31:00-05:00",
+          "entry_price": 460.7,
+          "exit_price": 462.77
+        }
+      ],
+      "top5_gross_positive_share": 0.8245668944141005,
+      "costs": {
+        "5": {
+          "net_pct": 6.911750757763101,
+          "net_pct_by_half": [
+            3.385797958445043,
+            3.5259527993180573
+          ],
+          "random_pct_beaten": 79.9
+        },
+        "10": {
+          "net_pct": 5.913540715561434,
+          "net_pct_by_half": [
+            2.88682354666501,
+            3.026717168896424
+          ],
+          "random_pct_beaten": 79.9
+        }
+      },
+      "net_pct_10bps_without_best_day": 4.213059017902662
+    },
+    {
+      "round": 60028,
+      "configuration": [
+        "exponential_center",
+        23,
+        true,
+        175,
+        "1035-1315"
+      ],
+      "trades": 10,
+      "trade_records": [
+        {
+          "date": "2020-09-03",
+          "direction": -1,
+          "signal_bar": "2020-09-03T10:49:00-04:00",
+          "entry_bar": "2020-09-03T10:51:00-04:00",
+          "exit_bar": "2020-09-03T13:46:00-04:00",
+          "entry_price": 351.09,
+          "exit_price": 345.3
+        },
+        {
+          "date": "2021-03-04",
+          "direction": -1,
+          "signal_bar": "2021-03-04T12:24:00-05:00",
+          "entry_bar": "2021-03-04T12:26:00-05:00",
+          "exit_bar": "2021-03-04T15:21:00-05:00",
+          "entry_price": 380.31,
+          "exit_price": 374.6
+        },
+        {
+          "date": "2021-05-11",
+          "direction": 1,
+          "signal_bar": "2021-05-11T11:19:00-04:00",
+          "entry_bar": "2021-05-11T11:21:00-04:00",
+          "exit_bar": "2021-05-11T14:16:00-04:00",
+          "entry_price": 413.03,
+          "exit_price": 413.41
+        },
+        {
+          "date": "2021-10-01",
+          "direction": 1,
+          "signal_bar": "2021-10-01T11:14:00-04:00",
+          "entry_bar": "2021-10-01T11:16:00-04:00",
+          "exit_bar": "2021-10-01T14:11:00-04:00",
+          "entry_price": 430.41,
+          "exit_price": 433.96
+        },
+        {
+          "date": "2021-10-04",
+          "direction": -1,
+          "signal_bar": "2021-10-04T10:54:00-04:00",
+          "entry_bar": "2021-10-04T10:56:00-04:00",
+          "exit_bar": "2021-10-04T13:51:00-04:00",
+          "entry_price": 427.205,
+          "exit_price": 427.985
+        },
+        {
+          "date": "2021-11-30",
+          "direction": -1,
+          "signal_bar": "2021-11-30T10:49:00-05:00",
+          "entry_bar": "2021-11-30T10:51:00-05:00",
+          "exit_bar": "2021-11-30T13:46:00-05:00",
+          "entry_price": 460.54,
+          "exit_price": 457.94
+        },
+        {
+          "date": "2021-12-01",
+          "direction": -1,
+          "signal_bar": "2021-12-01T12:59:00-05:00",
+          "entry_bar": "2021-12-01T13:01:00-05:00",
+          "exit_bar": "2021-12-01T15:56:00-05:00",
+          "entry_price": 460.87,
+          "exit_price": 452.12
+        },
+        {
+          "date": "2021-12-02",
+          "direction": 1,
+          "signal_bar": "2021-12-02T10:59:00-05:00",
+          "entry_bar": "2021-12-02T11:01:00-05:00",
+          "exit_bar": "2021-12-02T13:56:00-05:00",
+          "entry_price": 454.37,
+          "exit_price": 458.0
+        },
+        {
+          "date": "2021-12-03",
+          "direction": -1,
+          "signal_bar": "2021-12-03T10:44:00-05:00",
+          "entry_bar": "2021-12-03T10:46:00-05:00",
+          "exit_bar": "2021-12-03T13:41:00-05:00",
+          "entry_price": 452.48,
+          "exit_price": 451.06
+        },
+        {
+          "date": "2021-12-17",
+          "direction": 1,
+          "signal_bar": "2021-12-17T10:34:00-05:00",
+          "entry_bar": "2021-12-17T10:36:00-05:00",
+          "exit_bar": "2021-12-17T13:31:00-05:00",
+          "entry_price": 460.7,
+          "exit_price": 462.77
+        }
+      ],
+      "top5_gross_positive_share": 0.8245668944141005,
+      "costs": {
+        "5": {
+          "net_pct": 6.911750757763101,
+          "net_pct_by_half": [
+            3.385797958445043,
+            3.5259527993180573
+          ],
+          "random_pct_beaten": 79.9
+        },
+        "10": {
+          "net_pct": 5.913540715561434,
+          "net_pct_by_half": [
+            2.88682354666501,
+            3.026717168896424
+          ],
+          "random_pct_beaten": 79.9
+        }
+      },
+      "net_pct_10bps_without_best_day": 4.213059017902662
+    },
+    {
+      "round": 441256,
+      "configuration": [
+        "body_acceleration",
+        8,
+        false,
+        232,
+        "1205-1245"
+      ],
+      "trades": 15,
+      "trade_records": [
+        {
+          "date": "2020-10-28",
+          "direction": -1,
+          "signal_bar": "2020-10-28T12:04:00-04:00",
+          "entry_bar": "2020-10-28T12:06:00-04:00",
+          "exit_bar": "2020-10-28T15:58:00-04:00",
+          "entry_price": 329.72,
+          "exit_price": 326.36
+        },
+        {
+          "date": "2021-02-01",
+          "direction": -1,
+          "signal_bar": "2021-02-01T12:04:00-05:00",
+          "entry_bar": "2021-02-01T12:06:00-05:00",
+          "exit_bar": "2021-02-01T15:58:00-05:00",
+          "entry_price": 375.57,
+          "exit_price": 376.855
+        },
+        {
+          "date": "2021-02-23",
+          "direction": 1,
+          "signal_bar": "2021-02-23T12:04:00-05:00",
+          "entry_bar": "2021-02-23T12:06:00-05:00",
+          "exit_bar": "2021-02-23T15:58:00-05:00",
+          "entry_price": 383.31,
+          "exit_price": 387.86
+        },
+        {
+          "date": "2021-02-24",
+          "direction": -1,
+          "signal_bar": "2021-02-24T12:04:00-05:00",
+          "entry_bar": "2021-02-24T12:06:00-05:00",
+          "exit_bar": "2021-02-24T15:58:00-05:00",
+          "entry_price": 390.26,
+          "exit_price": 392.16
+        },
+        {
+          "date": "2021-03-04",
+          "direction": -1,
+          "signal_bar": "2021-03-04T12:04:00-05:00",
+          "entry_bar": "2021-03-04T12:06:00-05:00",
+          "exit_bar": "2021-03-04T15:58:00-05:00",
+          "entry_price": 383.7,
+          "exit_price": 375.67
+        },
+        {
+          "date": "2021-05-12",
+          "direction": -1,
+          "signal_bar": "2021-05-12T12:04:00-04:00",
+          "entry_bar": "2021-05-12T12:06:00-04:00",
+          "exit_bar": "2021-05-12T15:58:00-04:00",
+          "entry_price": 407.89,
+          "exit_price": 405.55
+        },
+        {
+          "date": "2021-07-19",
+          "direction": 1,
+          "signal_bar": "2021-07-19T12:04:00-04:00",
+          "entry_bar": "2021-07-19T12:06:00-04:00",
+          "exit_bar": "2021-07-19T15:58:00-04:00",
+          "entry_price": 423.9,
+          "exit_price": 424.2
+        },
+        {
+          "date": "2021-09-17",
+          "direction": -1,
+          "signal_bar": "2021-09-17T12:04:00-04:00",
+          "entry_bar": "2021-09-17T12:06:00-04:00",
+          "exit_bar": "2021-09-17T15:58:00-04:00",
+          "entry_price": 442.665,
+          "exit_price": 441.82
+        },
+        {
+          "date": "2021-09-21",
+          "direction": -1,
+          "signal_bar": "2021-09-21T12:04:00-04:00",
+          "entry_bar": "2021-09-21T12:06:00-04:00",
+          "exit_bar": "2021-09-21T15:58:00-04:00",
+          "entry_price": 436.26,
+          "exit_price": 434.425
+        },
+        {
+          "date": "2021-10-04",
+          "direction": 1,
+          "signal_bar": "2021-10-04T12:04:00-04:00",
+          "entry_bar": "2021-10-04T12:06:00-04:00",
+          "exit_bar": "2021-10-04T15:58:00-04:00",
+          "entry_price": 427.97,
+          "exit_price": 428.48
+        },
+        {
+          "date": "2021-10-06",
+          "direction": 1,
+          "signal_bar": "2021-10-06T12:04:00-04:00",
+          "entry_bar": "2021-10-06T12:06:00-04:00",
+          "exit_bar": "2021-10-06T15:58:00-04:00",
+          "entry_price": 429.91,
+          "exit_price": 434.87
+        },
+        {
+          "date": "2021-10-12",
+          "direction": -1,
+          "signal_bar": "2021-10-12T12:04:00-04:00",
+          "entry_bar": "2021-10-12T12:06:00-04:00",
+          "exit_bar": "2021-10-12T15:58:00-04:00",
+          "entry_price": 435.91,
+          "exit_price": 433.71
+        },
+        {
+          "date": "2021-11-30",
+          "direction": 1,
+          "signal_bar": "2021-11-30T12:04:00-05:00",
+          "entry_bar": "2021-11-30T12:06:00-05:00",
+          "exit_bar": "2021-11-30T15:58:00-05:00",
+          "entry_price": 456.66,
+          "exit_price": 456.1
+        },
+        {
+          "date": "2021-12-01",
+          "direction": -1,
+          "signal_bar": "2021-12-01T12:04:00-05:00",
+          "entry_bar": "2021-12-01T12:06:00-05:00",
+          "exit_bar": "2021-12-01T15:58:00-05:00",
+          "entry_price": 463.26,
+          "exit_price": 451.64
+        },
+        {
+          "date": "2021-12-17",
+          "direction": 1,
+          "signal_bar": "2021-12-17T12:04:00-05:00",
+          "entry_bar": "2021-12-17T12:06:00-05:00",
+          "exit_bar": "2021-12-17T15:58:00-05:00",
+          "entry_price": 460.62,
+          "exit_price": 460.68
+        }
+      ],
+      "top5_gross_positive_share": 0.807905554428405,
+      "costs": {
+        "5": {
+          "net_pct": 7.404145473406827,
+          "net_pct_by_half": [
+            4.899185773213799,
+            2.504959700193028
+          ],
+          "random_pct_beaten": 100.0
+        },
+        "10": {
+          "net_pct": 5.90617543750154,
+          "net_pct_by_half": [
+            3.799654434503964,
+            2.1065210029975767
+          ],
+          "random_pct_beaten": 100.0
+        }
+      },
+      "net_pct_10bps_without_best_day": 3.595356458958174
+    },
+    {
+      "round": 440466,
+      "configuration": [
+        "body_acceleration",
+        8,
+        false,
+        231,
+        "1205-1245"
+      ],
+      "trades": 15,
+      "trade_records": [
+        {
+          "date": "2020-10-28",
+          "direction": -1,
+          "signal_bar": "2020-10-28T12:04:00-04:00",
+          "entry_bar": "2020-10-28T12:06:00-04:00",
+          "exit_bar": "2020-10-28T15:57:00-04:00",
+          "entry_price": 329.72,
+          "exit_price": 326.53
+        },
+        {
+          "date": "2021-02-01",
+          "direction": -1,
+          "signal_bar": "2021-02-01T12:04:00-05:00",
+          "entry_bar": "2021-02-01T12:06:00-05:00",
+          "exit_bar": "2021-02-01T15:57:00-05:00",
+          "entry_price": 375.57,
+          "exit_price": 376.82
+        },
+        {
+          "date": "2021-02-23",
+          "direction": 1,
+          "signal_bar": "2021-02-23T12:04:00-05:00",
+          "entry_bar": "2021-02-23T12:06:00-05:00",
+          "exit_bar": "2021-02-23T15:57:00-05:00",
+          "entry_price": 383.31,
+          "exit_price": 387.63
+        },
+        {
+          "date": "2021-02-24",
+          "direction": -1,
+          "signal_bar": "2021-02-24T12:04:00-05:00",
+          "entry_bar": "2021-02-24T12:06:00-05:00",
+          "exit_bar": "2021-02-24T15:57:00-05:00",
+          "entry_price": 390.26,
+          "exit_price": 392.06
+        },
+        {
+          "date": "2021-03-04",
+          "direction": -1,
+          "signal_bar": "2021-03-04T12:04:00-05:00",
+          "entry_bar": "2021-03-04T12:06:00-05:00",
+          "exit_bar": "2021-03-04T15:57:00-05:00",
+          "entry_price": 383.7,
+          "exit_price": 375.31
+        },
+        {
+          "date": "2021-05-12",
+          "direction": -1,
+          "signal_bar": "2021-05-12T12:04:00-04:00",
+          "entry_bar": "2021-05-12T12:06:00-04:00",
+          "exit_bar": "2021-05-12T15:57:00-04:00",
+          "entry_price": 407.89,
+          "exit_price": 405.215
+        },
+        {
+          "date": "2021-07-19",
+          "direction": 1,
+          "signal_bar": "2021-07-19T12:04:00-04:00",
+          "entry_bar": "2021-07-19T12:06:00-04:00",
+          "exit_bar": "2021-07-19T15:57:00-04:00",
+          "entry_price": 423.9,
+          "exit_price": 423.995
+        },
+        {
+          "date": "2021-09-17",
+          "direction": -1,
+          "signal_bar": "2021-09-17T12:04:00-04:00",
+          "entry_bar": "2021-09-17T12:06:00-04:00",
+          "exit_bar": "2021-09-17T15:57:00-04:00",
+          "entry_price": 442.665,
+          "exit_price": 441.625
+        },
+        {
+          "date": "2021-09-21",
+          "direction": -1,
+          "signal_bar": "2021-09-21T12:04:00-04:00",
+          "entry_bar": "2021-09-21T12:06:00-04:00",
+          "exit_bar": "2021-09-21T15:57:00-04:00",
+          "entry_price": 436.26,
+          "exit_price": 434.265
+        },
+        {
+          "date": "2021-10-04",
+          "direction": 1,
+          "signal_bar": "2021-10-04T12:04:00-04:00",
+          "entry_bar": "2021-10-04T12:06:00-04:00",
+          "exit_bar": "2021-10-04T15:57:00-04:00",
+          "entry_price": 427.97,
+          "exit_price": 428.37
+        },
+        {
+          "date": "2021-10-06",
+          "direction": 1,
+          "signal_bar": "2021-10-06T12:04:00-04:00",
+          "entry_bar": "2021-10-06T12:06:00-04:00",
+          "exit_bar": "2021-10-06T15:57:00-04:00",
+          "entry_price": 429.91,
+          "exit_price": 434.98
+        },
+        {
+          "date": "2021-10-12",
+          "direction": -1,
+          "signal_bar": "2021-10-12T12:04:00-04:00",
+          "entry_bar": "2021-10-12T12:06:00-04:00",
+          "exit_bar": "2021-10-12T15:57:00-04:00",
+          "entry_price": 435.91,
+          "exit_price": 433.78
+        },
+        {
+          "date": "2021-11-30",
+          "direction": 1,
+          "signal_bar": "2021-11-30T12:04:00-05:00",
+          "entry_bar": "2021-11-30T12:06:00-05:00",
+          "exit_bar": "2021-11-30T15:57:00-05:00",
+          "entry_price": 456.66,
+          "exit_price": 455.99
+        },
+        {
+          "date": "2021-12-01",
+          "direction": -1,
+          "signal_bar": "2021-12-01T12:04:00-05:00",
+          "entry_bar": "2021-12-01T12:06:00-05:00",
+          "exit_bar": "2021-12-01T15:57:00-05:00",
+          "entry_price": 463.26,
+          "exit_price": 451.85
+        },
+        {
+          "date": "2021-12-17",
+          "direction": 1,
+          "signal_bar": "2021-12-17T12:04:00-05:00",
+          "entry_bar": "2021-12-17T12:06:00-05:00",
+          "exit_bar": "2021-12-17T15:57:00-05:00",
+          "entry_price": 460.62,
+          "exit_price": 460.44
+        }
+      ],
+      "top5_gross_positive_share": 0.8022919509272782,
+      "costs": {
+        "5": {
+          "net_pct": 7.398330386921481,
+          "net_pct_by_half": [
+            5.030944191132789,
+            2.3673861957886935
+          ],
+          "random_pct_beaten": 100.0
+        },
+        "10": {
+          "net_pct": 5.90054202436573,
+          "net_pct_by_half": [
+            3.931587124596053,
+            1.968954899769677
+          ],
+          "random_pct_beaten": 100.0
+        }
+      },
+      "net_pct_10bps_without_best_day": 3.6350992924225527
+    },
+    {
+      "round": 58719,
+      "configuration": [
+        "exponential_center",
+        24,
+        true,
+        172,
+        "1035-1315"
+      ],
+      "trades": 8,
+      "trade_records": [
+        {
+          "date": "2020-09-03",
+          "direction": -1,
+          "signal_bar": "2020-09-03T10:49:00-04:00",
+          "entry_bar": "2020-09-03T10:51:00-04:00",
+          "exit_bar": "2020-09-03T13:43:00-04:00",
+          "entry_price": 351.09,
+          "exit_price": 345.15
+        },
+        {
+          "date": "2021-03-04",
+          "direction": -1,
+          "signal_bar": "2021-03-04T12:24:00-05:00",
+          "entry_bar": "2021-03-04T12:26:00-05:00",
+          "exit_bar": "2021-03-04T15:18:00-05:00",
+          "entry_price": 380.31,
+          "exit_price": 375.5
+        },
+        {
+          "date": "2021-10-01",
+          "direction": 1,
+          "signal_bar": "2021-10-01T11:14:00-04:00",
+          "entry_bar": "2021-10-01T11:16:00-04:00",
+          "exit_bar": "2021-10-01T14:08:00-04:00",
+          "entry_price": 430.41,
+          "exit_price": 433.93
+        },
+        {
+          "date": "2021-11-30",
+          "direction": -1,
+          "signal_bar": "2021-11-30T10:49:00-05:00",
+          "entry_bar": "2021-11-30T10:51:00-05:00",
+          "exit_bar": "2021-11-30T13:43:00-05:00",
+          "entry_price": 460.54,
+          "exit_price": 457.9
+        },
+        {
+          "date": "2021-12-01",
+          "direction": -1,
+          "signal_bar": "2021-12-01T12:59:00-05:00",
+          "entry_bar": "2021-12-01T13:01:00-05:00",
+          "exit_bar": "2021-12-01T15:53:00-05:00",
+          "entry_price": 460.87,
+          "exit_price": 453.4
+        },
+        {
+          "date": "2021-12-02",
+          "direction": 1,
+          "signal_bar": "2021-12-02T10:59:00-05:00",
+          "entry_bar": "2021-12-02T11:01:00-05:00",
+          "exit_bar": "2021-12-02T13:53:00-05:00",
+          "entry_price": 454.37,
+          "exit_price": 457.54
+        },
+        {
+          "date": "2021-12-03",
+          "direction": -1,
+          "signal_bar": "2021-12-03T10:44:00-05:00",
+          "entry_bar": "2021-12-03T10:46:00-05:00",
+          "exit_bar": "2021-12-03T13:38:00-05:00",
+          "entry_price": 452.48,
+          "exit_price": 450.96
+        },
+        {
+          "date": "2021-12-17",
+          "direction": 1,
+          "signal_bar": "2021-12-17T10:34:00-05:00",
+          "entry_bar": "2021-12-17T10:36:00-05:00",
+          "exit_bar": "2021-12-17T13:28:00-05:00",
+          "entry_price": 460.7,
+          "exit_price": 462.53
+        }
+      ],
+      "top5_gross_positive_share": 0.8234458219366779,
+      "costs": {
+        "5": {
+          "net_pct": 6.601148412115511,
+          "net_pct_by_half": [
+            3.475525844180062,
+            3.125622567935448
+          ],
+          "random_pct_beaten": 83.9
+        },
+        "10": {
+          "net_pct": 5.802935377054809,
+          "net_pct_by_half": [
+            3.176595247535811,
+            2.6263401295189994
+          ],
+          "random_pct_beaten": 83.9
+        }
+      },
+      "net_pct_10bps_without_best_day": 4.309369624683628
+    },
+    {
+      "round": 58718,
+      "configuration": [
+        "exponential_center",
+        24,
+        true,
+        171,
+        "1035-1315"
+      ],
+      "trades": 8,
+      "trade_records": [
+        {
+          "date": "2020-09-03",
+          "direction": -1,
+          "signal_bar": "2020-09-03T10:49:00-04:00",
+          "entry_bar": "2020-09-03T10:51:00-04:00",
+          "exit_bar": "2020-09-03T13:42:00-04:00",
+          "entry_price": 351.09,
+          "exit_price": 345.47
+        },
+        {
+          "date": "2021-03-04",
+          "direction": -1,
+          "signal_bar": "2021-03-04T12:24:00-05:00",
+          "entry_bar": "2021-03-04T12:26:00-05:00",
+          "exit_bar": "2021-03-04T15:17:00-05:00",
+          "entry_price": 380.31,
+          "exit_price": 375.37
+        },
+        {
+          "date": "2021-10-01",
+          "direction": 1,
+          "signal_bar": "2021-10-01T11:14:00-04:00",
+          "entry_bar": "2021-10-01T11:16:00-04:00",
+          "exit_bar": "2021-10-01T14:07:00-04:00",
+          "entry_price": 430.41,
+          "exit_price": 434.035
+        },
+        {
+          "date": "2021-11-30",
+          "direction": -1,
+          "signal_bar": "2021-11-30T10:49:00-05:00",
+          "entry_bar": "2021-11-30T10:51:00-05:00",
+          "exit_bar": "2021-11-30T13:42:00-05:00",
+          "entry_price": 460.54,
+          "exit_price": 457.87
+        },
+        {
+          "date": "2021-12-01",
+          "direction": -1,
+          "signal_bar": "2021-12-01T12:59:00-05:00",
+          "entry_bar": "2021-12-01T13:01:00-05:00",
+          "exit_bar": "2021-12-01T15:52:00-05:00",
+          "entry_price": 460.87,
+          "exit_price": 453.14
+        },
+        {
+          "date": "2021-12-02",
+          "direction": 1,
+          "signal_bar": "2021-12-02T10:59:00-05:00",
+          "entry_bar": "2021-12-02T11:01:00-05:00",
+          "exit_bar": "2021-12-02T13:52:00-05:00",
+          "entry_price": 454.37,
+          "exit_price": 457.24
+        },
+        {
+          "date": "2021-12-03",
+          "direction": -1,
+          "signal_bar": "2021-12-03T10:44:00-05:00",
+          "entry_bar": "2021-12-03T10:46:00-05:00",
+          "exit_bar": "2021-12-03T13:37:00-05:00",
+          "entry_price": 452.48,
+          "exit_price": 450.99
+        },
+        {
+          "date": "2021-12-17",
+          "direction": 1,
+          "signal_bar": "2021-12-17T10:34:00-05:00",
+          "entry_bar": "2021-12-17T10:36:00-05:00",
+          "exit_bar": "2021-12-17T13:27:00-05:00",
+          "entry_price": 460.7,
+          "exit_price": 462.54
+        }
+      ],
+      "top5_gross_positive_share": 0.8222040646364566,
+      "costs": {
+        "5": {
+          "net_pct": 6.561045204145244,
+          "net_pct_by_half": [
+            3.4429184291928983,
+            3.118126774952346
+          ],
+          "random_pct_beaten": 84.2
+        },
+        "10": {
+          "net_pct": 5.762851567313366,
+          "net_pct_by_half": [
+            3.143947153836534,
+            2.618904413476831
+          ],
+          "random_pct_beaten": 84.2
+        }
+      },
+      "net_pct_10bps_without_best_day": 4.2839117361245265
+    },
+    {
+      "round": 58971,
+      "configuration": [
+        "exponential_center",
+        22,
+        true,
+        174,
+        "1035-1315"
+      ],
+      "trades": 10,
+      "trade_records": [
+        {
+          "date": "2020-09-03",
+          "direction": -1,
+          "signal_bar": "2020-09-03T10:49:00-04:00",
+          "entry_bar": "2020-09-03T10:51:00-04:00",
+          "exit_bar": "2020-09-03T13:45:00-04:00",
+          "entry_price": 351.09,
+          "exit_price": 344.97
+        },
+        {
+          "date": "2021-03-04",
+          "direction": -1,
+          "signal_bar": "2021-03-04T12:24:00-05:00",
+          "entry_bar": "2021-03-04T12:26:00-05:00",
+          "exit_bar": "2021-03-04T15:20:00-05:00",
+          "entry_price": 380.31,
+          "exit_price": 374.92
+        },
+        {
+          "date": "2021-05-11",
+          "direction": 1,
+          "signal_bar": "2021-05-11T11:19:00-04:00",
+          "entry_bar": "2021-05-11T11:21:00-04:00",
+          "exit_bar": "2021-05-11T14:15:00-04:00",
+          "entry_price": 413.03,
+          "exit_price": 413.34
+        },
+        {
+          "date": "2021-10-01",
+          "direction": 1,
+          "signal_bar": "2021-10-01T11:14:00-04:00",
+          "entry_bar": "2021-10-01T11:16:00-04:00",
+          "exit_bar": "2021-10-01T14:10:00-04:00",
+          "entry_price": 430.41,
+          "exit_price": 433.79
+        },
+        {
+          "date": "2021-10-04",
+          "direction": -1,
+          "signal_bar": "2021-10-04T10:54:00-04:00",
+          "entry_bar": "2021-10-04T10:56:00-04:00",
+          "exit_bar": "2021-10-04T13:50:00-04:00",
+          "entry_price": 427.205,
+          "exit_price": 427.93
+        },
+        {
+          "date": "2021-11-30",
+          "direction": -1,
+          "signal_bar": "2021-11-30T10:49:00-05:00",
+          "entry_bar": "2021-11-30T10:51:00-05:00",
+          "exit_bar": "2021-11-30T13:45:00-05:00",
+          "entry_price": 460.54,
+          "exit_price": 457.94
+        },
+        {
+          "date": "2021-12-01",
+          "direction": -1,
+          "signal_bar": "2021-12-01T12:59:00-05:00",
+          "entry_bar": "2021-12-01T13:01:00-05:00",
+          "exit_bar": "2021-12-01T15:55:00-05:00",
+          "entry_price": 460.87,
+          "exit_price": 452.75
+        },
+        {
+          "date": "2021-12-02",
+          "direction": 1,
+          "signal_bar": "2021-12-02T10:59:00-05:00",
+          "entry_bar": "2021-12-02T11:01:00-05:00",
+          "exit_bar": "2021-12-02T13:55:00-05:00",
+          "entry_price": 454.37,
+          "exit_price": 457.94
+        },
+        {
+          "date": "2021-12-03",
+          "direction": -1,
+          "signal_bar": "2021-12-03T10:44:00-05:00",
+          "entry_bar": "2021-12-03T10:46:00-05:00",
+          "exit_bar": "2021-12-03T13:40:00-05:00",
+          "entry_price": 452.48,
+          "exit_price": 451.23
+        },
+        {
+          "date": "2021-12-17",
+          "direction": 1,
+          "signal_bar": "2021-12-17T10:34:00-05:00",
+          "entry_bar": "2021-12-17T10:36:00-05:00",
+          "exit_bar": "2021-12-17T13:30:00-05:00",
+          "entry_price": 460.7,
+          "exit_price": 462.91
+        }
+      ],
+      "top5_gross_positive_share": 0.8230962151146722,
+      "costs": {
+        "5": {
+          "net_pct": 6.720889698527059,
+          "net_pct_by_half": [
+            3.352117888875825,
+            3.368771809651233
+          ],
+          "random_pct_beaten": 79.0
+        },
+        "10": {
+          "net_pct": 5.722623515569177,
+          "net_pct_by_half": [
+            2.8531830624133847,
+            2.8694404531557924
+          ],
+          "random_pct_beaten": 79.0
+        }
+      },
+      "net_pct_10bps_without_best_day": 4.158976500141833
+    }
+  ]
+}

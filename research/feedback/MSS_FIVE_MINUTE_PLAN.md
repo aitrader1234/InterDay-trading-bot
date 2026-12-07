@@ -1,0 +1,5 @@
+# MSS five-minute research replay
+
+Use the same 44 complete development sessions only. Reuse the existing MSS/M2M indicator conditions for shorts, via the RMC historical signal helper. Evaluate completed bars labeled 10:00 New York time and every five minutes after that, through 11:00 or 13:00 inclusive. Take the first eligible short signal per day. Enter at the open two bars after the signal. Compare closing at 14:00 or the final regular bar if earlier, versus the close of the 120th held minute. Skip if the exit does not fit within the session or precedes entry. This gives four variants. Fixed $10,000 simulated notional, zero commission, borrow excluded.
+
+Report net totals at 5 and 10 bps per fill, chronological halves and net without the best trade at 10 bps, and strict wins over 1,000 random schedules at both costs. Match date, side and duration using uniform start positions in each regular session, with exit at the matched bar close. Seed 78113. Compare against the saved MSS-01 comparator, which uses different signal times and entry conventions. All results are in sample and there is no validation or deployment.

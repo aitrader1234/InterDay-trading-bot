@@ -1,0 +1,206 @@
+{
+  "BOUNDARY_WICK_RESULTS.json": {
+    "sha256": "3d0fda8d5f002829d9723210895d5b0ef274f300e8267d914d958522da67f9ef",
+    "sessions": 44,
+    "configurations": 8,
+    "positive_5bps": 1,
+    "positive_10bps": 0,
+    "best_10bps_id": "BW-10-follow-120",
+    "best_10bps_pct": -0.8002781449672026
+  },
+  "COMPRESSION_EXPANSION_RESULTS.json": {
+    "sha256": "341a5f8c8e02c6c75780428432599a5c4357642d2de00d980f71aca70c77e0c2",
+    "sessions": 44,
+    "configurations": 12,
+    "positive_5bps": 1,
+    "positive_10bps": 0,
+    "best_10bps_id": "CE-2.0-fade-90",
+    "best_10bps_pct": -0.44729269092065316
+  },
+  "DISTINCT_INTRADAY_RESULTS.json": {
+    "sha256": "7e0dabb6b4f3838538d356a89fa3643e7f84dcfec0171e7f521e8ee8ee8ea288",
+    "sessions": 44,
+    "configurations": 24,
+    "positive_5bps": 9,
+    "positive_10bps": 6,
+    "best_10bps_id": "volume-3-120-short",
+    "best_10bps_pct": 0.9854776097157443
+  },
+  "GAP_AGREEMENT_RESULTS.json": {
+    "sha256": "3e727d4a775042d4a4a5cb17dd7cfdf1f8a116cb833b311d98cb4fad8600e8f7",
+    "sessions": 44,
+    "configurations": 8,
+    "positive_5bps": 0,
+    "positive_10bps": 0,
+    "best_10bps_id": "GA-10-fade-120",
+    "best_10bps_pct": -3.1544621302324534
+  },
+  "INTRADAY_FAILED_BOUNCE_RESULTS.json": {
+    "sha256": "7e9319ab1e1984e4ca148b47b41936c3206bf3eef18c786f999c591035a31906",
+    "sessions": 44,
+    "configurations": 6,
+    "positive_5bps": 3,
+    "positive_10bps": 3,
+    "best_10bps_id": "FBD-75-120",
+    "best_10bps_pct": 1.7753704221135138
+  },
+  "INTRADAY_FEEDBACK_05_RESULTS.json": {
+    "sha256": "8592accc67527e70507e0a6d8bf55f127cd0c0985799d60035126f4eac8147b3",
+    "sessions": 44,
+    "configurations": 4,
+    "positive_5bps": 2,
+    "positive_10bps": 0,
+    "best_10bps_id": "R05-follow-60",
+    "best_10bps_pct": -0.9414254170057069
+  },
+  "INTRADAY_FEEDBACK_06_RESULTS.json": {
+    "sha256": "bdf5644a4a2d94f4cb24001946de7dce334d53d499a5af1619c32c52021b3f3a",
+    "sessions": 44,
+    "configurations": 4,
+    "positive_5bps": 0,
+    "positive_10bps": 0,
+    "best_10bps_id": "R06-follow-60",
+    "best_10bps_pct": -3.6446632950825135
+  },
+  "INTRADAY_FEEDBACK_07_RESULTS.json": {
+    "sha256": "596f81ba72ea01973bea328f222f70faed74d5ea1e2bdbfed20b19f4fdeefb6b",
+    "sessions": 44,
+    "configurations": 4,
+    "positive_5bps": 0,
+    "positive_10bps": 0,
+    "best_10bps_id": "R07-fade-120",
+    "best_10bps_pct": -6.4198352856807475
+  },
+  "INTRADAY_FEEDBACK_08_RESULTS.json": {
+    "sha256": "c69d846f2c08f6e2f5464ecb1c5e1259b52302d1245c6d49c13e5e525dfd908a",
+    "sessions": 44,
+    "configurations": 4,
+    "positive_5bps": 0,
+    "positive_10bps": 0,
+    "best_10bps_id": "R08-follow-60",
+    "best_10bps_pct": -6.7303603171812405
+  },
+  "INTRADAY_FEEDBACK_09_RESULTS.json": {
+    "sha256": "c99d7fa915f70eb01419e2a505aa5bd3b87ec055b2696a0dc26f817cf89ef46c",
+    "sessions": 44,
+    "configurations": 4,
+    "positive_5bps": 0,
+    "positive_10bps": 0,
+    "best_10bps_id": "R09-follow-120",
+    "best_10bps_pct": -4.168564901193102
+  },
+  "INTRADAY_FEEDBACK_10_RESULTS.json": {
+    "sha256": "5403ed850ee0c9055fd19530809f3ab8cfac21dafba26f7207918f799bf5ae36",
+    "sessions": 44,
+    "configurations": 4,
+    "positive_5bps": 0,
+    "positive_10bps": 0,
+    "best_10bps_id": "R10-fade-120",
+    "best_10bps_pct": -4.315785012415834
+  },
+  "INTRADAY_FEEDBACK_1316_7315_RESULTS.json": {
+    "sha256": "94515338f2de7b5a46a38c0184497a4ac5ced45044f64fcd1255b0aa662e8b45",
+    "sessions": 44,
+    "configurations": 6000,
+    "positive_5bps": 1261,
+    "positive_10bps": 673,
+    "best_10bps_id": "R4547",
+    "best_10bps_pct": 4.139253746233857
+  },
+  "INTRADAY_FEEDBACK_141_315_RESULTS.json": {
+    "sha256": "fb6bcd978896fcf7d2602d6148d0f88c3a206b4ffcf8e823c494d982c838046f",
+    "sessions": 44,
+    "configurations": 175,
+    "positive_5bps": 47,
+    "positive_10bps": 24,
+    "best_10bps_id": "R253",
+    "best_10bps_pct": 2.387758652966412
+  },
+  "INTRADAY_FEEDBACK_316_1315_RESULTS.json": {
+    "sha256": "71ad4449a401ee616eb858cec756beb3bea21fba7d041846f7949105b62decca",
+    "sessions": 44,
+    "configurations": 1000,
+    "positive_5bps": 303,
+    "positive_10bps": 188,
+    "best_10bps_id": "R449",
+    "best_10bps_pct": 3.5649789352640564
+  },
+  "INTRADAY_FEEDBACK_500K_RESULTS.json": {
+    "sha256": "52bf90f5b642e8786c66e0a725bc1ac52251f1be57e41ab19d8037d464999d57",
+    "sessions": 44,
+    "cycles": 500000,
+    "positive_5bps": 102514,
+    "positive_10bps": 58912,
+    "target_hits": []
+  },
+  "INTRADAY_RECOVERY_EXPLORATION_RESULTS.json": {
+    "sha256": "229cb3ee09dc0fa744224f6ae36520f5eeac87fd310085af12f779a3a8816dad",
+    "sessions": 44,
+    "configurations": 6,
+    "positive_5bps": 0,
+    "positive_10bps": 0,
+    "best_10bps_id": "REC-75-30",
+    "best_10bps_pct": -4.3293759831888
+  },
+  "INTRADAY_ROUNDS_11_15_RESULTS.json": {
+    "sha256": "79e68b449c147bee99172db1a9956bcfcf9ce592d2174794626f85ee75997f36",
+    "sessions": 44,
+    "configurations": 20,
+    "positive_5bps": 3,
+    "positive_10bps": 1,
+    "best_10bps_id": "R12-fade-120",
+    "best_10bps_pct": 0.04388259360562194
+  },
+  "INTRADAY_ROUNDS_16_65_RESULTS.json": {
+    "sha256": "b98ee018a0f6d8a41f03349c77b9579d9943a81ff36ac4c62a054615a6d71350",
+    "sessions": 44,
+    "configurations": 200,
+    "positive_5bps": 14,
+    "positive_10bps": 0,
+    "best_10bps_id": "R60-persistence-fade-60",
+    "best_10bps_pct": -0.05582384206666582
+  },
+  "INTRADAY_ROUNDS_66_140_RESULTS.json": {
+    "sha256": "a761df8087c6990c458517b6540e57663ff46f1ad02d318e0d50ad6b08f558d5",
+    "sessions": 44,
+    "configurations": 300,
+    "positive_5bps": 43,
+    "positive_10bps": 21,
+    "best_10bps_id": "R100-exponential_center-follow-180",
+    "best_10bps_pct": 3.6000029970628096
+  },
+  "LUNCH_REGIME_RESULTS.json": {
+    "sha256": "751ace48a30dbbc9c7790c1c4391b748036aa428dea037b10ae9a0babdb4407d",
+    "sessions": 44,
+    "configurations": 12,
+    "positive_5bps": 4,
+    "positive_10bps": 3,
+    "best_10bps_id": "LR-60-follow-120",
+    "best_10bps_pct": 0.7193157839469919
+  },
+  "MSS_FIVE_MINUTE_RESULTS.json": {
+    "sha256": "6dd124032a3bf06da881a1112b4cb3f5d96d14a9e19e9446fa7359cd867cf983",
+    "sessions": 44,
+    "configurations": 4,
+    "positive_5bps": 2,
+    "positive_10bps": 2,
+    "best_10bps_id": "MSF-11ET-14ET",
+    "best_10bps_pct": 1.564593511419311
+  },
+  "INTRADAY_FEEDBACK_1316_7315_JOURNAL.jsonl": {
+    "sha256": "bc5d1c67dc2d795647a0da52961cdb9a0cb66dacd7684af21a7fa3d706e4c007",
+    "bytes": 1697459
+  },
+  "INTRADAY_FEEDBACK_141_315_JOURNAL.jsonl": {
+    "sha256": "28674ef667f179dba8ad4b0bc29d37ddaf9a488213f6269a8a2f931e0d049ca2",
+    "bytes": 49215
+  },
+  "INTRADAY_FEEDBACK_316_1315_JOURNAL.jsonl": {
+    "sha256": "2454d77d9ee78f9f35ff3b9e984ccf7fa48fa8d43f03f4fc1f7a7d79ed691d18",
+    "bytes": 282162
+  },
+  "INTRADAY_FEEDBACK_500K_JOURNAL.jsonl": {
+    "sha256": "52655c96f426140e0e8c8e199b5e34259c4fc075411e5473a60044911ae57b9e",
+    "bytes": 86235201
+  }
+}

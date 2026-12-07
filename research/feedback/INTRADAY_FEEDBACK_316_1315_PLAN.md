@@ -1,0 +1,7 @@
+# SPY historical feedback cycles 316–1315
+
+Run 1,000 sequential propose, test, and evaluate cycles on the pinned 44 complete development sessions. Reuse the previous loop's 15 signals, five magnitude thresholds, five five-minute scan windows, follow/fade modes, and scorer, with holds of 20, 35, 55, 80, 100, 135, or 165 minutes. None of those durations was used in the earlier numbered feedback rounds. The 5,250 available combinations are configurations of existing signals. Use proposal seed 724160. Journal every proposal before scoring and every evaluation before the next proposal.
+
+The first and every fifth cycle explore uniformly among untested choices. Other cycles choose uniformly among the eight leading eligible parents and then among their untested one-parameter mutations, as in the prior loop. Use the prior score unchanged, including penalties for negative halves, a negative result without the best day, and fewer than 15 trades.
+
+Keep $10,000 fixed simulated notional, one first feasible trade per date, second subsequent minute open for entry, and exit at the open after the holding period within the session. Charge 5 and 10 bps at each fill, with zero commission and no modeled borrow costs. Use the shared 1,000 same-date, direction, and duration random timing draws. The +7.5% target means cumulative net P&L divided by fixed notional at 10 bps per fill. Save all outcomes and trade records. All data have been reused, so target hits remain exploratory. Historical simulation only.

@@ -1,0 +1,5 @@
+# Intraday gap agreement exploratory replay
+
+Use only the same pinned 44 complete SPY IEX development sessions. At completed five-minute boundaries from 10:05 through 13:15 New York, inspect the last six nonoverlapping blocks of five one-minute bars. Each gap in basis points is 10,000 times the ratio of the first open in that block to the preceding minute's close, minus 10,000. Take the sign of the sum, require four or more strictly same-sign gaps and a sum magnitude of at least 5 or 10 bps. Skip zero sums. Follow or fade that sign and hold 60 or 120 minutes, giving eight variants.
+
+Use the first viable signal per day, enter on the second one-minute open after the signal's final bar label and exit at the open after the hold. Use the same $10,000 fixed notional, costs, benchmark, trade records and reporting as in BOUNDARY_WICK_PLAN.md. IEX bar opens and closes are observed venue prints, which can be sparse and need not represent a transactable market-wide gap. No overnight holdings, commission, borrow fees or stops are simulated.
