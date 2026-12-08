@@ -30,7 +30,12 @@ class TerminalProgress:
             print()
             self.width = 0
         if kind == "monitor_starting":
-            print(f'{event["strategy"]} | SPY IEX | Signal previews', flush=True)
+            mode = "Alpaca paper execution" if event["orders_enabled"] else "Signal previews"
+            print(f'{event["strategy"]} | SPY IEX | {mode}', flush=True)
+        elif kind in {"paper_order_submitted", "paper_entry_filled", "paper_exit_filled"}:
+            status = kind.replace("_", " ").capitalize()
+            detail = " ".join(str(event[key]) for key in ("action", "quantity", "status", "price") if key in event)
+            print(f"{status} | {detail}", flush=True)
         elif kind == "stream_connecting":
             print("Connecting to Alpaca IEX. Waiting for the next completed SPY minute...", flush=True)
         elif kind == "history_loading":

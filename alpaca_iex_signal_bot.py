@@ -1,7 +1,4 @@
-"""Read-only autonomous SPY signal monitor for Alpaca's IEX minute-bar stream.
-
-The Alpaca connection is for market data. The monitor emits previews.
-"""
+"""SPY signal monitor with optional Alpaca paper execution."""
 from __future__ import annotations
 
 import argparse
@@ -12,6 +9,7 @@ from getpass import GetPassWarning, getpass
 import json
 import os
 import sys
+from threading import Lock
 import time as time_module
 import warnings
 from zoneinfo import ZoneInfo
@@ -47,13 +45,15 @@ class LiveSignalMonitor:
     """Consumes completed Alpaca bars and emits signal previews only."""
 
     def __init__(self, strategy_name="r59434", session_lookup=nyse_session, *,
-                 history=None, report=None, clock=None) -> None:
+                 history=None, report=None, clock=None, on_signal=None, on_invalidate=None) -> None:
         self.strategy_name = strategy_name
         self.strategy = STRATEGIES[strategy_name]()
         self.session_lookup = session_lookup
         self.history = history
         self.report = report or emit
         self.clock = clock
+        self.on_signal = on_signal
+        self.on_invalidate = on_invalidate
         self.active_day = None
         self.last_bar_timestamp: datetime | None = None
         self.invalid_days: set[str] = set()
@@ -78,6 +78,11 @@ class LiveSignalMonitor:
             high=float(bar.high), low=float(bar.low), close=float(bar.close),
             volume=float(bar.volume), complete=True,
         ))
+
+    def _invalidate(self, day):
+        self.invalid_days.add(day)
+        if self.on_invalidate is not None and day in self.emitted_days:
+            self.on_invalidate(day)
 
     async def _catch_up(self, first, current, session_open, session_close):
         expected = (current - first) // MINUTE
@@ -128,7 +133,7 @@ class LiveSignalMonitor:
                 self.earlier_setup = False
             first = session_open if self.last_bar_timestamp is None else self.last_bar_timestamp + MINUTE
             if local < first or (local > first and self.history is None):
-                self.invalid_days.add(day)
+                self._invalidate(day)
                 self.report({
                     "event": "session_suppressed",
                     "date": day,
@@ -176,7 +181,7 @@ class LiveSignalMonitor:
             })
         except Exception as exc:
             if day is not None:
-                self.invalid_days.add(day)
+                self._invalidate(day)
             self.report({
                 "event": "bar_rejected",
                 "date": day,
@@ -218,6 +223,8 @@ class LiveSignalMonitor:
             "research_session_complete": False,
             **decision,
         })
+        if event == "signal_preview_only" and self.on_signal is not None:
+            self.on_signal(decision)
 
     async def on_updated_bar(self, bar) -> None:
         """Fail closed if Alpaca revises a bar after its initial emission."""
@@ -228,7 +235,7 @@ class LiveSignalMonitor:
             local, day, _ = parsed
             if day in self.invalid_days:
                 return
-            self.invalid_days.add(day)
+            self._invalidate(day)
             self.report({
                 "event": "session_invalidated_by_late_bar",
                 "date": day,
@@ -245,13 +252,14 @@ class LiveSignalMonitor:
             })
 
 
-def _load_credentials(prompt=False) -> tuple[str, str]:
+def _load_credentials(prompt=False, paper=False) -> tuple[str, str]:
     if prompt:
         try:
             with warnings.catch_warnings():
                 warnings.simplefilter("error", GetPassWarning)
-                key = getpass("Alpaca API key ID (market data only): ").strip()
-                secret = getpass("Alpaca API secret (market data only): ").strip()
+                scope = "paper account" if paper else "market data only"
+                key = getpass(f"Alpaca API key ID ({scope}): ").strip()
+                secret = getpass(f"Alpaca API secret ({scope}): ").strip()
         except GetPassWarning:
             raise SystemExit("Run this command directly in an interactive terminal for hidden input.")
     else:
@@ -265,7 +273,8 @@ def _load_credentials(prompt=False) -> tuple[str, str]:
     return key, secret
 
 
-def run_forever(strategy_name="r59434", *, prompt_credentials=False, json_output=False) -> int:
+def run_forever(strategy_name="r59434", *, prompt_credentials=False, json_output=False,
+                paper=False) -> int:
     try:
         from alpaca.data.enums import DataFeed
         from alpaca.data.historical import StockHistoricalDataClient
@@ -276,9 +285,26 @@ def run_forever(strategy_name="r59434", *, prompt_credentials=False, json_output
     except ImportError as exc:
         raise SystemExit("Install dependencies with python -m pip install -r requirements-market-data.txt") from exc
 
-    key, secret = _load_credentials(prompt_credentials)
+    key, secret = _load_credentials(prompt_credentials, paper)
     retry_seconds = 1
-    report = TerminalProgress() if sys.stdout.isatty() and not json_output else emit
+    output = TerminalProgress() if sys.stdout.isatty() and not json_output else emit
+    output_lock = Lock()
+
+    def report(event):
+        with output_lock:
+            output(event)
+
+    execution = None
+    if paper:
+        from paper_execution import PaperExecution
+        try:
+            execution = PaperExecution.connect(key, secret, report)
+        except Exception as exc:
+            raise SystemExit(
+                f"Could not verify the Alpaca paper account ({type(exc).__name__}). "
+                "Use the API key and secret from your Alpaca paper account."
+            ) from None
+
     historical_client = StockHistoricalDataClient(api_key=key, secret_key=secret)
 
     def history(first, last):
@@ -289,21 +315,32 @@ def run_forever(strategy_name="r59434", *, prompt_credentials=False, json_output
         return response.data.get(SYMBOL, ())
 
     monitor = LiveSignalMonitor(strategy_name, history=history, report=report,
-                                clock=lambda: datetime.now(timezone.utc))
+                                clock=lambda: datetime.now(timezone.utc),
+                                on_signal=execution.schedule if execution else None,
+                                on_invalidate=execution.invalidate if execution else None)
     report({
         "event": "monitor_starting",
         "symbol": SYMBOL,
         "feed": "iex",
         "strategy": STRATEGIES[strategy_name].strategy_id,
-        "mode": "read_only_signal_preview",
-        "orders_enabled": False,
+        "mode": "paper_execution" if paper else "read_only_signal_preview",
+        "orders_enabled": paper,
     })
+    if execution:
+        execution.start()
+    try:
+        return _run_stream(StockDataStream, DataFeed.IEX, key, secret, monitor, report, retry_seconds)
+    finally:
+        if execution:
+            execution.stop()
 
+
+def _run_stream(stream_type, feed, key, secret, monitor, report, retry_seconds):
     while True:
-        stream = StockDataStream(
+        stream = stream_type(
             api_key=key,
             secret_key=secret,
-            feed=DataFeed.IEX,
+            feed=feed,
             data_timeout=180,
         )
         stream.subscribe_bars(monitor.on_bar, SYMBOL)
@@ -341,8 +378,12 @@ def main(argv=None) -> int:
     parser.add_argument("--prompt-credentials", action="store_true",
                         help="enter Alpaca market-data credentials at hidden terminal prompts")
     parser.add_argument("--json", action="store_true", help="print JSON event logs in the terminal")
+    parser.add_argument("--paper", action="store_true", help="automatically submit one-share Alpaca paper trades")
     args = parser.parse_args(argv)
-    return run_forever(args.strategy, prompt_credentials=args.prompt_credentials, json_output=args.json)
+    if args.paper and args.strategy != "r59434":
+        parser.error("--paper requires the R59434 strategy")
+    return run_forever(args.strategy, prompt_credentials=args.prompt_credentials,
+                       json_output=args.json, paper=args.paper)
 
 
 if __name__ == "__main__":

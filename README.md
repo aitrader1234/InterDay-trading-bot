@@ -7,7 +7,7 @@ This repository records exploratory SPY one-minute IEX strategy research and a s
 - The continuous JSON-lines runner defaults to `NullStrategy`.
 - The autonomous Alpaca monitor streams SPY minute bars from IEX and defaults to R59434 signal previews. M2M-01 is selectable with `-Strategy m2m01`.
 - The monitor supports hidden credential prompts for market-data authentication.
-- There is no trading client, order endpoint, order-submission code, or paper-account connection.
+- The monitor starts in preview mode. R59434 can submit simulated SPY orders with the explicit `--paper` option.
 - R59434 and M2M-01 are exploratory candidates.
 
 See [Alpaca market-data setup](ALPACA_MARKET_DATA_SETUP.md), [strategy and bot status](docs/STRATEGY_AND_BOT_STATUS.md), [research archive](research/README.md), and [MCD-01 preview rules](INTRADAY_MCD01_PREVIEW.md).

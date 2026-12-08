@@ -4,7 +4,7 @@
 
 This runs the R59434 SPY signal monitor on Alpaca's IEX market-data stream. Credentials authenticate market-data access. Signal events contain the planned historical entry and exit timestamps as reference points.
 
-Alpaca emits minute bars after the minute ends and may later emit an update for a late trade. At signal time, the rest of the session's data are still pending. The monitor has no execution or fill reporting.
+Alpaca emits minute bars after the minute ends and may later emit an update for a late trade. At signal time, the rest of the session's data are still pending. The default monitor displays signals. The paper option also reports simulated orders and fills.
 
 ## Install and launch on Windows
 
@@ -37,4 +37,12 @@ The terminal progress bar shows the latest analyzed bar time, its position in th
 
 ## Gate status
 
-The current monitor runs in read-only signal-preview mode.
+The default is signal-preview mode. To enable automatic R59434 paper orders, run:
+
+```powershell
+python .\alpaca_iex_signal_bot.py --prompt-credentials --paper
+```
+
+Use keys for the Alpaca paper account. Paper mode attempts a one-share SPY market entry at the strategy's scheduled entry minute. It submits the exit at the scheduled time for the quantity that filled. The terminal and Alpaca dashboard show submitted and filled orders separately.
+
+Keep the bot running through the exit. If the app stops while a position is open, the scheduled exit resumes when you relaunch the same paper account from this folder. Check the paper dashboard for open orders or positions after a shutdown or an execution error.

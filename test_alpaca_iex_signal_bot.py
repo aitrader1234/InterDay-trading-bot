@@ -84,8 +84,9 @@ class MonitorTests(unittest.IsolatedAsyncioTestCase):
 
     async def test_mid_session_start_analyzes_first_live_minute(self):
         report = Mock()
+        schedule = Mock()
         history = Mock(return_value=[bar(i) for i in range(64)])
-        monitor = self.make_monitor(report=report, history=history)
+        monitor = self.make_monitor(report=report, history=history, on_signal=schedule)
         await monitor.on_bar(bar(64, 101))
         history.assert_called_once_with(OPEN, bar(63).timestamp)
         events = [call.args[0] for call in report.call_args_list]
@@ -93,6 +94,8 @@ class MonitorTests(unittest.IsolatedAsyncioTestCase):
                          ["history_loading", "history_loaded", "signal_preview_only"])
         self.assertEqual(events[-1]["action"], "BUY")
         self.assertEqual(events[-1]["reached_minute"], 65)
+        schedule.assert_called_once()
+        self.assertEqual(schedule.call_args.args[0]["reference_entry_bar_start_et"], bar(66).timestamp.isoformat())
 
     async def test_historical_signal_is_not_reissued_on_start(self):
         report = Mock()
@@ -127,11 +130,11 @@ class MonitorTests(unittest.IsolatedAsyncioTestCase):
     @patch("alpaca_iex_signal_bot.run_forever", return_value=0)
     def test_cli_defaults_to_r59434_and_can_select_m2m01(self, run):
         self.assertEqual(main([]), 0)
-        run.assert_called_once_with("r59434", prompt_credentials=False, json_output=False)
+        run.assert_called_once_with("r59434", prompt_credentials=False, json_output=False, paper=False)
         self.assertEqual(main(["--strategy", "m2m01"]), 0)
-        run.assert_called_with("m2m01", prompt_credentials=False, json_output=False)
-        self.assertEqual(main(["--prompt-credentials", "--json"]), 0)
-        run.assert_called_with("r59434", prompt_credentials=True, json_output=True)
+        run.assert_called_with("m2m01", prompt_credentials=False, json_output=False, paper=False)
+        self.assertEqual(main(["--prompt-credentials", "--json", "--paper"]), 0)
+        run.assert_called_with("r59434", prompt_credentials=True, json_output=True, paper=True)
 
     @patch("alpaca_iex_signal_bot.getpass", side_effect=[" example-key ", " example-secret "])
     def test_credentials_can_be_entered_at_hidden_prompts(self, getpass):

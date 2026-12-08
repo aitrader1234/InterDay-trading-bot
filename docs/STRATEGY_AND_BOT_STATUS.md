@@ -20,7 +20,7 @@ M2M-01 remains exploratory. It trails the buy-and-hold benchmark, is below the 9
 
 ## Execution status
 
-The monitor has no trading client or order endpoint. It cannot place paper or live orders. Order integration remains gated on passing the project's validation and holdout requirements. No keys or order code are included.
+The default mode shows previews. The `--paper` option uses Alpaca's paper endpoint to execute the R59434 schedule with simulated one-share SPY entries and exits. The local journal lets the same workstation recover pending plans after a restart.
 
 ## Live-data limits
 
