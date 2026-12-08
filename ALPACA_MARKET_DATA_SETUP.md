@@ -2,9 +2,9 @@
 
 ## Scope
 
-This runs a continuous, read-only SPY signal monitor on Alpaca's IEX market-data stream. Credentials authenticate market-data access only. The program has no Alpaca trading client, order endpoint, order request, or position manager. MCD-01 can emit a signal preview only.
+This runs the R59434 SPY signal monitor on Alpaca's IEX market-data stream. Credentials authenticate market-data access. Signal events contain the planned historical entry and exit timestamps as reference points.
 
-The monitor is not an execution test. Alpaca emits minute bars after the minute ends and may later emit an updated bar for a late trade. The code invalidates the session on an update and never claims a fill at the historical next bar's open. The research sample also required a complete regular session; live completeness cannot be known at the 10:00 signal time. A preview is therefore not validation or evidence of live profitability.
+Alpaca emits minute bars after the minute ends and may later emit an update for a late trade. At signal time, the rest of the session's data are still pending. The monitor has no execution or fill reporting.
 
 ## Install and launch on Windows
 
@@ -20,6 +20,8 @@ Start the monitor:
 .\run_alpaca_iex.ps1
 ```
 
+Start before 09:30 New York time to capture the opening bar. To select the previous strategy, run `.\run_alpaca_iex.ps1 -Strategy m2m01`.
+
 The launcher requests the API key ID and secret using hidden prompts, passes them to the Python process as environment variables, and removes the variables when it exits. The credentials are not saved in this repository. Do not paste real keys into source files, chat, or GitHub.
 
 The monitor keeps running and retries a dropped stream with backoff. Stop it with Ctrl+C. It writes one JSON object per event to the terminal.
@@ -27,11 +29,11 @@ The monitor keeps running and retries a dropped stream with backoff. Stop it wit
 ## Data quality
 
 - The feed is fixed to IEX and the symbol is fixed to SPY.
-- The monitor uses completed regular-session one-minute bars only.
+- The monitor uses completed regular-session one-minute bars. The NYSE calendar supplies the session bounds and accounts for early closes.
 - If the stream starts after 09:30 ET, misses a minute, receives a duplicate minute, or receives a late updated bar, it suppresses or invalidates that session.
 - A later missing bar can invalidate a signal preview already printed. No orders are sent.
-- A live signal can appear only after the completed 10:00 ET bar arrives, which is after the 10:01 minute has started. The output intentionally reports no entry price or fill.
+- R59434 logs `bar_analyzed` on accepted minutes without signals and `signal_preview_only` when it triggers. From the 10:34 ET bar it checks five-minute boundaries against a 24 bps threshold and emits at most one signal per session. It skips signals whose scheduled exit bar falls outside the regular session.
 
 ## Gate status
 
-The user's requested order activation is blocked by the project gate: MCD-01 has not passed the required validation/holdout criteria. This monitor is data-only. Keep any future order integration out until the required evidence and separate authorization are satisfied.
+The current monitor runs in read-only signal-preview mode.

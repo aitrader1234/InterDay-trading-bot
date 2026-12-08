@@ -1,32 +1,35 @@
 """Read-only autonomous SPY signal monitor for Alpaca's IEX minute-bar stream.
 
-This module imports only the Alpaca market-data SDK. It has no trading client,
-order request, position management, or order-transmission path.
+The Alpaca connection is for market data. The monitor emits previews.
 """
 from __future__ import annotations
 
-from datetime import datetime, time, timedelta, timezone
+import argparse
+from datetime import date, datetime, timedelta, timezone
+from functools import lru_cache
 import json
 import os
 import time as time_module
 from zoneinfo import ZoneInfo
 
-try:
-    from alpaca.data.enums import DataFeed
-    from alpaca.data.live import StockDataStream
-except ImportError as exc:  # helpful message without importing or installing anything
-    raise SystemExit(
-        "Missing dependency. Install the declared market-data dependency first: "
-        "python -m pip install -r requirements-market-data.txt"
-    ) from exc
-
-from intraday_mcd01_strategy import Bar, M2M01PreviewStrategy
+from intraday_mcd01_strategy import Bar, M2M01PreviewStrategy, validate_bar
+from intraday_r59434_strategy import R59434PreviewStrategy
 
 ET = ZoneInfo("America/New_York")
 SYMBOL = "SPY"
-REGULAR_OPEN = time(9, 30)
-REGULAR_CLOSE_LAST_BAR = time(15, 59)
-SIGNAL_ID = "M2M-01-preview"
+STRATEGIES = {"r59434": R59434PreviewStrategy, "m2m01": M2M01PreviewStrategy}
+
+
+@lru_cache(maxsize=8)
+def nyse_session(day: date) -> tuple[datetime, datetime] | None:
+    from pandas_market_calendars import get_calendar
+
+    schedule = get_calendar("NYSE").schedule(start_date=day, end_date=day)
+    if schedule.empty:
+        return None
+    row = schedule.iloc[0]
+    return (row["market_open"].to_pydatetime().astimezone(ET),
+            row["market_close"].to_pydatetime().astimezone(ET))
 
 
 def emit(event: dict) -> None:
@@ -37,29 +40,32 @@ def emit(event: dict) -> None:
 class LiveSignalMonitor:
     """Consumes completed Alpaca bars and emits signal previews only."""
 
-    def __init__(self) -> None:
-        self.strategy = M2M01PreviewStrategy()
+    def __init__(self, strategy_name="r59434", session_lookup=nyse_session) -> None:
+        self.strategy_name = strategy_name
+        self.strategy = STRATEGIES[strategy_name]()
+        self.session_lookup = session_lookup
         self.active_day = None
         self.last_bar_timestamp: datetime | None = None
         self.invalid_days: set[str] = set()
         self.emitted_days: set[str] = set()
 
-    @staticmethod
-    def _regular_session_bar(bar) -> tuple[datetime, str] | None:
+    def _regular_session_bar(self, bar):
         stamp = bar.timestamp
         if not isinstance(stamp, datetime) or stamp.tzinfo is None:
             raise ValueError("Alpaca bar timestamp must be timezone-aware")
         local = stamp.astimezone(ET)
-        if not REGULAR_OPEN <= local.time() <= REGULAR_CLOSE_LAST_BAR:
+        bounds = self.session_lookup(local.date())
+        if bounds is None or not bounds[0] <= local < bounds[1]:
             return None
-        return local, local.date().isoformat()
+        return local, local.date().isoformat(), bounds
 
     async def on_bar(self, bar) -> None:
+        day = None
         try:
             parsed = self._regular_session_bar(bar)
             if parsed is None:
                 return
-            local, day = parsed
+            local, day, (session_open, session_close) = parsed
 
             if day in self.invalid_days:
                 return
@@ -67,7 +73,8 @@ class LiveSignalMonitor:
             if day != self.active_day:
                 self.active_day = day
                 self.last_bar_timestamp = None
-                if local.time() != REGULAR_OPEN:
+                self.strategy = STRATEGIES[self.strategy_name]()
+                if local != session_open:
                     self.invalid_days.add(day)
                     emit({
                         "event": "session_suppressed",
@@ -86,12 +93,12 @@ class LiveSignalMonitor:
                         "reason": "missing_or_duplicate_regular_minute",
                         "previous_bar_start_et": self.last_bar_timestamp.isoformat(),
                         "received_bar_start_et": local.isoformat(),
+                        "prior_signal_preview_invalidated": day in self.emitted_days,
                         "orders_enabled": False,
                     })
                     return
 
-            self.last_bar_timestamp = local
-            normalized = Bar(
+            normalized = validate_bar(Bar(
                 timestamp=local,
                 symbol=str(bar.symbol),
                 open=float(bar.open),
@@ -100,7 +107,11 @@ class LiveSignalMonitor:
                 close=float(bar.close),
                 volume=float(bar.volume),
                 complete=True,
-            )
+            ))
+            self.last_bar_timestamp = local
+            if self.strategy_name == "r59434":
+                self._emit_r59434(normalized, day, session_open, session_close)
+                return
             signal = self.strategy.on_bar(normalized)
             if signal is None:
                 return
@@ -108,7 +119,7 @@ class LiveSignalMonitor:
             self.emitted_days.add(day)
             emit({
                 "event": "signal_preview_only",
-                "strategy": SIGNAL_ID,
+                "strategy": self.strategy.strategy_id,
                 "symbol": SYMBOL,
                 "side": signal.direction,
                 "signal_bar_start_et": signal.signal_timestamp,
@@ -130,11 +141,30 @@ class LiveSignalMonitor:
                 ),
             })
         except Exception as exc:
+            if day is not None:
+                self.invalid_days.add(day)
             emit({
                 "event": "bar_rejected",
+                "date": day,
                 "reason_type": type(exc).__name__,
                 "orders_enabled": False,
             })
+
+    def _emit_r59434(self, bar, day, session_open, session_close):
+        decision = self.strategy.on_bar(bar, session_open, session_close)
+        signal = decision["decision"] == "signal"
+        if signal:
+            self.emitted_days.add(day)
+        emit({
+            "event": "signal_preview_only" if signal else "bar_analyzed",
+            "strategy": self.strategy.strategy_id,
+            "symbol": SYMBOL,
+            "bar_start_et": bar.timestamp.isoformat(),
+            "bar_received_at_utc": datetime.now(timezone.utc).isoformat(),
+            "orders_enabled": False,
+            "research_session_complete": False,
+            **decision,
+        })
 
     async def on_updated_bar(self, bar) -> None:
         """Fail closed if Alpaca revises a bar after its initial emission."""
@@ -142,7 +172,7 @@ class LiveSignalMonitor:
             parsed = self._regular_session_bar(bar)
             if parsed is None:
                 return
-            local, day = parsed
+            local, day, _ = parsed
             self.invalid_days.add(day)
             emit({
                 "event": "session_invalidated_by_late_bar",
@@ -171,19 +201,27 @@ def _load_credentials() -> tuple[str, str]:
     return key, secret
 
 
-def run_forever() -> int:
+def run_forever(strategy_name="r59434") -> int:
+    try:
+        from alpaca.data.enums import DataFeed
+        from alpaca.data.live import StockDataStream
+        import pandas_market_calendars
+    except ImportError as exc:
+        raise SystemExit("Install dependencies with python -m pip install -r requirements-market-data.txt") from exc
+
     key, secret = _load_credentials()
     retry_seconds = 1
+    monitor = LiveSignalMonitor(strategy_name)
     emit({
         "event": "monitor_starting",
         "symbol": SYMBOL,
         "feed": "iex",
+        "strategy": STRATEGIES[strategy_name].strategy_id,
         "mode": "read_only_signal_preview",
         "orders_enabled": False,
     })
 
     while True:
-        monitor = LiveSignalMonitor()
         stream = StockDataStream(
             api_key=key,
             secret_key=secret,
@@ -219,5 +257,11 @@ def run_forever() -> int:
         retry_seconds = min(retry_seconds * 2, 60)
 
 
+def main(argv=None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--strategy", choices=STRATEGIES, default="r59434")
+    return run_forever(parser.parse_args(argv).strategy)
+
+
 if __name__ == "__main__":
-    raise SystemExit(run_forever())
+    raise SystemExit(main())

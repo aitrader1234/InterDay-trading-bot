@@ -12,6 +12,7 @@ import json
 import sys
 
 from intraday_mcd01_strategy import Bar, ET, MCD01PreviewStrategy, NullStrategy, validate_bar
+from r59434_rule import ENTRY_DELAY, EXIT_DELAY, LOOKBACK, SIGNAL_MINUTES, THRESHOLD_BPS, residual_bps
 
 
 class CadenceSimulation:
@@ -189,14 +190,14 @@ def r59434_replay(bars):
         raise ValueError("Missing, duplicate, or out-of-order session minute")
     if len(bars) == 210 and not bars[-1].session_close:
         raise ValueError("A 210-minute session requires an explicit early-close marker")
-    for signal in range(64, min(225, len(bars) - 180), 5):
-        average = bars[signal - 29].close
-        for bar in bars[signal - 28:signal + 1]:
-            average += .15 * (bar.close - average)
-        residual = (bars[signal].close / average - 1) * 10_000
-        if abs(residual) < 24:
+    for signal in SIGNAL_MINUTES:
+        if signal + EXIT_DELAY >= len(bars):
+            break
+        closes = [bar.close for bar in bars[signal - LOOKBACK + 1:signal + 1]]
+        residual = residual_bps(closes)
+        if abs(residual) < THRESHOLD_BPS:
             continue
-        entry, exit_ = bars[signal + 2], bars[signal + 180]
+        entry, exit_ = bars[signal + ENTRY_DELAY], bars[signal + EXIT_DELAY]
         direction = 1 if residual > 0 else -1
         ratio = exit_.open / entry.open
         return {

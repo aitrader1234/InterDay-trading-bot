@@ -1,0 +1,76 @@
+import unittest
+from datetime import datetime, timedelta
+from unittest.mock import patch
+
+from alpaca_iex_signal_bot import ET, LiveSignalMonitor, main
+from intraday_mcd01_strategy import Bar
+
+
+OPEN = datetime(2026, 11, 27, 9, 30, tzinfo=ET)
+
+
+def bar(minute, close=100.0):
+    return Bar(OPEN + timedelta(minutes=minute), "SPY", 100, 102, 98, close, 1000)
+
+
+class MonitorTests(unittest.IsolatedAsyncioTestCase):
+    def make_monitor(self, minutes=390):
+        return LiveSignalMonitor(session_lookup=lambda _: (OPEN, OPEN + timedelta(minutes=minutes)))
+
+    @patch("alpaca_iex_signal_bot.emit")
+    async def test_checks_on_five_minute_boundary_and_emits_once(self, emit):
+        monitor = self.make_monitor()
+        for minute in range(70):
+            await monitor.on_bar(bar(minute, 101 if minute >= 63 else 100))
+        events = [call.args[0] for call in emit.call_args_list]
+        self.assertEqual(len(events), 70)
+        self.assertEqual(events[63]["decision"], "hold")
+        signals = [event for event in events if event["decision"] == "signal"]
+        self.assertEqual(len(signals), 1)
+        signal = signals[0]
+        self.assertEqual(signal["bar_start_et"], bar(64).timestamp.isoformat())
+        self.assertEqual(signal["reference_entry_bar_start_et"], bar(66).timestamp.isoformat())
+        self.assertEqual(signal["reference_exit_bar_start_et"], bar(244).timestamp.isoformat())
+        self.assertEqual(signal["side"], "long")
+        self.assertFalse(signal["orders_enabled"])
+
+    @patch("alpaca_iex_signal_bot.emit")
+    async def test_early_close_blocks_signal_and_ignores_after_hours(self, emit):
+        monitor = self.make_monitor(210)
+        for minute in range(211):
+            await monitor.on_bar(bar(minute, 99 if minute >= 64 else 100))
+        events = [call.args[0] for call in emit.call_args_list]
+        self.assertEqual(len(events), 210)
+        self.assertEqual(events[64]["reason"], "planned_exit_outside_session")
+        self.assertTrue(all(event["decision"] == "hold" for event in events))
+
+    @patch("alpaca_iex_signal_bot.emit")
+    async def test_gap_or_duplicate_suppresses_future_signals(self, emit):
+        for second_minute in (0, 2):
+            with self.subTest(second_minute=second_minute):
+                emit.reset_mock()
+                monitor = self.make_monitor()
+                await monitor.on_bar(bar(0))
+                await monitor.on_bar(bar(second_minute))
+                await monitor.on_bar(bar(64, 99))
+                self.assertEqual(emit.call_count, 2)
+                self.assertEqual(emit.call_args.args[0]["event"], "session_suppressed")
+
+    @patch("alpaca_iex_signal_bot.emit")
+    async def test_late_update_invalidates_prior_signal(self, emit):
+        monitor = self.make_monitor()
+        for minute in range(65):
+            await monitor.on_bar(bar(minute, 99 if minute == 64 else 100))
+        self.assertEqual(emit.call_args.args[0]["side"], "short")
+        await monitor.on_updated_bar(bar(64))
+        self.assertTrue(emit.call_args.args[0]["prior_signal_preview_invalidated"])
+        before = emit.call_count
+        await monitor.on_bar(bar(65))
+        self.assertEqual(emit.call_count, before)
+
+    @patch("alpaca_iex_signal_bot.run_forever", return_value=0)
+    def test_cli_defaults_to_r59434_and_can_select_m2m01(self, run):
+        self.assertEqual(main([]), 0)
+        run.assert_called_once_with("r59434")
+        self.assertEqual(main(["--strategy", "m2m01"]), 0)
+        run.assert_called_with("m2m01")
