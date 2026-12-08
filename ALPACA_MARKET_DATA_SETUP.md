@@ -30,7 +30,7 @@ The terminal progress bar shows the latest analyzed bar time, its position in th
 
 - The feed is fixed to IEX and the symbol is fixed to SPY.
 - The monitor uses completed regular-session one-minute bars. The NYSE calendar supplies the session bounds and accounts for early closes.
-- A late start or stream gap triggers a request for the missing IEX minutes. After three failed attempts, the monitor displays arriving bars and pauses new entries for the session. The next session starts a fresh check. Earlier bars establish strategy state without replaying their signals as current decisions.
+- A late start or stream gap triggers a request for the missing IEX minutes. The default preview pauses new entries for the session after three failed attempts. In paper mode, the bot can resume the same day once it rebuilds a window of 30 consecutive bars. Earlier bars establish strategy state without replaying their signals as current decisions.
 - Duplicate stream bars or late updates can invalidate a session.
 - A later missing bar can invalidate a signal preview already printed. No orders are sent.
 - R59434 logs `bar_analyzed` on accepted minutes without signals and `signal_preview_only` when it triggers. From the 10:34 ET bar it checks five-minute boundaries against a 24 bps threshold and emits at most one signal per session. It skips signals whose scheduled exit bar falls outside the regular session.
@@ -43,6 +43,8 @@ The default is signal-preview mode. To enable automatic R59434 paper orders, run
 python .\alpaca_iex_signal_bot.py --prompt-credentials --paper
 ```
 
-Use keys for the Alpaca paper account. Paper mode attempts a one-share SPY market entry at the strategy's scheduled entry minute. It submits the exit at the scheduled time for the quantity that filled. The terminal and Alpaca dashboard show submitted and filled orders separately.
+Use keys for the Alpaca paper account. Paper mode evaluates each completed minute after 30 consecutive bars are available. It can open one simulated SPY position per session on a fresh signal. It aims to hold 178 minutes, with an exit scheduled no later than one minute before the exchange closes. The last possible entry is two minutes before the scheduled close. It sizes the entry at one share and exits the quantity that filled. The terminal and Alpaca dashboard show submitted and filled orders separately.
+
+The one-minute checks and close-capped exits are an updated paper rule. The historical return figures on this project describe the original rule.
 
 Keep the bot running through the exit. If the app stops while a position is open, the scheduled exit resumes when you relaunch the same paper account from this folder. Check the paper dashboard for open orders or positions after a shutdown or an execution error.

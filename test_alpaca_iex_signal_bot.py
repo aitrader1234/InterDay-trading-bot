@@ -180,6 +180,47 @@ class MonitorTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(report.call_args.args[0]["action"], "HOLD")
         self.assertIsNone(monitor.planned_exit)
 
+    async def test_paper_checks_late_non_five_minute_bar_after_midday_start(self):
+        report, schedule = Mock(), Mock()
+        live = 242  # 13:32 ET
+        history = Mock(return_value=[bar(i, 101 if i == 220 else 100)
+                                     for i in range(live - 29, live)])
+        monitor = self.make_monitor(history=history, report=report, on_signal=schedule, paper_session=True)
+        await monitor.on_bar(bar(live, 101))
+        history.assert_called_once_with(bar(213).timestamp, bar(241).timestamp)
+        schedule.assert_called_once()
+        decision = schedule.call_args.args[0]
+        self.assertEqual(decision["reference_entry_bar_start_et"], bar(244).timestamp.isoformat())
+        self.assertEqual(decision["reference_exit_bar_start_et"], bar(389).timestamp.isoformat())
+
+    async def test_paper_checks_every_minute_until_last_entry_with_exit_time(self):
+        report = Mock()
+        history = Mock(side_effect=lambda first, last: [
+            bar(i) for i in range((first - OPEN) // timedelta(minutes=1),
+                                  (last - OPEN) // timedelta(minutes=1) + 1)
+        ])
+        for session_length in (390, 210):
+            monitor = self.make_monitor(session_length, history=history, report=report, paper_session=True)
+            await monitor.on_bar(bar(session_length - 4, 101))
+            self.assertEqual(report.call_args.args[0]["action"], "BUY")
+            self.assertEqual(report.call_args.args[0]["reference_exit_bar_start_et"],
+                             bar(session_length - 1).timestamp.isoformat())
+            monitor = self.make_monitor(session_length, history=history, report=report, paper_session=True)
+            await monitor.on_bar(bar(session_length - 3, 101))
+            self.assertEqual(report.call_args.args[0]["reason"], "too_close_to_market_close")
+
+    async def test_paper_rewarms_after_missing_bar_and_can_signal_same_day(self):
+        report, schedule = Mock(), Mock()
+        history = Mock(return_value=[])
+        monitor = self.make_monitor(history=history, report=report, on_signal=schedule, paper_session=True)
+        for minute in range(140, 171):
+            await monitor.on_bar(bar(minute, 101 if minute == 170 else 100))
+        self.assertEqual(history.call_count, 3)
+        schedule.assert_not_called()
+        await monitor.on_bar(bar(171, 101))
+        schedule.assert_called_once()
+        self.assertIsNone(monitor.blocked_gap)
+
     @patch("alpaca_iex_signal_bot.run_forever", return_value=0)
     def test_cli_defaults_to_r59434_and_can_select_m2m01(self, run):
         self.assertEqual(main([]), 0)

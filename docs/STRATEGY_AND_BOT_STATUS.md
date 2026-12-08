@@ -20,7 +20,7 @@ M2M-01 remains exploratory. It trails the buy-and-hold benchmark, is below the 9
 
 ## Execution status
 
-The default mode shows previews. The `--paper` option uses Alpaca's paper endpoint to execute the R59434 schedule with simulated one-share SPY entries and exits. The local journal lets the same workstation recover pending plans after a restart.
+The default mode shows previews. The `--paper` option uses Alpaca's paper endpoint and checks each completed minute once 30 consecutive bars are available. Late signals can use a shorter hold to fit an exit one minute before the scheduled close. This paper rule has yet to be backtested. The local journal lets the same workstation recover pending plans after a restart.
 
 ## Live-data limits
 

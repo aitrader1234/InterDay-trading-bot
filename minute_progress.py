@@ -43,7 +43,8 @@ class TerminalProgress:
             print()
             self.width = 0
         if kind == "monitor_starting":
-            mode = "Alpaca paper execution" if event["orders_enabled"] else "Signal previews"
+            mode = ("Alpaca paper execution | 1-minute checks" if event["orders_enabled"]
+                    else "Signal previews")
             print(f'{event["strategy"]} | SPY IEX | {mode}', flush=True)
         elif kind in {"paper_order_submitted", "paper_entry_filled", "paper_exit_filled"}:
             status = kind.replace("_", " ").capitalize()
@@ -55,11 +56,14 @@ class TerminalProgress:
             print(f'Catching up on {event["expected_bars"]} SPY minutes...', flush=True)
         elif kind == "history_loaded":
             print(f'Analyzed {event["bars"]} earlier SPY minutes. Waiting for live decisions.', flush=True)
-        elif kind in {"history_retry_on_next_bar", "history_unavailable_for_session"}:
+        elif kind in {"history_retry_on_next_bar", "history_unavailable_for_session", "history_rewarming"}:
             stamp = event["missing_bar_start_et"]
             detail = f'Missing IEX bar at {datetime.fromisoformat(stamp):%H:%M} ET' if stamp else "IEX history request failed"
-            status = ("entries paused for this session" if kind == "history_unavailable_for_session"
-                      else f'retrying ({event["attempt"]}/{event["max_attempts"]})')
+            status = {
+                "history_retry_on_next_bar": f'retrying ({event["attempt"]}/{event["max_attempts"]})',
+                "history_unavailable_for_session": "entries paused for this session",
+                "history_rewarming": "rebuilding the 30-bar window from live data",
+            }[kind]
             print(f"{detail} | {status}", flush=True)
         else:
             detail = event.get("reason") or event.get("reason_type")
