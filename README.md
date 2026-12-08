@@ -6,7 +6,7 @@ This repository records exploratory SPY one-minute IEX strategy research and a s
 
 - The continuous JSON-lines runner defaults to `NullStrategy`.
 - The autonomous Alpaca monitor streams SPY minute bars from IEX and defaults to R59434 signal previews. M2M-01 is selectable with `-Strategy m2m01`.
-- Credentials are entered at a hidden prompt and passed as environment variables for market-data authentication only.
+- The monitor supports hidden credential prompts for market-data authentication.
 - There is no trading client, order endpoint, order-submission code, or paper-account connection.
 - R59434 and M2M-01 are exploratory candidates.
 
@@ -18,7 +18,7 @@ Install the pinned SDK dependency and run:
 
 ```powershell
 python -m pip install -r requirements-market-data.txt
-.\run_alpaca_iex.ps1
+python .\alpaca_iex_signal_bot.py --prompt-credentials
 ```
 
 The launcher securely prompts for the Alpaca API key ID and secret. Do not store credentials in this repository or commit them. Press Ctrl+C to stop.

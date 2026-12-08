@@ -17,12 +17,12 @@ python -m pip install -r requirements-market-data.txt
 Start the monitor:
 
 ```powershell
-.\run_alpaca_iex.ps1
+python .\alpaca_iex_signal_bot.py --prompt-credentials
 ```
 
-Start before 09:30 New York time to capture the opening bar. To select the previous strategy, run `.\run_alpaca_iex.ps1 -Strategy m2m01`.
+Start before 09:30 New York time to capture the opening bar. To select the previous strategy, add `--strategy m2m01`.
 
-The launcher requests the API key ID and secret using hidden prompts, passes them to the Python process as environment variables, and removes the variables when it exits. The credentials are not saved in this repository. Do not paste real keys into source files, chat, or GitHub.
+The monitor prompts for the API key ID and secret in the terminal and keeps them in process memory.
 
 The monitor keeps running and retries a dropped stream with backoff. Stop it with Ctrl+C. It writes one JSON object per event to the terminal.
 

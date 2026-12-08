@@ -7,9 +7,11 @@ from __future__ import annotations
 import argparse
 from datetime import date, datetime, timedelta, timezone
 from functools import lru_cache
+from getpass import GetPassWarning, getpass
 import json
 import os
 import time as time_module
+import warnings
 from zoneinfo import ZoneInfo
 
 from intraday_mcd01_strategy import Bar, M2M01PreviewStrategy, validate_bar
@@ -190,9 +192,18 @@ class LiveSignalMonitor:
             })
 
 
-def _load_credentials() -> tuple[str, str]:
-    key = os.environ.get("APCA_API_KEY_ID", "").strip()
-    secret = os.environ.get("APCA_API_SECRET_KEY", "").strip()
+def _load_credentials(prompt=False) -> tuple[str, str]:
+    if prompt:
+        try:
+            with warnings.catch_warnings():
+                warnings.simplefilter("error", GetPassWarning)
+                key = getpass("Alpaca API key ID (market data only): ").strip()
+                secret = getpass("Alpaca API secret (market data only): ").strip()
+        except GetPassWarning:
+            raise SystemExit("Run this command directly in an interactive terminal for hidden input.")
+    else:
+        key = os.environ.get("APCA_API_KEY_ID", "").strip()
+        secret = os.environ.get("APCA_API_SECRET_KEY", "").strip()
     if not key or not secret or key.upper().startswith("YOUR_") or secret.upper().startswith("YOUR_"):
         raise SystemExit(
             "Set APCA_API_KEY_ID and APCA_API_SECRET_KEY in the process environment. "
@@ -201,7 +212,7 @@ def _load_credentials() -> tuple[str, str]:
     return key, secret
 
 
-def run_forever(strategy_name="r59434") -> int:
+def run_forever(strategy_name="r59434", *, prompt_credentials=False) -> int:
     try:
         from alpaca.data.enums import DataFeed
         from alpaca.data.live import StockDataStream
@@ -209,7 +220,7 @@ def run_forever(strategy_name="r59434") -> int:
     except ImportError as exc:
         raise SystemExit("Install dependencies with python -m pip install -r requirements-market-data.txt") from exc
 
-    key, secret = _load_credentials()
+    key, secret = _load_credentials(prompt_credentials)
     retry_seconds = 1
     monitor = LiveSignalMonitor(strategy_name)
     emit({
@@ -260,7 +271,10 @@ def run_forever(strategy_name="r59434") -> int:
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--strategy", choices=STRATEGIES, default="r59434")
-    return run_forever(parser.parse_args(argv).strategy)
+    parser.add_argument("--prompt-credentials", action="store_true",
+                        help="enter Alpaca market-data credentials at hidden terminal prompts")
+    args = parser.parse_args(argv)
+    return run_forever(args.strategy, prompt_credentials=args.prompt_credentials)
 
 
 if __name__ == "__main__":

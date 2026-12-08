@@ -2,7 +2,7 @@ import unittest
 from datetime import datetime, timedelta
 from unittest.mock import patch
 
-from alpaca_iex_signal_bot import ET, LiveSignalMonitor, main
+from alpaca_iex_signal_bot import ET, LiveSignalMonitor, _load_credentials, main
 from intraday_mcd01_strategy import Bar
 
 
@@ -71,6 +71,13 @@ class MonitorTests(unittest.IsolatedAsyncioTestCase):
     @patch("alpaca_iex_signal_bot.run_forever", return_value=0)
     def test_cli_defaults_to_r59434_and_can_select_m2m01(self, run):
         self.assertEqual(main([]), 0)
-        run.assert_called_once_with("r59434")
+        run.assert_called_once_with("r59434", prompt_credentials=False)
         self.assertEqual(main(["--strategy", "m2m01"]), 0)
-        run.assert_called_with("m2m01")
+        run.assert_called_with("m2m01", prompt_credentials=False)
+        self.assertEqual(main(["--prompt-credentials"]), 0)
+        run.assert_called_with("r59434", prompt_credentials=True)
+
+    @patch("alpaca_iex_signal_bot.getpass", side_effect=[" example-key ", " example-secret "])
+    def test_credentials_can_be_entered_at_hidden_prompts(self, getpass):
+        self.assertEqual(_load_credentials(prompt=True), ("example-key", "example-secret"))
+        self.assertEqual(getpass.call_count, 2)
