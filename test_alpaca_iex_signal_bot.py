@@ -1,10 +1,11 @@
 import unittest
+import os
 from datetime import datetime, timedelta
 from unittest.mock import Mock, patch
 
 from alpaca_iex_signal_bot import ET, LiveSignalMonitor, _load_credentials, main
 from intraday_mcd01_strategy import Bar
-from minute_progress import progress_line
+from minute_progress import TerminalProgress, progress_line
 
 
 OPEN = datetime(2026, 11, 27, 9, 30, tzinfo=ET)
@@ -81,6 +82,25 @@ class MonitorTests(unittest.IsolatedAsyncioTestCase):
             "session_minutes": 390, "action": "BUY",
         })
         self.assertEqual(line, "SPY 10:34 ET [###-----------------]  65/390 min | BUY")
+
+    @patch("builtins.print")
+    @patch("minute_progress.get_terminal_size", return_value=os.terminal_size((64, 24)))
+    def test_progress_updates_stay_on_one_row(self, size, output):
+        terminal = TerminalProgress()
+        event = {
+            "event": "bar_received", "bar_start_et": bar(230).timestamp.isoformat(),
+            "reached_minute": 231, "session_minutes": 390, "action": "HOLD",
+            "reason": "IEX gap 12:12 ET | entries paused",
+        }
+        terminal(event)
+        terminal({**event, "bar_start_et": bar(231).timestamp.isoformat(), "reached_minute": 232})
+        self.assertEqual(output.call_count, 2)
+        for call in output.call_args_list:
+            row = call.args[0]
+            self.assertTrue(row.startswith("\r"))
+            self.assertLessEqual(len(row[1:]), 63)
+            self.assertIn("HOLD", row)
+        self.assertIn("13:21 ET", output.call_args.args[0])
 
     async def test_mid_session_start_analyzes_first_live_minute(self):
         report = Mock()

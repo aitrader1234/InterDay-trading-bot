@@ -1,16 +1,25 @@
 """Render the latest SPY minute decision in an interactive terminal."""
 from datetime import datetime
+from shutil import get_terminal_size
 
 
-def progress_line(event):
+def progress_line(event, width=None):
     stamp = datetime.fromisoformat(event["bar_start_et"]).strftime("%H:%M")
     processed, total = event["reached_minute"], event["session_minutes"]
-    completed = 20 * processed // total
-    bar = "#" * completed + "-" * (20 - completed)
     action = event["action"]
     detail = event.get("reason", "").replace("_", " ")
     suffix = f" | {detail}" if detail else ""
-    return f"SPY {stamp} ET [{bar}] {processed:3}/{total} min | {action}{suffix}"
+    prefix = f"SPY {stamp} ET"
+    decision = f"{processed:3}/{total} min | {action}"
+    bare = f"{prefix} {decision}"
+    bar_width = 20 if width is None else min(20, width - len(bare) - len(suffix) - 3)
+    if bar_width >= 4:
+        completed = bar_width * processed // total
+        bar = "#" * completed + "-" * (bar_width - completed)
+        return f"{prefix} [{bar}] {decision}{suffix}"
+    if width < len(bare):
+        return f"{action} | SPY {stamp} ET"[:width]
+    return (bare + suffix)[:width]
 
 
 class TerminalProgress:
@@ -20,7 +29,11 @@ class TerminalProgress:
     def __call__(self, event):
         kind = event["event"]
         if "reached_minute" in event:
-            line = progress_line(event)
+            available = max(1, get_terminal_size().columns - 1)
+            if self.width > available:
+                print()
+                self.width = 0
+            line = progress_line(event, available)
             persistent = event["action"] != "HOLD" or event["reached_minute"] == event["session_minutes"]
             print("\r" + line.ljust(self.width), end="\n" if persistent else "", flush=True)
             self.width = 0 if persistent else len(line)

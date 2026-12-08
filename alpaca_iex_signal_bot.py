@@ -139,7 +139,7 @@ class LiveSignalMonitor:
     def _report_blocked_gap(self, bar, session_open, session_close):
         self._report_minute(bar, session_open, session_close, "bar_received", "HOLD", {
             "decision": "hold",
-            "reason": f"IEX gap from {self.blocked_gap:%H:%M} ET. Entries paused for this session",
+            "reason": f"IEX gap {self.blocked_gap:%H:%M} ET | entries paused",
         })
 
     async def on_bar(self, bar) -> None:
