@@ -1,9 +1,10 @@
 import unittest
 from datetime import datetime, timedelta
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
 from alpaca_iex_signal_bot import ET, LiveSignalMonitor, _load_credentials, main
 from intraday_mcd01_strategy import Bar
+from minute_progress import progress_line
 
 
 OPEN = datetime(2026, 11, 27, 9, 30, tzinfo=ET)
@@ -14,8 +15,9 @@ def bar(minute, close=100.0):
 
 
 class MonitorTests(unittest.IsolatedAsyncioTestCase):
-    def make_monitor(self, minutes=390):
-        return LiveSignalMonitor(session_lookup=lambda _: (OPEN, OPEN + timedelta(minutes=minutes)))
+    def make_monitor(self, minutes=390, **kwargs):
+        return LiveSignalMonitor(session_lookup=lambda _: (OPEN, OPEN + timedelta(minutes=minutes)),
+                                 **kwargs)
 
     @patch("alpaca_iex_signal_bot.emit")
     async def test_checks_on_five_minute_boundary_and_emits_once(self, emit):
@@ -32,7 +34,11 @@ class MonitorTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(signal["reference_entry_bar_start_et"], bar(66).timestamp.isoformat())
         self.assertEqual(signal["reference_exit_bar_start_et"], bar(244).timestamp.isoformat())
         self.assertEqual(signal["side"], "long")
+        self.assertEqual(signal["action"], "BUY")
         self.assertFalse(signal["orders_enabled"])
+        for minute in range(70, 245):
+            await monitor.on_bar(bar(minute))
+        self.assertEqual(emit.call_args.args[0]["action"], "SELL")
 
     @patch("alpaca_iex_signal_bot.emit")
     async def test_early_close_blocks_signal_and_ignores_after_hours(self, emit):
@@ -62,20 +68,70 @@ class MonitorTests(unittest.IsolatedAsyncioTestCase):
         for minute in range(65):
             await monitor.on_bar(bar(minute, 99 if minute == 64 else 100))
         self.assertEqual(emit.call_args.args[0]["side"], "short")
+        self.assertEqual(emit.call_args.args[0]["action"], "SHORT")
         await monitor.on_updated_bar(bar(64))
         self.assertTrue(emit.call_args.args[0]["prior_signal_preview_invalidated"])
         before = emit.call_count
         await monitor.on_bar(bar(65))
         self.assertEqual(emit.call_count, before)
 
+    def test_progress_reports_bar_time_count_and_decision(self):
+        line = progress_line({
+            "bar_start_et": bar(64).timestamp.isoformat(), "reached_minute": 65,
+            "session_minutes": 390, "action": "BUY",
+        })
+        self.assertEqual(line, "SPY 10:34 ET [###-----------------]  65/390 min | BUY")
+
+    async def test_mid_session_start_analyzes_first_live_minute(self):
+        report = Mock()
+        history = Mock(return_value=[bar(i) for i in range(64)])
+        monitor = self.make_monitor(report=report, history=history)
+        await monitor.on_bar(bar(64, 101))
+        history.assert_called_once_with(OPEN, bar(63).timestamp)
+        events = [call.args[0] for call in report.call_args_list]
+        self.assertEqual([event["event"] for event in events],
+                         ["history_loading", "history_loaded", "signal_preview_only"])
+        self.assertEqual(events[-1]["action"], "BUY")
+        self.assertEqual(events[-1]["reached_minute"], 65)
+
+    async def test_historical_signal_is_not_reissued_on_start(self):
+        report = Mock()
+        history = Mock(return_value=[bar(i, 101 if i == 64 else 100) for i in range(69)])
+        monitor = self.make_monitor(report=report, history=history)
+        await monitor.on_bar(bar(69, 101))
+        self.assertEqual(report.call_args.args[0]["action"], "HOLD")
+        self.assertEqual(report.call_args.args[0]["reason"], "earlier_setup_already_passed")
+        self.assertIsNone(monitor.planned_exit)
+
+    async def test_retries_incomplete_backfill_then_recovers_later_gap(self):
+        report = Mock()
+        history = Mock(side_effect=[[], [bar(i) for i in range(4)], [bar(5)]])
+        monitor = self.make_monitor(report=report, history=history)
+        await monitor.on_bar(bar(3))
+        self.assertEqual(report.call_args.args[0]["event"], "history_retry_on_next_bar")
+        self.assertIsNone(monitor.last_bar_timestamp)
+        await monitor.on_bar(bar(4))
+        self.assertEqual(report.call_args.args[0]["reached_minute"], 5)
+        await monitor.on_bar(bar(6))
+        history.assert_called_with(bar(5).timestamp, bar(5).timestamp)
+        self.assertEqual(report.call_args.args[0]["reached_minute"], 7)
+
+    async def test_delayed_stream_bar_does_not_emit_fresh_signal(self):
+        report = Mock()
+        history = Mock(return_value=[bar(i) for i in range(64)])
+        monitor = self.make_monitor(report=report, history=history, clock=lambda: bar(66).timestamp)
+        await monitor.on_bar(bar(64, 101))
+        self.assertEqual(report.call_args.args[0]["action"], "HOLD")
+        self.assertIsNone(monitor.planned_exit)
+
     @patch("alpaca_iex_signal_bot.run_forever", return_value=0)
     def test_cli_defaults_to_r59434_and_can_select_m2m01(self, run):
         self.assertEqual(main([]), 0)
-        run.assert_called_once_with("r59434", prompt_credentials=False)
+        run.assert_called_once_with("r59434", prompt_credentials=False, json_output=False)
         self.assertEqual(main(["--strategy", "m2m01"]), 0)
-        run.assert_called_with("m2m01", prompt_credentials=False)
-        self.assertEqual(main(["--prompt-credentials"]), 0)
-        run.assert_called_with("r59434", prompt_credentials=True)
+        run.assert_called_with("m2m01", prompt_credentials=False, json_output=False)
+        self.assertEqual(main(["--prompt-credentials", "--json"]), 0)
+        run.assert_called_with("r59434", prompt_credentials=True, json_output=True)
 
     @patch("alpaca_iex_signal_bot.getpass", side_effect=[" example-key ", " example-secret "])
     def test_credentials_can_be_entered_at_hidden_prompts(self, getpass):

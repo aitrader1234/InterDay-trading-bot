@@ -23,7 +23,7 @@ python .\alpaca_iex_signal_bot.py --prompt-credentials
 
 The launcher securely prompts for the Alpaca API key ID and secret. Do not store credentials in this repository or commit them. Press Ctrl+C to stop.
 
-Alpaca emits each minute bar after that minute ends and can send updates for late trades. R59434 logs one decision per accepted regular-session bar and checks for a signal at five-minute boundaries. See [setup and limitations](ALPACA_MARKET_DATA_SETUP.md).
+You can start mid-session. The monitor catches up from earlier Alpaca IEX bars and shows the latest minute and decision in a terminal progress bar. R59434 checks for a signal at five-minute boundaries. See [setup and limitations](ALPACA_MARKET_DATA_SETUP.md).
 
 ## Research record
 

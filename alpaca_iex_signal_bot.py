@@ -5,20 +5,24 @@ The Alpaca connection is for market data. The monitor emits previews.
 from __future__ import annotations
 
 import argparse
+import asyncio
 from datetime import date, datetime, timedelta, timezone
 from functools import lru_cache
 from getpass import GetPassWarning, getpass
 import json
 import os
+import sys
 import time as time_module
 import warnings
 from zoneinfo import ZoneInfo
 
 from intraday_mcd01_strategy import Bar, M2M01PreviewStrategy, validate_bar
 from intraday_r59434_strategy import R59434PreviewStrategy
+from minute_progress import TerminalProgress
 
 ET = ZoneInfo("America/New_York")
 SYMBOL = "SPY"
+MINUTE = timedelta(minutes=1)
 STRATEGIES = {"r59434": R59434PreviewStrategy, "m2m01": M2M01PreviewStrategy}
 
 
@@ -42,14 +46,20 @@ def emit(event: dict) -> None:
 class LiveSignalMonitor:
     """Consumes completed Alpaca bars and emits signal previews only."""
 
-    def __init__(self, strategy_name="r59434", session_lookup=nyse_session) -> None:
+    def __init__(self, strategy_name="r59434", session_lookup=nyse_session, *,
+                 history=None, report=None, clock=None) -> None:
         self.strategy_name = strategy_name
         self.strategy = STRATEGIES[strategy_name]()
         self.session_lookup = session_lookup
+        self.history = history
+        self.report = report or emit
+        self.clock = clock
         self.active_day = None
         self.last_bar_timestamp: datetime | None = None
         self.invalid_days: set[str] = set()
         self.emitted_days: set[str] = set()
+        self.planned_exit = None
+        self.earlier_setup = False
 
     def _regular_session_bar(self, bar):
         stamp = bar.timestamp
@@ -60,6 +70,44 @@ class LiveSignalMonitor:
         if bounds is None or not bounds[0] <= local < bounds[1]:
             return None
         return local, local.date().isoformat(), bounds
+
+    @staticmethod
+    def _normalize(bar, stamp):
+        return validate_bar(Bar(
+            timestamp=stamp, symbol=str(bar.symbol), open=float(bar.open),
+            high=float(bar.high), low=float(bar.low), close=float(bar.close),
+            volume=float(bar.volume), complete=True,
+        ))
+
+    async def _catch_up(self, first, current, session_open, session_close):
+        expected = (current - first) // MINUTE
+        self.report({"event": "history_loading", "expected_bars": expected})
+        try:
+            history = await asyncio.to_thread(self.history, first, current - MINUTE)
+            bars = [self._normalize(bar, bar.timestamp) for bar in history]
+            if len(bars) != expected or any(
+                bar.timestamp != first + i * MINUTE for i, bar in enumerate(bars)
+            ):
+                raise ValueError("Missing or duplicate historical minute")
+        except Exception as exc:
+            self.report({
+                "event": "history_retry_on_next_bar",
+                "reason": "historical_minute_missing_or_unavailable",
+                "reason_type": type(exc).__name__,
+                "orders_enabled": False,
+            })
+            return False
+
+        for bar in bars:
+            if self.strategy_name == "r59434":
+                decision = self.strategy.on_bar(bar, session_open, session_close)
+                if decision["decision"] == "signal":
+                    self.earlier_setup = True
+            else:
+                self.strategy.on_bar(bar)
+            self.last_bar_timestamp = bar.timestamp
+        self.report({"event": "history_loaded", "bars": expected, "orders_enabled": False})
+        return True
 
     async def on_bar(self, bar) -> None:
         day = None
@@ -76,40 +124,24 @@ class LiveSignalMonitor:
                 self.active_day = day
                 self.last_bar_timestamp = None
                 self.strategy = STRATEGIES[self.strategy_name]()
-                if local != session_open:
-                    self.invalid_days.add(day)
-                    emit({
-                        "event": "session_suppressed",
-                        "date": day,
-                        "reason": "stream_started_after_regular_open",
-                        "orders_enabled": False,
-                    })
-                    return
-            elif self.last_bar_timestamp is not None:
-                elapsed = local - self.last_bar_timestamp
-                if elapsed != timedelta(minutes=1):
-                    self.invalid_days.add(day)
-                    emit({
-                        "event": "session_suppressed",
-                        "date": day,
-                        "reason": "missing_or_duplicate_regular_minute",
-                        "previous_bar_start_et": self.last_bar_timestamp.isoformat(),
-                        "received_bar_start_et": local.isoformat(),
-                        "prior_signal_preview_invalidated": day in self.emitted_days,
-                        "orders_enabled": False,
-                    })
-                    return
+                self.planned_exit = None
+                self.earlier_setup = False
+            first = session_open if self.last_bar_timestamp is None else self.last_bar_timestamp + MINUTE
+            if local < first or (local > first and self.history is None):
+                self.invalid_days.add(day)
+                self.report({
+                    "event": "session_suppressed",
+                    "date": day,
+                    "reason": "missing_or_duplicate_regular_minute",
+                    "received_bar_start_et": local.isoformat(),
+                    "prior_signal_preview_invalidated": day in self.emitted_days,
+                    "orders_enabled": False,
+                })
+                return
+            if local > first and not await self._catch_up(first, local, session_open, session_close):
+                return
 
-            normalized = validate_bar(Bar(
-                timestamp=local,
-                symbol=str(bar.symbol),
-                open=float(bar.open),
-                high=float(bar.high),
-                low=float(bar.low),
-                close=float(bar.close),
-                volume=float(bar.volume),
-                complete=True,
-            ))
+            normalized = self._normalize(bar, local)
             self.last_bar_timestamp = local
             if self.strategy_name == "r59434":
                 self._emit_r59434(normalized, day, session_open, session_close)
@@ -119,7 +151,7 @@ class LiveSignalMonitor:
                 return
 
             self.emitted_days.add(day)
-            emit({
+            self.report({
                 "event": "signal_preview_only",
                 "strategy": self.strategy.strategy_id,
                 "symbol": SYMBOL,
@@ -145,7 +177,7 @@ class LiveSignalMonitor:
         except Exception as exc:
             if day is not None:
                 self.invalid_days.add(day)
-            emit({
+            self.report({
                 "event": "bar_rejected",
                 "date": day,
                 "reason_type": type(exc).__name__,
@@ -154,11 +186,30 @@ class LiveSignalMonitor:
 
     def _emit_r59434(self, bar, day, session_open, session_close):
         decision = self.strategy.on_bar(bar, session_open, session_close)
-        signal = decision["decision"] == "signal"
-        if signal:
+        event = "bar_analyzed"
+        action = "HOLD"
+        if self.clock is not None and self.clock() >= bar.timestamp + 2 * MINUTE:
+            if decision["decision"] == "signal":
+                self.earlier_setup = True
+            decision = {"decision": "hold", "reason": "delayed_bar_analyzed_for_context"}
+        elif decision["decision"] == "signal":
+            event = "signal_preview_only"
+            action = "BUY" if decision["side"] == "long" else "SHORT"
+            exit_at = datetime.fromisoformat(decision["reference_exit_bar_start_et"])
+            self.planned_exit = (exit_at, "SELL" if action == "BUY" else "COVER")
             self.emitted_days.add(day)
-        emit({
-            "event": "signal_preview_only" if signal else "bar_analyzed",
+        elif self.planned_exit is not None and bar.timestamp >= self.planned_exit[0]:
+            event = "exit_preview_only"
+            exit_at, action = self.planned_exit
+            decision = {"decision": "exit_preview", "reference_exit_bar_start_et": exit_at.isoformat()}
+            self.planned_exit = None
+        elif self.earlier_setup:
+            decision["reason"] = "earlier_setup_already_passed"
+        self.report({
+            "event": event,
+            "action": action,
+            "reached_minute": (bar.timestamp - session_open) // MINUTE + 1,
+            "session_minutes": (session_close - session_open) // MINUTE,
             "strategy": self.strategy.strategy_id,
             "symbol": SYMBOL,
             "bar_start_et": bar.timestamp.isoformat(),
@@ -175,8 +226,10 @@ class LiveSignalMonitor:
             if parsed is None:
                 return
             local, day, _ = parsed
+            if day in self.invalid_days:
+                return
             self.invalid_days.add(day)
-            emit({
+            self.report({
                 "event": "session_invalidated_by_late_bar",
                 "date": day,
                 "updated_bar_start_et": local.isoformat(),
@@ -185,7 +238,7 @@ class LiveSignalMonitor:
                 "reason": "late_trade_updated_an_already_emitted_minute_bar",
             })
         except Exception as exc:
-            emit({
+            self.report({
                 "event": "updated_bar_rejected",
                 "reason_type": type(exc).__name__,
                 "orders_enabled": False,
@@ -212,18 +265,32 @@ def _load_credentials(prompt=False) -> tuple[str, str]:
     return key, secret
 
 
-def run_forever(strategy_name="r59434", *, prompt_credentials=False) -> int:
+def run_forever(strategy_name="r59434", *, prompt_credentials=False, json_output=False) -> int:
     try:
         from alpaca.data.enums import DataFeed
+        from alpaca.data.historical import StockHistoricalDataClient
         from alpaca.data.live import StockDataStream
+        from alpaca.data.requests import StockBarsRequest
+        from alpaca.data.timeframe import TimeFrame
         import pandas_market_calendars
     except ImportError as exc:
         raise SystemExit("Install dependencies with python -m pip install -r requirements-market-data.txt") from exc
 
     key, secret = _load_credentials(prompt_credentials)
     retry_seconds = 1
-    monitor = LiveSignalMonitor(strategy_name)
-    emit({
+    report = TerminalProgress() if sys.stdout.isatty() and not json_output else emit
+    historical_client = StockHistoricalDataClient(api_key=key, secret_key=secret)
+
+    def history(first, last):
+        response = historical_client.get_stock_bars(StockBarsRequest(
+            symbol_or_symbols=SYMBOL, timeframe=TimeFrame.Minute, feed=DataFeed.IEX,
+            start=first, end=last,
+        ))
+        return response.data.get(SYMBOL, ())
+
+    monitor = LiveSignalMonitor(strategy_name, history=history, report=report,
+                                clock=lambda: datetime.now(timezone.utc))
+    report({
         "event": "monitor_starting",
         "symbol": SYMBOL,
         "feed": "iex",
@@ -241,18 +308,18 @@ def run_forever(strategy_name="r59434", *, prompt_credentials=False) -> int:
         )
         stream.subscribe_bars(monitor.on_bar, SYMBOL)
         stream.subscribe_updated_bars(monitor.on_updated_bar, SYMBOL)
-        emit({"event": "stream_connecting", "feed": "iex", "symbol": SYMBOL})
+        report({"event": "stream_connecting", "feed": "iex", "symbol": SYMBOL})
 
         try:
             stream.run()
-            emit({"event": "stream_ended", "retry_seconds": retry_seconds})
+            report({"event": "stream_ended", "retry_seconds": retry_seconds})
         except KeyboardInterrupt:
             stream.stop()
-            emit({"event": "monitor_stopped", "orders_enabled": False})
+            report({"event": "monitor_stopped", "orders_enabled": False})
             return 0
         except Exception as exc:
             # Do not print exception text: SDK errors can include request details.
-            emit({
+            report({
                 "event": "stream_error",
                 "reason_type": type(exc).__name__,
                 "retry_seconds": retry_seconds,
@@ -273,8 +340,9 @@ def main(argv=None) -> int:
     parser.add_argument("--strategy", choices=STRATEGIES, default="r59434")
     parser.add_argument("--prompt-credentials", action="store_true",
                         help="enter Alpaca market-data credentials at hidden terminal prompts")
+    parser.add_argument("--json", action="store_true", help="print JSON event logs in the terminal")
     args = parser.parse_args(argv)
-    return run_forever(args.strategy, prompt_credentials=args.prompt_credentials)
+    return run_forever(args.strategy, prompt_credentials=args.prompt_credentials, json_output=args.json)
 
 
 if __name__ == "__main__":

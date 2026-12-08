@@ -20,17 +20,18 @@ Start the monitor:
 python .\alpaca_iex_signal_bot.py --prompt-credentials
 ```
 
-Start before 09:30 New York time to capture the opening bar. To select the previous strategy, add `--strategy m2m01`.
+Start at any point in the regular session. When the next completed SPY minute arrives, the monitor fetches earlier IEX bars and catches up before displaying the live decision. To select the previous strategy, add `--strategy m2m01`.
 
 The monitor prompts for the API key ID and secret in the terminal and keeps them in process memory.
 
-The monitor keeps running and retries a dropped stream with backoff. Stop it with Ctrl+C. It writes one JSON object per event to the terminal.
+The terminal progress bar shows the latest analyzed bar time, its position in the session, and the R59434 decision. BUY and SHORT mark signal previews. SELL and COVER mark the scheduled exits of previews shown during this run. HOLD means no new action on that minute. Add `--json` for machine-readable event logs. Stop with Ctrl+C.
 
 ## Data quality
 
 - The feed is fixed to IEX and the symbol is fixed to SPY.
 - The monitor uses completed regular-session one-minute bars. The NYSE calendar supplies the session bounds and accounts for early closes.
-- If the stream starts after 09:30 ET, misses a minute, receives a duplicate minute, or receives a late updated bar, it suppresses or invalidates that session.
+- A late start or stream gap triggers a request for the missing IEX minutes. The monitor retries at the next live bar if any required data are unavailable. Earlier bars establish strategy state without replaying their signals as current decisions.
+- Duplicate stream bars or late updates can invalidate a session.
 - A later missing bar can invalidate a signal preview already printed. No orders are sent.
 - R59434 logs `bar_analyzed` on accepted minutes without signals and `signal_preview_only` when it triggers. From the 10:34 ET bar it checks five-minute boundaries against a 24 bps threshold and emits at most one signal per session. It skips signals whose scheduled exit bar falls outside the regular session.
 
