@@ -119,6 +119,39 @@ class MonitorTests(unittest.IsolatedAsyncioTestCase):
         history.assert_called_with(bar(5).timestamp, bar(5).timestamp)
         self.assertEqual(report.call_args.args[0]["reached_minute"], 7)
 
+    async def test_permanent_gap_stops_retrying_but_keeps_displaying_new_bars(self):
+        report, schedule = Mock(), Mock()
+        history = Mock(return_value=[])
+        monitor = self.make_monitor(report=report, history=history, on_signal=schedule)
+        for minute in range(162):
+            await monitor.on_bar(bar(minute))
+        for minute in range(163, 224):
+            await monitor.on_bar(bar(minute, 101))
+        self.assertEqual(history.call_count, 3)
+        self.assertEqual(monitor.blocked_gap, bar(162).timestamp)
+        last = report.call_args.args[0]
+        self.assertEqual(last["event"], "bar_received")
+        self.assertEqual(last["reached_minute"], 224)
+        self.assertEqual(last["action"], "HOLD")
+        self.assertIn("12:12 ET", last["reason"])
+        schedule.assert_not_called()
+
+        next_open = OPEN + timedelta(days=3)
+        monitor.session_lookup = lambda _: (next_open, next_open + timedelta(minutes=390))
+        await monitor.on_bar(Bar(next_open, "SPY", 100, 102, 98, 100, 1000))
+        self.assertEqual(report.call_args.args[0]["event"], "bar_analyzed")
+        self.assertIsNone(monitor.blocked_gap)
+
+    async def test_recovery_uses_live_bars_seen_while_waiting_for_history(self):
+        report = Mock()
+        history = Mock(side_effect=[[], [bar(1)]])
+        monitor = self.make_monitor(report=report, history=history)
+        await monitor.on_bar(bar(0))
+        await monitor.on_bar(bar(2))
+        await monitor.on_bar(bar(3))
+        self.assertEqual(report.call_args.args[0]["event"], "bar_analyzed")
+        self.assertEqual(monitor.last_bar_timestamp, bar(3).timestamp)
+
     async def test_delayed_stream_bar_does_not_emit_fresh_signal(self):
         report = Mock()
         history = Mock(return_value=[bar(i) for i in range(64)])

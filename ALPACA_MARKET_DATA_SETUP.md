@@ -30,7 +30,7 @@ The terminal progress bar shows the latest analyzed bar time, its position in th
 
 - The feed is fixed to IEX and the symbol is fixed to SPY.
 - The monitor uses completed regular-session one-minute bars. The NYSE calendar supplies the session bounds and accounts for early closes.
-- A late start or stream gap triggers a request for the missing IEX minutes. The monitor retries at the next live bar if any required data are unavailable. Earlier bars establish strategy state without replaying their signals as current decisions.
+- A late start or stream gap triggers a request for the missing IEX minutes. After three failed attempts, the monitor displays arriving bars and pauses new entries for the session. The next session starts a fresh check. Earlier bars establish strategy state without replaying their signals as current decisions.
 - Duplicate stream bars or late updates can invalidate a session.
 - A later missing bar can invalidate a signal preview already printed. No orders are sent.
 - R59434 logs `bar_analyzed` on accepted minutes without signals and `signal_preview_only` when it triggers. From the 10:34 ET bar it checks five-minute boundaries against a 24 bps threshold and emits at most one signal per session. It skips signals whose scheduled exit bar falls outside the regular session.

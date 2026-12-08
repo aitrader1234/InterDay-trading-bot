@@ -21,6 +21,7 @@ from minute_progress import TerminalProgress
 ET = ZoneInfo("America/New_York")
 SYMBOL = "SPY"
 MINUTE = timedelta(minutes=1)
+HISTORY_ATTEMPTS = 3
 STRATEGIES = {"r59434": R59434PreviewStrategy, "m2m01": M2M01PreviewStrategy}
 
 
@@ -60,6 +61,9 @@ class LiveSignalMonitor:
         self.emitted_days: set[str] = set()
         self.planned_exit = None
         self.earlier_setup = False
+        self.history_attempts = 0
+        self.history_buffer = {}
+        self.blocked_gap = None
 
     def _regular_session_bar(self, bar):
         stamp = bar.timestamp
@@ -86,24 +90,40 @@ class LiveSignalMonitor:
 
     async def _catch_up(self, first, current, session_open, session_close):
         expected = (current - first) // MINUTE
-        self.report({"event": "history_loading", "expected_bars": expected})
+        if self.history_attempts == 0:
+            self.report({"event": "history_loading", "expected_bars": expected})
+        missing = None
+        error_type = None
         try:
             history = await asyncio.to_thread(self.history, first, current - MINUTE)
-            bars = [self._normalize(bar, bar.timestamp) for bar in history]
-            if len(bars) != expected or any(
-                bar.timestamp != first + i * MINUTE for i, bar in enumerate(bars)
-            ):
-                raise ValueError("Missing or duplicate historical minute")
+            bars = {}
+            for raw in history:
+                bar = self._normalize(raw, raw.timestamp)
+                if not first <= bar.timestamp < current or bar.timestamp in bars:
+                    raise ValueError("Unexpected or duplicate historical minute")
+                bars[bar.timestamp] = bar
+            bars.update(self.history_buffer)
+            timestamps = [first + i * MINUTE for i in range(expected)]
+            missing = next((stamp for stamp in timestamps if stamp not in bars), None)
         except Exception as exc:
+            error_type = type(exc).__name__
+
+        if missing is not None or error_type is not None:
+            self.history_attempts += 1
             self.report({
-                "event": "history_retry_on_next_bar",
-                "reason": "historical_minute_missing_or_unavailable",
-                "reason_type": type(exc).__name__,
+                "event": ("history_unavailable_for_session" if self.history_attempts >= HISTORY_ATTEMPTS
+                          else "history_retry_on_next_bar"),
+                "reason": "missing_iex_minute" if missing else "history_request_unavailable",
+                "reason_type": error_type,
+                "missing_bar_start_et": missing.isoformat() if missing else None,
+                "attempt": self.history_attempts,
+                "max_attempts": HISTORY_ATTEMPTS,
                 "orders_enabled": False,
             })
-            return False
+            return missing or first
 
-        for bar in bars:
+        for stamp in timestamps:
+            bar = bars[stamp]
             if self.strategy_name == "r59434":
                 decision = self.strategy.on_bar(bar, session_open, session_close)
                 if decision["decision"] == "signal":
@@ -112,7 +132,15 @@ class LiveSignalMonitor:
                 self.strategy.on_bar(bar)
             self.last_bar_timestamp = bar.timestamp
         self.report({"event": "history_loaded", "bars": expected, "orders_enabled": False})
-        return True
+        self.history_attempts = 0
+        self.history_buffer.clear()
+        return None
+
+    def _report_blocked_gap(self, bar, session_open, session_close):
+        self._report_minute(bar, session_open, session_close, "bar_received", "HOLD", {
+            "decision": "hold",
+            "reason": f"IEX gap from {self.blocked_gap:%H:%M} ET. Entries paused for this session",
+        })
 
     async def on_bar(self, bar) -> None:
         day = None
@@ -123,6 +151,9 @@ class LiveSignalMonitor:
             local, day, (session_open, session_close) = parsed
 
             if day in self.invalid_days:
+                if day == self.active_day and self.blocked_gap is not None:
+                    normalized = self._normalize(bar, local)
+                    self._report_blocked_gap(normalized, session_open, session_close)
                 return
 
             if day != self.active_day:
@@ -131,6 +162,9 @@ class LiveSignalMonitor:
                 self.strategy = STRATEGIES[self.strategy_name]()
                 self.planned_exit = None
                 self.earlier_setup = False
+                self.history_attempts = 0
+                self.history_buffer.clear()
+                self.blocked_gap = None
             first = session_open if self.last_bar_timestamp is None else self.last_bar_timestamp + MINUTE
             if local < first or (local > first and self.history is None):
                 self._invalidate(day)
@@ -143,10 +177,18 @@ class LiveSignalMonitor:
                     "orders_enabled": False,
                 })
                 return
-            if local > first and not await self._catch_up(first, local, session_open, session_close):
-                return
-
             normalized = self._normalize(bar, local)
+            if local > first:
+                missing = await self._catch_up(first, local, session_open, session_close)
+                if missing is not None:
+                    self.history_buffer[local] = normalized
+                    if self.history_attempts >= HISTORY_ATTEMPTS:
+                        self.blocked_gap = missing
+                        self.history_buffer.clear()
+                        self._invalidate(day)
+                        self._report_blocked_gap(normalized, session_open, session_close)
+                    return
+
             self.last_bar_timestamp = local
             if self.strategy_name == "r59434":
                 self._emit_r59434(normalized, day, session_open, session_close)
@@ -210,6 +252,11 @@ class LiveSignalMonitor:
             self.planned_exit = None
         elif self.earlier_setup:
             decision["reason"] = "earlier_setup_already_passed"
+        self._report_minute(bar, session_open, session_close, event, action, decision)
+        if event == "signal_preview_only" and self.on_signal is not None:
+            self.on_signal(decision)
+
+    def _report_minute(self, bar, session_open, session_close, event, action, decision):
         self.report({
             "event": event,
             "action": action,
@@ -223,8 +270,6 @@ class LiveSignalMonitor:
             "research_session_complete": False,
             **decision,
         })
-        if event == "signal_preview_only" and self.on_signal is not None:
-            self.on_signal(decision)
 
     async def on_updated_bar(self, bar) -> None:
         """Fail closed if Alpaca revises a bar after its initial emission."""

@@ -42,6 +42,12 @@ class TerminalProgress:
             print(f'Catching up on {event["expected_bars"]} SPY minutes...', flush=True)
         elif kind == "history_loaded":
             print(f'Analyzed {event["bars"]} earlier SPY minutes. Waiting for live decisions.', flush=True)
+        elif kind in {"history_retry_on_next_bar", "history_unavailable_for_session"}:
+            stamp = event["missing_bar_start_et"]
+            detail = f'Missing IEX bar at {datetime.fromisoformat(stamp):%H:%M} ET' if stamp else "IEX history request failed"
+            status = ("entries paused for this session" if kind == "history_unavailable_for_session"
+                      else f'retrying ({event["attempt"]}/{event["max_attempts"]})')
+            print(f"{detail} | {status}", flush=True)
         else:
             detail = event.get("reason") or event.get("reason_type")
             message = kind.replace("_", " ").capitalize()
