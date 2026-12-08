@@ -56,6 +56,10 @@ class TerminalProgress:
             print(f'Catching up on {event["expected_bars"]} SPY minutes...', flush=True)
         elif kind == "history_loaded":
             print(f'Analyzed {event["bars"]} earlier SPY minutes. Waiting for live decisions.', flush=True)
+        elif kind == "iex_bar_revision_applied":
+            stamp = datetime.fromisoformat(event["updated_bar_start_et"])
+            status = " | prior signal withdrawn" if event["prior_signal_preview_invalidated"] else ""
+            print(f"IEX correction applied to {stamp:%H:%M} ET{status}", flush=True)
         elif kind in {"history_retry_on_next_bar", "history_unavailable_for_session", "history_rewarming"}:
             stamp = event["missing_bar_start_et"]
             detail = f'Missing IEX bar at {datetime.fromisoformat(stamp):%H:%M} ET' if stamp else "IEX history request failed"

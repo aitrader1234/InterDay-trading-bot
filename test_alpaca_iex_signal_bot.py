@@ -221,6 +221,33 @@ class MonitorTests(unittest.IsolatedAsyncioTestCase):
         schedule.assert_called_once()
         self.assertIsNone(monitor.blocked_gap)
 
+    async def test_paper_applies_late_correction_and_keeps_checking(self):
+        report, schedule = Mock(), Mock()
+        monitor = self.make_monitor(report=report, on_signal=schedule, paper_session=True)
+        for minute in range(30):
+            await monitor.on_bar(bar(minute))
+        await monitor.on_updated_bar(bar(29, 101))
+        self.assertEqual(report.call_args.args[0]["event"], "iex_bar_revision_applied")
+        self.assertEqual(monitor.strategy.closes[-1], 101)
+        await monitor.on_bar(bar(30, 101))
+        self.assertEqual(report.call_args.args[0]["action"], "BUY")
+        schedule.assert_called_once()
+
+    async def test_paper_revision_withdraws_signal_only_if_it_changes_the_decision(self):
+        report, schedule, invalidate = Mock(), Mock(), Mock()
+        monitor = self.make_monitor(report=report, on_signal=schedule, on_invalidate=invalidate,
+                                    paper_session=True)
+        for minute in range(30):
+            await monitor.on_bar(bar(minute, 101 if minute == 29 else 100))
+        schedule.assert_called_once()
+        await monitor.on_updated_bar(bar(29, 100.9))
+        invalidate.assert_not_called()
+        await monitor.on_updated_bar(bar(29))
+        invalidate.assert_called_once_with(OPEN.date().isoformat())
+        await monitor.on_bar(bar(30))
+        self.assertEqual(report.call_args.args[0]["event"], "bar_analyzed")
+        self.assertNotIn(OPEN.date().isoformat(), monitor.invalid_days)
+
     @patch("alpaca_iex_signal_bot.run_forever", return_value=0)
     def test_cli_defaults_to_r59434_and_can_select_m2m01(self, run):
         self.assertEqual(main([]), 0)

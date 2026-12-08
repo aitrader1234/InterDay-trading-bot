@@ -53,8 +53,41 @@ class R59434PreviewStrategy:
 class R59434PaperSessionStrategy(R59434PreviewStrategy):
     """Check every minute and shorten late paper holds to end before the close."""
 
+    def __init__(self):
+        super().__init__()
+        self.signal_window = None
+
+    def on_bar(self, bar, session_open, session_close, *, context_only=False):
+        decision = super().on_bar(bar, session_open, session_close, context_only=context_only)
+        if decision["decision"] == "signal":
+            self.signal_window = (bar.timestamp, list(self.closes), decision["side"])
+        return decision
+
     def is_signal_minute(self, minute):
         return minute >= LOOKBACK - 1
 
     def exit_time(self, stamp, session_close):
         return min(super().exit_time(stamp, session_close), session_close - timedelta(minutes=1))
+
+    @staticmethod
+    def _replace_close(closes, last_stamp, bar):
+        if last_stamp is None:
+            return False
+        offset = (last_stamp - bar.timestamp) // timedelta(minutes=1)
+        if not 0 <= offset < len(closes) or closes[-offset - 1] == bar.close:
+            return False
+        closes[-offset - 1] = bar.close
+        return True
+
+    def revise_bar(self, bar, last_stamp):
+        changed = self._replace_close(self.closes, last_stamp, bar)
+        invalidated = False
+        if self.signal_window is not None:
+            signal_stamp, closes, side = self.signal_window
+            if self._replace_close(closes, signal_stamp, bar):
+                deviation = residual_bps(closes)
+                intended_deviation = deviation if side == "long" else -deviation
+                invalidated = intended_deviation < THRESHOLD_BPS
+                if invalidated:
+                    self.signal_window = None
+        return changed, invalidated

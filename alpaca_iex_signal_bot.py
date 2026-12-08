@@ -309,13 +309,17 @@ class LiveSignalMonitor:
         })
 
     async def on_updated_bar(self, bar) -> None:
-        """Fail closed if Alpaca revises a bar after its initial emission."""
+        """Apply paper-mode corrections without stopping later minute checks."""
         try:
             parsed = self._regular_session_bar(bar)
             if parsed is None:
                 return
             local, day, _ = parsed
             if day in self.invalid_days:
+                return
+            if self.paper_session:
+                if day == self.active_day:
+                    self._apply_paper_revision(self._normalize(bar, local), day)
                 return
             self._invalidate(day)
             self.report({
@@ -331,6 +335,19 @@ class LiveSignalMonitor:
                 "event": "updated_bar_rejected",
                 "reason_type": type(exc).__name__,
                 "orders_enabled": False,
+            })
+
+    def _apply_paper_revision(self, bar, day):
+        if bar.timestamp in self.history_buffer:
+            self.history_buffer[bar.timestamp] = bar
+        changed, invalidated = self.strategy.revise_bar(bar, self.last_bar_timestamp)
+        if invalidated and self.on_invalidate is not None:
+            self.on_invalidate(day)
+        if changed or invalidated:
+            self.report({
+                "event": "iex_bar_revision_applied",
+                "updated_bar_start_et": bar.timestamp.isoformat(),
+                "prior_signal_preview_invalidated": invalidated,
             })
 
 
