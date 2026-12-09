@@ -182,7 +182,7 @@ def _parse_bar(obj: dict) -> Bar:
                session_close=bool(obj.get("session_close", False)))
 
 
-def r59434_replay(bars):
+def r59434_replay(bars, *, paper_session=False):
     """Return the candidate's historical trade for one complete session."""
     if len(bars) not in (210, 390):
         raise ValueError("Expected 210 or 390 regular-session bars")
@@ -193,6 +193,8 @@ def r59434_replay(bars):
         raise ValueError("Missing, duplicate, or out-of-order session minute")
     if len(bars) == 210 and not bars[-1].session_close:
         raise ValueError("A 210-minute session requires an explicit early-close marker")
+    if paper_session:
+        return replay_paper_session(bars, first)
     for signal in SIGNAL_MINUTES:
         if signal + EXIT_DELAY >= len(bars):
             break
@@ -202,19 +204,43 @@ def r59434_replay(bars):
             continue
         entry, exit_ = bars[signal + ENTRY_DELAY], bars[signal + EXIT_DELAY]
         direction = 1 if residual > 0 else -1
-        ratio = exit_.open / entry.open
-        return {
-            "event": "historical_trade", "strategy": "R59434",
-            "direction": direction, "signal_bar": bars[signal].timestamp.isoformat(),
-            "entry_bar": entry.timestamp.isoformat(), "exit_bar": exit_.timestamp.isoformat(),
-            "entry_price": entry.open, "exit_price": exit_.open,
-            "net_pct_at_5bps": 100 * (direction * (ratio - 1) - (1 + ratio) * .0005),
-            "net_pct_at_10bps": 100 * (direction * (ratio - 1) - (1 + ratio) * .001),
-        }
+        return historical_trade("R59434", bars[signal], entry, exit_, direction)
     return {"event": "historical_no_trade", "date": first.date().isoformat(), "strategy": "R59434"}
 
 
-def run_r59434_replay(lines):
+def replay_paper_session(bars, session_open):
+    from intraday_r59434_strategy import R59434PaperSessionStrategy
+
+    minute = timedelta(minutes=1)
+    session_close = session_open + len(bars) * minute
+    strategy = R59434PaperSessionStrategy()
+    label = "R59434-paper-1min"
+    for bar in bars:
+        decision = strategy.on_bar(bar, session_open, session_close)
+        if decision["decision"] == "signal":
+            entry = datetime.fromisoformat(decision["reference_entry_bar_start_et"])
+            exit_at = datetime.fromisoformat(decision["reference_exit_bar_start_et"])
+            direction = 1 if decision["side"] == "long" else -1
+            return historical_trade(
+                label, bar, bars[(entry - session_open) // minute],
+                bars[(exit_at - session_open) // minute], direction,
+            )
+    return {"event": "historical_no_trade", "date": session_open.date().isoformat(), "strategy": label}
+
+
+def historical_trade(strategy, signal, entry, exit_at, direction):
+    ratio = exit_at.open / entry.open
+    return {
+        "event": "historical_trade", "strategy": strategy,
+        "direction": direction, "signal_bar": signal.timestamp.isoformat(),
+        "entry_bar": entry.timestamp.isoformat(), "exit_bar": exit_at.timestamp.isoformat(),
+        "entry_price": entry.open, "exit_price": exit_at.open,
+        "net_pct_at_5bps": 100 * (direction * (ratio - 1) - (1 + ratio) * .0005),
+        "net_pct_at_10bps": 100 * (direction * (ratio - 1) - (1 + ratio) * .001),
+    }
+
+
+def run_r59434_replay(lines, *, paper_session=False):
     from itertools import groupby
 
     def read_bars():
@@ -233,7 +259,7 @@ def run_r59434_replay(lines):
             if last_day is not None and day <= last_day:
                 raise ValueError("Sessions must be sorted in chronological order")
             last_day = day
-            event = r59434_replay(list(bars))
+            event = r59434_replay(list(bars), paper_session=paper_session)
             print(json.dumps(event, allow_nan=False), flush=True)
     except (TypeError, ValueError, KeyError) as exc:
         print(f"Historical replay stopped: {exc}", file=sys.stderr)
@@ -241,14 +267,15 @@ def run_r59434_replay(lines):
     return 0
 
 
-def demo_replay_lines():
+def demo_replay_lines(*, paper_session=False):
     """Generate one full synthetic session with a known long signal."""
     start = datetime(2026, 12, 7, 9, 30, tzinfo=ET)
+    signal_minute, exit_minute = (384, 389) if paper_session else (SIGNAL_MINUTES[0], SIGNAL_MINUTES[0] + EXIT_DELAY)
     for minute in range(390):
         price = 100
-        if minute == SIGNAL_MINUTES[0]:
+        if minute == signal_minute:
             price = 101
-        if minute == SIGNAL_MINUTES[0] + EXIT_DELAY:
+        if minute == exit_minute:
             price = 102
         yield json.dumps({
             "symbol": "SPY",
@@ -265,13 +292,15 @@ def main(argv=None) -> int:
     parser.add_argument("--simulate-cadence", type=int, choices=(1, 5),
                         help="run the fixed-cadence local simulation on completed bars")
     parser.add_argument("--demo", action="store_true", help="use synthetic bars instead of standard input")
-    parser.add_argument("--historical-replay", choices=("r59434",),
-                        help="replay R59434 on completed SPY session bars from standard input")
+    parser.add_argument("--historical-replay", choices=("r59434", "r59434-paper"),
+                        help="replay the original or one-minute R59434 rule on completed SPY bars")
     args = parser.parse_args(argv)
     if args.historical_replay:
         if args.strategy != "null" or args.simulate_cadence is not None:
             parser.error("--historical-replay is a separate mode")
-        return run_r59434_replay(demo_replay_lines() if args.demo else sys.stdin)
+        paper_session = args.historical_replay == "r59434-paper"
+        lines = demo_replay_lines(paper_session=paper_session) if args.demo else sys.stdin
+        return run_r59434_replay(lines, paper_session=paper_session)
     if args.demo and args.simulate_cadence is None:
         parser.error("--demo requires --simulate-cadence")
     if args.simulate_cadence is not None:

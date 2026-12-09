@@ -45,6 +45,6 @@ python .\alpaca_iex_signal_bot.py --prompt-credentials --paper
 
 Use keys for the Alpaca paper account. Paper mode evaluates each completed minute after 30 consecutive bars are available. It can open one simulated SPY position per session on a fresh signal. It aims to hold 178 minutes, with an exit scheduled no later than one minute before the exchange closes. The last possible entry is two minutes before the scheduled close. It sizes the entry at one share and exits the quantity that filled. The terminal and Alpaca dashboard show submitted and filled orders separately.
 
-The one-minute checks and close-capped exits are an updated paper rule. The historical return figures on this project describe the original rule.
+The [development replay](research/R59434.md) evaluates the one-minute checks and close-capped exits using complete historical bars and simulated fills.
 
 Keep the bot running through the exit. If the app stops while a position is open, the scheduled exit resumes when you relaunch the same paper account from this folder. Check the paper dashboard for open orders or positions after a shutdown or an execution error.
