@@ -21,7 +21,7 @@ M2M-01 remains exploratory. It trails the buy-and-hold benchmark, is below the 9
 
 ## Execution status
 
-The default mode shows previews. The `--paper` option uses Alpaca's paper endpoint and checks each completed minute once 30 consecutive bars are available. Late signals can use a shorter hold to fit an exit one minute before the scheduled close. A [development replay](../research/R59434.md) uses the same one-minute decision code and simulated fills. The local journal lets the same workstation recover pending plans after a restart.
+The default mode shows previews. The `--paper` option uses Alpaca's paper endpoint with the selected five-minute rule and fixed hold. The optional `--paper-every-minute` flag uses the one-minute variant with a shortened hold for late signals. The five-minute rule led on both return and Sharpe in the [development replay](../research/R59434.md). The local journal lets the same workstation recover pending plans after a restart.
 
 ## Live-data limits
 

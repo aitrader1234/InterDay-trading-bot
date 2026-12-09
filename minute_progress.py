@@ -43,7 +43,7 @@ class TerminalProgress:
             print()
             self.width = 0
         if kind == "monitor_starting":
-            mode = ("Alpaca paper execution | 1-minute checks" if event["orders_enabled"]
+            mode = (f'Alpaca paper execution | {event["entry_check_minutes"]}-minute checks' if event["orders_enabled"]
                     else "Signal previews")
             print(f'{event["strategy"]} | SPY IEX | {mode}', flush=True)
         elif kind in {"paper_order_submitted", "paper_entry_filled", "paper_exit_filled"}:

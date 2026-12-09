@@ -1,8 +1,8 @@
-# SPY One-Minute Paper-Trading Bot
+# SPY Intraday Research and Paper-Trading Bot
 
-A Python project that checks SPY every completed market minute and can submit simulated orders to Alpaca. SPY tracks the S&P 500. The project tests whether unusually large moves away from a recent price average tend to continue, and whether enough of that movement remains after trading costs.
+A Python project that compares two intraday rules on SPY and runs the selected rule through Alpaca's paper-trading API. SPY tracks the S&P 500. The project tests whether unusually large moves away from a recent price average tend to continue after trading costs.
 
-The one-minute bot waits for 30 consecutive bars, then goes long or short when the latest close is at least 0.24% above or below its recent exponential average. It plans at most one trade per session. Entry is scheduled two minutes after the signal bar starts. The bot targets a 178-minute hold and moves the scheduled exit earlier when needed to fit before market close. A mid-session start uses earlier bars to rebuild context before checking for a fresh signal.
+The selected rule reads every completed one-minute bar and checks for entries at five-minute intervals. It uses 30 consecutive closes and follows a move at least 0.24% above or below their exponential average. It plans at most one trade per session. Entry is scheduled two minutes after the signal bar starts, followed by a fixed 178-minute hold. On a regular trading day, eligible signal bars run from 10:34 to 12:59 ET so the full hold can fit. A mid-session start uses earlier bars to rebuild context and only acts on a fresh signal.
 
 ## Run locally without an Alpaca account
 
@@ -17,23 +17,23 @@ Open a terminal in the extracted or cloned folder that contains `README.md`, the
 
 ```text
 python -m pip install -r requirements-market-data.txt
-python -m historical_replay.continuous_intraday_runner --historical-replay r59434-paper --demo
+python -m historical_replay.continuous_intraday_runner --historical-replay r59434 --demo
 ```
 
-The demo prints a JSON event with `"strategy": "R59434-paper-1min"`. On the synthetic session, it emits a signal at 15:54 ET, simulates entry at 15:56 ET, and caps the exit at 15:59 ET. To run the tests with synthetic bars and a mocked broker, use `python -m unittest discover -v`.
+The demo prints a JSON event with `"strategy": "R59434"`, a signal bar at 10:34 ET, a simulated entry at 10:36 ET, and an exit at 13:34 ET. To try the one-minute variant, use `--historical-replay r59434-paper --demo`. To run the tests with synthetic bars and a mocked broker, use `python -m unittest discover -v`.
 
 ## What the experiment found
 
-Both rules were replayed on the same 44 complete SPY IEX sessions from September 2020 to December 2021. The original R59434 research rule used a five-minute scan window and a fixed hold. The paper bot checks every minute and caps the exit time.
+Both rules were replayed on the same 44 complete SPY IEX sessions from September 2020 to December 2021. The original R59434 rule checked every five minutes and used a fixed hold. The second variant checked every minute and shortened late holds so the trade could exit before the close.
 
-| Development replay metric | **One-minute paper rule** | Original five-minute rule |
+| Development replay metric | **Selected five-minute rule** | One-minute variant |
 | --- | ---: | ---: |
-| Simulated trades | **19** | 8 |
-| Net simulated profit / fixed trade size, at 5 basis points per fill | **+2.69%** | +7.52% |
-| Net simulated profit / fixed trade size, at 10 basis points per fill | **+0.79%** | +6.72% |
-| Unannualized per-session Sharpe ratio, at 10 basis points per fill | **0.030** | 0.359 |
+| Simulated trades | 8 | 19 |
+| Net simulated profit / fixed trade size, at 5 basis points per fill | **+7.52%** | +2.69% |
+| Net simulated profit / fixed trade size, at 10 basis points per fill | **+6.72%** | +0.79% |
+| Unannualized per-session Sharpe ratio, at 10 basis points per fill | **0.359** | 0.030 |
 
-A basis point is 0.01 percentage points. The replay uses scheduled bar-open prices as fill estimates, with costs charged on both legs. The one-minute rule traded more often and retained less after costs. Both figures come from reused development data. Independent holdout performance and broker fills remain unverified. See [the experiment record](research/R59434.md).
+The five-minute rule became the paper bot's default because it returned more after costs and had a higher Sharpe ratio at both cost assumptions on this sample. It generated only eight trades, and the same development data were reused during strategy selection. Independent holdout performance and broker fills remain unverified. A basis point is 0.01 percentage points. The replay estimates fills from scheduled minute-open prices and charges costs on both legs. See [the experiment record](research/R59434.md).
 
 ## Run the market-data monitor
 
@@ -41,7 +41,7 @@ A basis point is 0.01 percentage points. The replay uses scheduled bar-open pric
 python .\alpaca_iex_signal_bot.py --prompt-credentials --paper
 ```
 
-Use Alpaca paper credentials for the command above. It enables one-share simulated orders through Alpaca’s paper endpoint. Without `--paper`, the monitor runs the older, five-minute signal preview. See [setup and operation](ALPACA_MARKET_DATA_SETUP.md).
+Enter your own Alpaca paper API key ID and secret when the hidden prompts appear. The command enables one-share simulated orders using the five-minute rule. Add `--paper-every-minute` to run the one-minute variant. Omit `--paper` to preview signals without submitting orders. See [setup and operation](ALPACA_MARKET_DATA_SETUP.md).
 
 ## Code and research
 

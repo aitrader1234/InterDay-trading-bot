@@ -43,8 +43,8 @@ The default is signal-preview mode. To enable automatic R59434 paper orders, run
 python .\alpaca_iex_signal_bot.py --prompt-credentials --paper
 ```
 
-Use keys for the Alpaca paper account. Paper mode evaluates each completed minute after 30 consecutive bars are available. It can open one simulated SPY position per session on a fresh signal. It aims to hold 178 minutes, with an exit scheduled no later than one minute before the exchange closes. The last possible entry is two minutes before the scheduled close. It sizes the entry at one share and exits the quantity that filled. The terminal and Alpaca dashboard show submitted and filled orders separately.
+Use keys for the Alpaca paper account. Paper mode reads one-minute bars and checks for entries at five-minute intervals once 30 consecutive bars are available. It schedules a fixed 178-minute hold and skips signals whose planned exit would fall outside the session. On a 16:00 ET close, the last eligible signal bar starts at 12:59 ET and the last scheduled entry is 13:01 ET. It sizes the entry at one share and exits the quantity that filled. The terminal and Alpaca dashboard show submitted and filled orders separately.
 
-The [development replay](research/R59434.md) evaluates the one-minute checks and close-capped exits using complete historical bars and simulated fills.
+Add `--paper-every-minute` to test the variant that scans every minute and moves late exits to one minute before the close. The [development replay](research/R59434.md) compares both variants using complete historical bars and simulated fills.
 
 Keep the bot running through the exit. If the app stops while a position is open, the scheduled exit resumes when you relaunch the same paper account from this folder. Check the paper dashboard for open orders or positions after a shutdown or an execution error.

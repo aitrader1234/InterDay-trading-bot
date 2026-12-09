@@ -16,7 +16,9 @@ from zoneinfo import ZoneInfo
 
 from intraday_mcd01_strategy import Bar, M2M01PreviewStrategy, validate_bar
 from historical_replay.r59434_rule import LOOKBACK
-from intraday_r59434_strategy import R59434PaperSessionStrategy, R59434PreviewStrategy
+from intraday_r59434_strategy import (
+    R59434FiveMinutePaperStrategy, R59434PaperSessionStrategy, R59434PreviewStrategy,
+)
 from minute_progress import TerminalProgress
 
 ET = ZoneInfo("America/New_York")
@@ -48,10 +50,14 @@ class LiveSignalMonitor:
 
     def __init__(self, strategy_name="r59434", session_lookup=nyse_session, *,
                  history=None, report=None, clock=None, on_signal=None, on_invalidate=None,
-                 paper_session=False) -> None:
+                 paper_session=False, paper_every_minute=False) -> None:
         self.strategy_name = strategy_name
         self.paper_session = paper_session
-        self.strategy_factory = R59434PaperSessionStrategy if paper_session else STRATEGIES[strategy_name]
+        self.strategy_factory = STRATEGIES[strategy_name]
+        if paper_session:
+            self.strategy_factory = (
+                R59434PaperSessionStrategy if paper_every_minute else R59434FiveMinutePaperStrategy
+            )
         self.strategy = self.strategy_factory()
         self.session_lookup = session_lookup
         self.history = history
@@ -373,7 +379,7 @@ def _load_credentials(prompt=False, paper=False) -> tuple[str, str]:
 
 
 def run_forever(strategy_name="r59434", *, prompt_credentials=False, json_output=False,
-                paper=False) -> int:
+                paper=False, paper_every_minute=False) -> int:
     try:
         from alpaca.data.enums import DataFeed
         from alpaca.data.historical import StockHistoricalDataClient
@@ -417,7 +423,7 @@ def run_forever(strategy_name="r59434", *, prompt_credentials=False, json_output
                                 clock=lambda: datetime.now(timezone.utc),
                                 on_signal=execution.schedule if execution else None,
                                 on_invalidate=execution.invalidate if execution else None,
-                                paper_session=paper)
+                                paper_session=paper, paper_every_minute=paper_every_minute)
     report({
         "event": "monitor_starting",
         "symbol": SYMBOL,
@@ -425,7 +431,7 @@ def run_forever(strategy_name="r59434", *, prompt_credentials=False, json_output
         "strategy": STRATEGIES[strategy_name].strategy_id,
         "mode": "paper_execution" if paper else "read_only_signal_preview",
         "orders_enabled": paper,
-        "entry_check_minutes": 1 if paper else None,
+        "entry_check_minutes": (1 if paper_every_minute else 5) if paper else None,
     })
     if execution:
         execution.start()
@@ -479,12 +485,16 @@ def main(argv=None) -> int:
     parser.add_argument("--prompt-credentials", action="store_true",
                         help="enter Alpaca market-data credentials at hidden terminal prompts")
     parser.add_argument("--json", action="store_true", help="print JSON event logs in the terminal")
-    parser.add_argument("--paper", action="store_true", help="automatically submit one-share Alpaca paper trades")
+    parser.add_argument("--paper", action="store_true", help="submit one-share Alpaca paper trades using the five-minute rule")
+    parser.add_argument("--paper-every-minute", action="store_true",
+                        help="use the experimental one-minute rule in paper mode")
     args = parser.parse_args(argv)
     if args.paper and args.strategy != "r59434":
         parser.error("--paper requires the R59434 strategy")
+    if args.paper_every_minute and not args.paper:
+        parser.error("--paper-every-minute requires --paper")
     return run_forever(args.strategy, prompt_credentials=args.prompt_credentials,
-                       json_output=args.json, paper=args.paper)
+                       json_output=args.json, paper=args.paper, paper_every_minute=args.paper_every_minute)
 
 
 if __name__ == "__main__":

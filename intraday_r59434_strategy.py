@@ -50,8 +50,8 @@ class R59434PreviewStrategy:
         return stamp + timedelta(minutes=EXIT_DELAY)
 
 
-class R59434PaperSessionStrategy(R59434PreviewStrategy):
-    """Check every minute and shorten late paper holds to end before the close."""
+class R59434FiveMinutePaperStrategy(R59434PreviewStrategy):
+    """Use the original rule and track the effect of market-data corrections."""
 
     def __init__(self):
         super().__init__()
@@ -62,12 +62,6 @@ class R59434PaperSessionStrategy(R59434PreviewStrategy):
         if decision["decision"] == "signal":
             self.signal_window = (bar.timestamp, list(self.closes), decision["side"])
         return decision
-
-    def is_signal_minute(self, minute):
-        return minute >= LOOKBACK - 1
-
-    def exit_time(self, stamp, session_close):
-        return min(super().exit_time(stamp, session_close), session_close - timedelta(minutes=1))
 
     @staticmethod
     def _replace_close(closes, last_stamp, bar):
@@ -91,3 +85,13 @@ class R59434PaperSessionStrategy(R59434PreviewStrategy):
                 if invalidated:
                     self.signal_window = None
         return changed, invalidated
+
+
+class R59434PaperSessionStrategy(R59434FiveMinutePaperStrategy):
+    """Check every minute and shorten late paper holds to end before the close."""
+
+    def is_signal_minute(self, minute):
+        return minute >= LOOKBACK - 1
+
+    def exit_time(self, stamp, session_close):
+        return min(super().exit_time(stamp, session_close), session_close - timedelta(minutes=1))

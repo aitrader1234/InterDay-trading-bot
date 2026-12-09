@@ -185,7 +185,8 @@ class MonitorTests(unittest.IsolatedAsyncioTestCase):
         live = 242  # 13:32 ET
         history = Mock(return_value=[bar(i, 101 if i == 220 else 100)
                                      for i in range(live - 29, live)])
-        monitor = self.make_monitor(history=history, report=report, on_signal=schedule, paper_session=True)
+        monitor = self.make_monitor(history=history, report=report, on_signal=schedule,
+                                    paper_session=True, paper_every_minute=True)
         await monitor.on_bar(bar(live, 101))
         history.assert_called_once_with(bar(213).timestamp, bar(241).timestamp)
         schedule.assert_called_once()
@@ -200,19 +201,22 @@ class MonitorTests(unittest.IsolatedAsyncioTestCase):
                                   (last - OPEN) // timedelta(minutes=1) + 1)
         ])
         for session_length in (390, 210):
-            monitor = self.make_monitor(session_length, history=history, report=report, paper_session=True)
+            monitor = self.make_monitor(session_length, history=history, report=report,
+                                        paper_session=True, paper_every_minute=True)
             await monitor.on_bar(bar(session_length - 4, 101))
             self.assertEqual(report.call_args.args[0]["action"], "BUY")
             self.assertEqual(report.call_args.args[0]["reference_exit_bar_start_et"],
                              bar(session_length - 1).timestamp.isoformat())
-            monitor = self.make_monitor(session_length, history=history, report=report, paper_session=True)
+            monitor = self.make_monitor(session_length, history=history, report=report,
+                                        paper_session=True, paper_every_minute=True)
             await monitor.on_bar(bar(session_length - 3, 101))
             self.assertEqual(report.call_args.args[0]["reason"], "too_close_to_market_close")
 
     async def test_paper_rewarms_after_missing_bar_and_can_signal_same_day(self):
         report, schedule = Mock(), Mock()
         history = Mock(return_value=[])
-        monitor = self.make_monitor(history=history, report=report, on_signal=schedule, paper_session=True)
+        monitor = self.make_monitor(history=history, report=report, on_signal=schedule,
+                                    paper_session=True, paper_every_minute=True)
         for minute in range(140, 171):
             await monitor.on_bar(bar(minute, 101 if minute == 170 else 100))
         self.assertEqual(history.call_count, 3)
@@ -224,19 +228,35 @@ class MonitorTests(unittest.IsolatedAsyncioTestCase):
     async def test_paper_applies_late_correction_and_keeps_checking(self):
         report, schedule = Mock(), Mock()
         monitor = self.make_monitor(report=report, on_signal=schedule, paper_session=True)
-        for minute in range(30):
+        for minute in range(64):
             await monitor.on_bar(bar(minute))
-        await monitor.on_updated_bar(bar(29, 101))
+        await monitor.on_updated_bar(bar(63, 101))
         self.assertEqual(report.call_args.args[0]["event"], "iex_bar_revision_applied")
         self.assertEqual(monitor.strategy.closes[-1], 101)
-        await monitor.on_bar(bar(30, 101))
+        await monitor.on_bar(bar(64, 101))
         self.assertEqual(report.call_args.args[0]["action"], "BUY")
         schedule.assert_called_once()
+
+    async def test_default_paper_uses_original_signal_window_and_fixed_hold(self):
+        for minute, expected_action in ((208, "HOLD"), (209, "BUY"), (214, "HOLD")):
+            with self.subTest(minute=minute):
+                history = Mock(return_value=[bar(i) for i in range(minute - 29, minute)])
+                report, schedule = Mock(), Mock()
+                monitor = self.make_monitor(history=history, report=report, on_signal=schedule,
+                                            paper_session=True)
+                await monitor.on_bar(bar(minute, 101))
+                self.assertEqual(report.call_args.args[0]["action"], expected_action)
+                if expected_action == "BUY":
+                    decision = schedule.call_args.args[0]
+                    self.assertEqual(decision["reference_entry_bar_start_et"], bar(211).timestamp.isoformat())
+                    self.assertEqual(decision["reference_exit_bar_start_et"], bar(389).timestamp.isoformat())
+                else:
+                    schedule.assert_not_called()
 
     async def test_paper_revision_withdraws_signal_only_if_it_changes_the_decision(self):
         report, schedule, invalidate = Mock(), Mock(), Mock()
         monitor = self.make_monitor(report=report, on_signal=schedule, on_invalidate=invalidate,
-                                    paper_session=True)
+                                    paper_session=True, paper_every_minute=True)
         for minute in range(30):
             await monitor.on_bar(bar(minute, 101 if minute == 29 else 100))
         schedule.assert_called_once()
@@ -251,11 +271,17 @@ class MonitorTests(unittest.IsolatedAsyncioTestCase):
     @patch("alpaca_iex_signal_bot.run_forever", return_value=0)
     def test_cli_defaults_to_r59434_and_can_select_m2m01(self, run):
         self.assertEqual(main([]), 0)
-        run.assert_called_once_with("r59434", prompt_credentials=False, json_output=False, paper=False)
+        run.assert_called_once_with("r59434", prompt_credentials=False, json_output=False,
+                                    paper=False, paper_every_minute=False)
         self.assertEqual(main(["--strategy", "m2m01"]), 0)
-        run.assert_called_with("m2m01", prompt_credentials=False, json_output=False, paper=False)
+        run.assert_called_with("m2m01", prompt_credentials=False, json_output=False,
+                               paper=False, paper_every_minute=False)
         self.assertEqual(main(["--prompt-credentials", "--json", "--paper"]), 0)
-        run.assert_called_with("r59434", prompt_credentials=True, json_output=True, paper=True)
+        run.assert_called_with("r59434", prompt_credentials=True, json_output=True,
+                               paper=True, paper_every_minute=False)
+        self.assertEqual(main(["--paper", "--paper-every-minute"]), 0)
+        run.assert_called_with("r59434", prompt_credentials=False, json_output=False,
+                               paper=True, paper_every_minute=True)
 
     @patch("alpaca_iex_signal_bot.getpass", side_effect=[" example-key ", " example-secret "])
     def test_credentials_can_be_entered_at_hidden_prompts(self, getpass):
