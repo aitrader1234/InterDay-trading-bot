@@ -32,7 +32,7 @@ The terminal progress bar shows the latest analyzed bar time, its position in th
 - The monitor uses completed regular-session one-minute bars. The NYSE calendar supplies the session bounds and accounts for early closes.
 - A late start or stream gap triggers a request for the missing IEX minutes. The default preview pauses new entries for the session after three failed attempts. In paper mode, the bot can resume the same day once it rebuilds a window of 30 consecutive bars. Earlier bars establish strategy state without replaying their signals as current decisions.
 - In paper mode, a late correction updates the rolling window. If the revised prices invalidate a signal, the order worker cancels any unfilled entry and continues to manage any filled quantity. Duplicate stream bars can still invalidate a session.
-- A later missing bar can invalidate a signal preview already printed. No orders are sent.
+- In preview mode, a missing bar can invalidate a signal already printed.
 - R59434 logs `bar_analyzed` on accepted minutes without signals and `signal_preview_only` when it triggers. From the 10:34 ET bar it checks five-minute boundaries against a 24 bps threshold and emits at most one signal per session. It skips signals whose scheduled exit bar falls outside the regular session.
 
 ## Gate status

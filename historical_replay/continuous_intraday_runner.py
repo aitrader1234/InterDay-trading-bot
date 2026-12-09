@@ -12,7 +12,10 @@ import json
 import sys
 
 from intraday_mcd01_strategy import Bar, ET, MCD01PreviewStrategy, NullStrategy, validate_bar
-from r59434_rule import ENTRY_DELAY, EXIT_DELAY, LOOKBACK, SIGNAL_MINUTES, THRESHOLD_BPS, residual_bps
+if __package__:
+    from .r59434_rule import ENTRY_DELAY, EXIT_DELAY, LOOKBACK, SIGNAL_MINUTES, THRESHOLD_BPS, residual_bps
+else:
+    from r59434_rule import ENTRY_DELAY, EXIT_DELAY, LOOKBACK, SIGNAL_MINUTES, THRESHOLD_BPS, residual_bps
 
 
 class CadenceSimulation:
@@ -238,20 +241,37 @@ def run_r59434_replay(lines):
     return 0
 
 
+def demo_replay_lines():
+    """Generate one full synthetic session with a known long signal."""
+    start = datetime(2026, 12, 7, 9, 30, tzinfo=ET)
+    for minute in range(390):
+        price = 100
+        if minute == SIGNAL_MINUTES[0]:
+            price = 101
+        if minute == SIGNAL_MINUTES[0] + EXIT_DELAY:
+            price = 102
+        yield json.dumps({
+            "symbol": "SPY",
+            "timestamp": (start + timedelta(minutes=minute)).isoformat(),
+            "open": price, "high": price, "low": price, "close": price,
+            "volume": 1000, "complete": True,
+        })
+
+
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--strategy", choices=("null", "mcd01-preview"), default="null",
                         help="null is the safe default; MCD-01 emits signal previews only")
     parser.add_argument("--simulate-cadence", type=int, choices=(1, 5),
                         help="run the fixed-cadence local simulation on completed bars")
-    parser.add_argument("--demo", action="store_true", help="generate synthetic bars for the simulation")
+    parser.add_argument("--demo", action="store_true", help="use synthetic bars instead of standard input")
     parser.add_argument("--historical-replay", choices=("r59434",),
                         help="replay R59434 on completed SPY session bars from standard input")
     args = parser.parse_args(argv)
     if args.historical_replay:
-        if args.strategy != "null" or args.simulate_cadence is not None or args.demo:
+        if args.strategy != "null" or args.simulate_cadence is not None:
             parser.error("--historical-replay is a separate mode")
-        return run_r59434_replay(sys.stdin)
+        return run_r59434_replay(demo_replay_lines() if args.demo else sys.stdin)
     if args.demo and args.simulate_cadence is None:
         parser.error("--demo requires --simulate-cadence")
     if args.simulate_cadence is not None:

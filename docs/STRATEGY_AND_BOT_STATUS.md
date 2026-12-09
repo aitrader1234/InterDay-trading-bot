@@ -15,7 +15,8 @@ M2M-01 remains exploratory. It trails the buy-and-hold benchmark, is below the 9
 - `alpaca_iex_signal_bot.py` receives SPY minute bars from Alpaca IEX and emits R59434 decisions by default.
 - The launcher accepts `-Strategy m2m01` to select the former monitor strategy.
 - `run_alpaca_iex.ps1` requests market-data credentials through hidden prompts and passes them through environment variables.
-- The monitor fills late-start and stream gaps from same-session IEX history. After three failed attempts, the terminal keeps tracking arriving bars with new entries paused for the session. Duplicate live bars or late updates can invalidate a session.
+- The monitor fills late-start and stream gaps from same-session IEX history. After three failed attempts, preview mode pauses entries for the session. Paper mode rebuilds a 30-bar window and resumes on consecutive bars.
+- Paper mode updates its rolling window when IEX revises a bar. If the correction invalidates a prior signal, the paper worker can cancel the remaining entry quantity and continues managing any filled shares. Preview mode can invalidate its session on a late correction. Duplicate regular bars can invalidate either mode.
 - Interactive terminals display a progress bar with the analyzed minute and the latest R59434 decision.
 
 ## Execution status

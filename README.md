@@ -1,30 +1,48 @@
-# SPY Intraday Research and Paper-Bot Scaffold
+# SPY Intraday Strategy Research and Paper-Trading Bot
 
-This repository records exploratory SPY one-minute IEX strategy research and a safe signal-preview runner.
+A Python project that tests an intraday trading rule on SPY one-minute bars, then adapts it to process arriving market data and manage simulated orders. The research question was whether a short-term price deviation could survive transaction costs and beat a matched random-timing benchmark.
 
-## Current state
+## Run the offline demo
 
-- The continuous JSON-lines runner defaults to `NullStrategy`.
-- The autonomous Alpaca monitor streams SPY minute bars from IEX and defaults to R59434 signal previews. M2M-01 is selectable with `-Strategy m2m01`.
-- The monitor supports hidden credential prompts for market-data authentication.
-- The monitor starts in preview mode. R59434 can submit simulated SPY orders with the explicit `--paper` option.
-- R59434 and M2M-01 are exploratory candidates.
+From the repository root, use Python 3.13. These commands need no market-data account.
 
-See [Alpaca market-data setup](ALPACA_MARKET_DATA_SETUP.md), [strategy and bot status](docs/STRATEGY_AND_BOT_STATUS.md), [research archive](research/README.md), and [MCD-01 preview rules](INTRADAY_MCD01_PREVIEW.md).
+```text
+python -m pip install -r requirements-market-data.txt
+python -m historical_replay.continuous_intraday_runner --historical-replay r59434 --demo
+python -m unittest discover -v
+```
 
-## Start the live, read-only monitor
+The demo emits one JSON trade for a synthetic session. The signal is at 10:34 ET, the simulated entry at 10:36 ET, and the exit at 13:34 ET. The test suite uses synthetic bars and a mocked broker.
 
-Install the pinned SDK dependency and run:
+## What the experiment found
+
+The original R59434 rule followed a price deviation of at least 24 basis points from an exponential center built from the previous 30 closes, including the signal bar. It checked every five minutes within its historical scan window.
+
+| Development replay metric | R59434 |
+| --- | ---: |
+| Complete SPY IEX sessions reused during development | 44 |
+| Simulated trades | 8 |
+| Net simulated P&L as a percentage of fixed per-trade notional, at 5 bps per fill | +7.52% |
+| Net simulated P&L as a percentage of fixed per-trade notional, at 10 bps per fill | +6.72% |
+| Matched random-timing runs beaten, at either cost | 91.7% |
+
+The candidate missed the 95% random-timing threshold and the +7.5% target at 10 bps per fill. Repeated selection on the same 44 sessions makes these exploratory results. Independent holdout performance is unverified. See [the experiment record](research/R59434.md).
+
+## Run the market-data monitor
 
 ```powershell
-python -m pip install -r requirements-market-data.txt
 python .\alpaca_iex_signal_bot.py --prompt-credentials
 ```
 
-The launcher securely prompts for the Alpaca API key ID and secret. Do not store credentials in this repository or commit them. Press Ctrl+C to stop.
+The default monitor shows signals. Add `--paper` to enable one-share simulated orders through Alpaca’s paper endpoint. Paper mode checks each completed regular-session minute after warming up on 30 consecutive bars. It can start mid-session and shortens late holds to fit a scheduled exit before the close. This variation has no historical performance estimate in this repository. See [setup and operation](ALPACA_MARKET_DATA_SETUP.md).
 
-You can start mid-session. The monitor catches up from earlier Alpaca IEX bars and shows the latest minute and decision in a terminal progress bar. R59434 checks for a signal at five-minute boundaries. See [setup and limitations](ALPACA_MARKET_DATA_SETUP.md).
+## Code and research
 
-## Research record
-
-The archive contains all 48 frozen strategy specifications, their freeze hashes, all 48 result JSON files (144 result IDs, 143 distinct exact rules), and the full audit trail and scorecards. Every experiment reuses the same 44 complete IEX sessions from 2020-07-27 through 2021-12-31, so the findings are exploratory rather than independent evidence. No candidate passed all six fixed criteria.
+| Area | Where to start |
+| --- | --- |
+| IEX stream, gap recovery, and late-bar handling | [alpaca_iex_signal_bot.py](alpaca_iex_signal_bot.py) |
+| R59434 signal and paper-session rules | [intraday_r59434_strategy.py](intraday_r59434_strategy.py) |
+| Simulated order management and restart recovery | [paper_execution.py](paper_execution.py) |
+| Historical R59434 replay | [historical_replay/](historical_replay/) |
+| Research methods, results, and limitations | [research/R59434.md](research/R59434.md) |
+| Strategy variants and runtime behavior | [docs/STRATEGY_AND_BOT_STATUS.md](docs/STRATEGY_AND_BOT_STATUS.md) |
