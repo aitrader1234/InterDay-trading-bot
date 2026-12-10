@@ -6,7 +6,7 @@ The selected rule reads every completed one-minute bar and checks for entries at
 
 ## Project contributions
 
-I designed the overall code structure and led the research, including defining the question, choosing the strategy variants to compare, and interpreting the backtest results. ChatGPT wrote individual components within that structure and helped debug the implementation.
+I designed the code structure, wrote the core code, and led the research. I defined the research question, chose which strategy variants to compare, and interpreted the backtest results. I used Codex to write repetitive portions of the implementation.
 
 ## Run locally without an Alpaca account
 
