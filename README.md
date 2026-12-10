@@ -4,6 +4,10 @@ A Python project that compares two intraday rules on SPY and runs the selected r
 
 The selected rule reads every completed one-minute bar and checks for entries at five-minute intervals. It uses 30 consecutive closes and follows a move at least 0.24% above or below their exponential average. It plans at most one trade per session. Entry is scheduled two minutes after the signal bar starts, followed by a fixed 178-minute hold. On a regular trading day, eligible signal bars run from 10:34 to 12:59 ET so the full hold can fit. A mid-session start uses earlier bars to rebuild context and only acts on a fresh signal.
 
+## Project contributions
+
+I designed the overall code structure and led the research, including defining the question, choosing the strategy variants to compare, and interpreting the backtest results. ChatGPT wrote individual components within that structure and helped debug the implementation.
+
 ## Run locally without an Alpaca account
 
 Install Python 3.13. Download and extract the repository with **Code → Download ZIP**, or clone it with Git:
