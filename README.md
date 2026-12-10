@@ -6,6 +6,8 @@ The selected rule reads every completed one-minute bar and checks for entries at
 
 ## Project contributions
 
+I began researching and developing intraday trading strategies in 2024. I finalized this version of the SPY paper-trading bot and published it on GitHub in December 2026.
+
 I designed the code structure, wrote the core code, and led the research. I defined the research question, chose which strategy variants to compare, and interpreted the backtest results. I used Codex to write repetitive portions of the implementation.
 
 ## Run locally without an Alpaca account
